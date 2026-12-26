@@ -14,3 +14,7 @@ Run [51892118343](https://github.com/nexotiva/nexotarget/actions/runs/5189211834
 
 
 Coverage is opt-in with [ci coverage] on a trusted dev commit or workflow_dispatch coverage=true. The primary runner builds once and runs the same shared test cases under Node's native coverage instead of Vitest, measuring built workspace index modules only. Routine checks use Vitest. Do not add the two test counts. CodeQL runs separately on relevant dev changes (and manually before production release as needed), with no duplicate main-push scan. Review its findings, not just job success. Keep default CodeQL setup disabled to avoid duplicate scans.
+
+## Phase 01.1 validation record
+
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; actual open findings still require review. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.

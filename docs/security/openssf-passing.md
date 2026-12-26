@@ -13,7 +13,7 @@ Project [18723](https://www.bestpractices.dev/en/projects/18723). Source: [offic
 | `floss_license` | Candidate Met | [LICENSE](../../LICENSE) | Public Apache-2.0 source. |
 | `floss_license_osi` | Candidate Met | [LICENSE](../../LICENSE) | OSI-approved Apache-2.0. |
 | `license_location` | Candidate Met | [LICENSE](../../LICENSE) | Root license. |
-| `documentation_basics` | Verify demo | [docs/getting-started/quickstart.md](../../docs/getting-started/quickstart.md) | Install, start, use, safe use. |
+| `documentation_basics` | Candidate Met | [docs/getting-started/quickstart.md](../../docs/getting-started/quickstart.md) | Install, start, use, safe use; synthetic demo exercised successfully by the security suite. |
 | `documentation_interface` | Candidate Met | [docs/architecture/api.md](../../docs/architecture/api.md) | Provisional library input/output. |
 | `sites_https` | Candidate Met | [README.md](../../README.md) | GitHub HTTPS homepage and repository. |
 | `discussion` | Candidate Met | [Public evidence](https://github.com/nexotiva/nexotarget/issues) | Public issues and PRs. |
@@ -56,7 +56,7 @@ Project [18723](https://www.bestpractices.dev/en/projects/18723). Source: [offic
 | `build_floss_tools` | Candidate Met | [package.json](../../package.json) | FLOSS build tools. |
 | `test` | Candidate Met | [README.md](../../README.md) | Public automated tests and invocation. |
 | `test_invocation` | Candidate Met | [package.json](../../package.json) | pnpm test/check. |
-| `test_most` | Verify coverage | [docs/architecture/ci.md](../../docs/architecture/ci.md) | Measure branch and line coverage; no percentage claimed. |
+| `test_most` | Candidate Met | [docs/architecture/ci.md](../../docs/architecture/ci.md) | [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/51894933313): 100% lines/functions and 93.94% branches in three compiled index modules; review scope for criterion. |
 | `test_continuous_integration` | Candidate Met | [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | CI on dev. |
 | `test_policy` | Candidate Met | [CONTRIBUTING.md](../../CONTRIBUTING.md) | Tests for major features/regressions. |
 | `tests_are_added` | Candidate Met | [Public evidence](https://github.com/nexotiva/nexotarget/tree/main/tests) | Core and contract tests in original foundation; new tests require validation. |
@@ -90,15 +90,19 @@ Project [18723](https://www.bestpractices.dev/en/projects/18723). Source: [offic
 
 | Criterion | Suggested status | Evidence | Rationale / outstanding action |
 |---|---|---|---|
-| `static_analysis` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | Run and review CodeQL; before major production release. |
-| `static_analysis_common_vulnerabilities` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | security-extended queries. |
+| `static_analysis` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | [CodeQL run](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded results; review open alerts before claiming remediation. |
+| `static_analysis_common_vulnerabilities` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | security-extended queries executed in [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371); alert review pending. |
 | `static_analysis_fixed` | Verify scan | [SECURITY.md](../../SECURITY.md) | Triage confirmed medium+ exploitable findings. |
 | `static_analysis_often` | Unmet suggested | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | Relevant dev pushes, not all commits or daily; cost trade-off. |
-| `dynamic_analysis` | Verify tests | [tests/security-cases.mjs](../../tests/security-cases.mjs) | Input mutation and native coverage; assess results. |
+| `dynamic_analysis` | Candidate Met | [tests/security-cases.mjs](../../tests/security-cases.mjs) | Input mutation and native coverage passed in [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313); review exact official criterion. |
 | `dynamic_analysis_unsafe` | Candidate N/A | [package.json](../../package.json) | Project source is TypeScript/JavaScript; reassess if memory-unsafe project code is added. |
-| `dynamic_analysis_enable_assertions` | Verify tests | [tests/security-cases.mjs](../../tests/security-cases.mjs) | Explicit assertions in varied-input cases. |
+| `dynamic_analysis_enable_assertions` | Candidate Met | [tests/security-cases.mjs](../../tests/security-cases.mjs) | Explicit assertions in varied-input cases passed. |
 | `dynamic_analysis_fixed` | Verify tests | [SECURITY.md](../../SECURITY.md) | Triage actual findings; no unverified claim. |
 
 ## Maintainer confirmations required
 
-Confirm 2FA, private report settings and actual report history, security knowledge (see secure-development.md), and current security alerts. Do not paste credentials, private reports or personal information. Use the questionnaire's exact criteria and details when answering. No public release is authorized by this worksheet. Validate the new code on dev, review CodeQL alerts and add exact run URLs and measured coverage after the jobs finish. The initial CI evidence relates to the original foundation only.
+Confirm 2FA, private report settings and actual report history, security knowledge (see secure-development.md), and current security alerts. Do not paste credentials, private reports or personal information. Use the questionnaire's exact criteria and details when answering. No public release is authorized by this worksheet. The dev CI and scan jobs completed. Review actual CodeQL alerts before merge; validate criterion wording and human attestations independently. The initial CI evidence relates to the original foundation only.
+
+## Phase 01.1 execution evidence
+
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; actual open findings still require review. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.

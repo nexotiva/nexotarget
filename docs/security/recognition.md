@@ -24,11 +24,14 @@ Initial dependency remediation: dev CI run 51891740942 passed the 74 tests and r
 | Branch protection and DCO | [Protect main](https://github.com/nexotiva/nexotarget/rules/30539007) | Main protected; DCO and required checks pending |
 | Vulnerability handling | SECURITY.md; private reporting settings | Policy present; settings pending |
 | Account MFA | Maintainer-side confirmation | Unverified |
-| Static analysis and test coverage | Establish baseline and evidence | Pending |
+| Static analysis and test coverage | [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313), [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) | 80 tests passed; coverage measured; CodeQL alerts require review |
 | Release integrity | SBOM, provenance and OIDC publication | Pending; no release yet |
 | External recognition | [Best Practices project 18723](https://www.bestpractices.dev/en/projects/18723) | Registered; not assessed or awarded |
 
 Next: review the current official criteria, record each applicable requirement and evidence, configure administrative controls, then conduct a point-in-time assessment without adding redundant CI jobs. Publish badges only when their actual status can be verified. Passing, Baseline, Scorecard and SLSA are distinct programs and must not be conflated.
 
 
-See [Passing criteria evidence](openssf-passing.md) for the criterion-by-criterion working assessment, and [secure development](secure-development.md) for maintainer study material. New coverage and CodeQL jobs require result review. No badge claim or invented maintainer confirmation.
+See [Passing criteria evidence](openssf-passing.md) for the criterion-by-criterion working assessment, and [secure development](secure-development.md) for maintainer study material. Coverage results verified; CodeQL execution and SARIF upload verified, but findings still require review. No badge claim or invented maintainer confirmation.
+
+
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; actual open findings still require review. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
