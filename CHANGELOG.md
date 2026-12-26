@@ -81,4 +81,6 @@
 
 - Record Phase 04.3 CI success (224 tests) after the test-source correction; real disposable PostgreSQL cooperative hook verification, Action/executor regressions and audit passed. CodeQL review, actual Claude client smoke and final compatibility remain pending. Documentation only.
 
+- Record Phase 04.3 functional acceptance: 224 tests, successful CodeQL and maintainer clean review, Windows VS Code extension smoke with server-active `UNTRUSTED_TOOL` and server-off native fail-closed refusal. Document workspace-local setup and scope limits. Phase 04.4 authorization and final integration gates remain pending. Documentation only.
+
 No released versions.
