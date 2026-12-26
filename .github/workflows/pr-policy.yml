@@ -24,4 +24,7 @@ jobs:
       - name: Verify source, merge tree and trusted CI evidence
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          NEXOTARGET_PR_NUMBER: ${{ github.event.pull_request.number }}
+          NEXOTARGET_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          NEXOTARGET_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/pr-policy.mjs main

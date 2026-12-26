@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {plainDoc,treeEntries,fingerprint,scanRelevant,needsMatrix,allowedMainSource,hasDco,validCI,validScan,findEvidence,mainGate,dcoGate} from '../scripts/pr-policy.mjs';
+import {plainDoc,treeEntries,fingerprint,scanRelevant,needsMatrix,allowedMainSource,hasDco,validCI,validScan,findEvidence,mainGate,dcoGate,eventSnapshot,loadEventPR,apiURL} from '../scripts/pr-policy.mjs';
 const a='a'.repeat(40),b='b'.repeat(40),c='c'.repeat(40),d='d'.repeat(40);
 const repo='nexotiva/nexotarget';
 const item=(path,sha=a,mode='100644',type='blob')=>({path,sha,mode,type});
@@ -69,4 +69,29 @@ test('DCO checks every commit and rejects missing author attestation',async()=>{
 
 test('DCO does not accept a sign-off as the entire commit message',()=>{
  assert.equal(hasDco({commit:{author:{name:'A',email:'a@example.invalid'},message:'Signed-off-by: A <a@example.invalid>'}}),false);
+});
+
+const eventEnv={GITHUB_REPOSITORY:repo,GITHUB_EVENT_NAME:'pull_request_target',NEXOTARGET_PR_NUMBER:'1',NEXOTARGET_BASE_SHA:a,NEXOTARGET_HEAD_SHA:b};
+test('event adapter accepts only scalar PR identifiers and intended repository/event',()=>{
+ assert.deepEqual(eventSnapshot(eventEnv,'main'),{number:1,baseRef:'main',baseSha:a,headSha:b});
+ assert.equal(eventSnapshot(eventEnv,'dco').baseRef,'dev');
+ for(const [key,value] of [['NEXOTARGET_PR_NUMBER','0'],['NEXOTARGET_PR_NUMBER','1/commits'],['NEXOTARGET_PR_NUMBER','1\n'],['NEXOTARGET_PR_NUMBER','1e3'],['NEXOTARGET_BASE_SHA','a'.repeat(40)+'\n'],['NEXOTARGET_HEAD_SHA','../secret'],['GITHUB_REPOSITORY','fork/nexotarget'],['GITHUB_EVENT_NAME','push']])
+   assert.throws(()=>eventSnapshot({...eventEnv,[key]:value},'main'));
+ assert.throws(()=>eventSnapshot(eventEnv,'unknown'));
+});
+test('event snapshot rejects a changed head, base, target branch or repository',async()=>{
+ const snap=eventSnapshot(eventEnv,'main');
+ assert.deepEqual(await loadEventPR(async path=>{assert.equal(path,'/pulls/1');return pr;},snap),pr);
+ for(const changed of [{...pr,number:2},{...pr,state:'closed'},{...pr,head:{...pr.head,sha:c}},{...pr,base:{...pr.base,sha:c}},{...pr,base:{...pr.base,ref:'dev'}},{...pr,base:{...pr.base,repo:{full_name:'fork/nexotarget'}}}])
+   await assert.rejects(loadEventPR(async()=>changed,snap),/no longer matches/);
+});
+test('API destination permits only exact fixed read endpoints',()=>{
+ for(const path of ['/pulls/1','/pulls/1/commits?per_page=100&page=3','/git/commits/'+a,'/git/trees/'+b+'?recursive=1','/actions/workflows/ci.yml/runs?branch=dev&per_page=50','/actions/workflows/codeql.yml/runs?branch=dev&per_page=50','/actions/runs/7/jobs?per_page=100&filter=latest'])
+   assert.equal(apiURL(path),'https://api.github.com/repos/nexotiva/nexotarget'+path);
+ for(const path of ['https://example.invalid/','//example.invalid/','/pulls/1\n','/pulls/1?token=x','/pulls/1/../2','/pulls/1%2Fcommits','/actions/workflows/other.yml/runs?branch=dev&per_page=50','/git/trees/'+a+'?recursive=1&extra=x','/pulls/1/commits?per_page=100&page=4','/contents/.env'])
+   assert.throws(()=>apiURL(path),/Disallowed/);
+});
+test('DCO fails closed when base changes',async()=>{
+ const p={...pr,base:{...pr.base,ref:'dev'}};
+ await assert.rejects(dcoGate(async()=>({...p,base:{...p.base,sha:c}}),p),/PR changed/);
 });

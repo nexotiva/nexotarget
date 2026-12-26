@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+const REPOSITORY = 'nexotiva/nexotarget';
+const API_ROOT = 'https://api.github.com/repos/nexotiva/nexotarget';
 const ROOT_DOCS = new Set(["README.md","CHANGELOG.md","DECISIONS.md","PROJECT_STATUS.md","ROADMAP.md","CONTRIBUTING.md","GOVERNANCE.md","SECURITY.md","CODE_OF_CONDUCT.md","AGENTS.md"]);
 const sha = x => typeof x === 'string' && /^[0-9a-f]{40}$/.test(x);
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -91,7 +92,7 @@ export async function mainGate(api,pr,repo) {
     await new Promise(resolve=>setTimeout(resolve,1000));
     current=await api('/pulls/'+pr.number);
   }
-  if(!allowedMainSource(current,repo)||current.head.sha!==pr.head.sha||current.base.sha!==pr.base.sha||current.state!=='open')
+  if(current.number!==pr.number||!allowedMainSource(current,repo)||current.head.sha!==pr.head.sha||current.base.sha!==pr.base.sha||current.state!=='open')
     throw Error('PR changed; rerun gate');
   if(current.mergeable!==true||!sha(current.merge_commit_sha)) throw Error('Merge tree not ready or conflict; rerun gate');
   const [base,head,merge]=await Promise.all([loadTree(api,pr.base.sha),loadTree(api,pr.head.sha),loadTree(api,current.merge_commit_sha)]);
@@ -103,13 +104,13 @@ export async function mainGate(api,pr,repo) {
   if(!same(fingerprint(base,scanRelevant),fingerprint(head,scanRelevant)))
     evidence.codeql=await findEvidence(api,repo,'codeql.yml',head,scanRelevant,validScan);
   const end=await api('/pulls/'+pr.number);
-  if(!allowedMainSource(end,repo)||end.head.sha!==pr.head.sha||end.base.sha!==pr.base.sha||end.state!=='open'||end.mergeable!==true||end.merge_commit_sha!==current.merge_commit_sha) throw Error('PR changed during gate');
+  if(end.number!==pr.number||!allowedMainSource(end,repo)||end.head.sha!==pr.head.sha||end.base.sha!==pr.base.sha||end.state!=='open'||end.mergeable!==true||end.merge_commit_sha!==current.merge_commit_sha) throw Error('PR changed during gate');
   return evidence;
 }
 export async function dcoGate(api,pr) {
-  if(pr.base?.ref!=='dev'||!Number.isSafeInteger(pr.number)||pr.number<1||!sha(pr.head?.sha)) throw Error('Invalid contribution PR');
+  if(pr.base?.ref!=='dev'||pr.base?.repo?.full_name!==REPOSITORY||!sha(pr.base?.sha)||!Number.isSafeInteger(pr.number)||pr.number<1||!sha(pr.head?.sha)) throw Error('Invalid contribution PR');
   const current=await api('/pulls/'+pr.number);
-  if(current.head.sha!==pr.head.sha||current.base.ref!=='dev'||current.state!=='open') throw Error('PR changed; rerun DCO');
+  if(current.number!==pr.number||current.head?.sha!==pr.head.sha||current.base?.ref!=='dev'||current.base?.repo?.full_name!==REPOSITORY||current.base?.sha!==pr.base.sha||current.state!=='open') throw Error('PR changed; rerun DCO');
   // GitHub PR commits endpoint has a 250-commit maximum. Split oversized PRs.
   if(!Number.isSafeInteger(current.commits)||current.commits<1||current.commits>250) throw Error('Invalid or oversized PR; split the contribution');
   let commits=[];
@@ -122,24 +123,51 @@ export async function dcoGate(api,pr) {
   const bad=commits.filter(c=>!hasDco(c)).map(c=>c.sha);
   if(bad.length) throw Error('Missing matching author DCO trailer on commit(s): '+bad.join(', '));
   const end=await api('/pulls/'+pr.number);
-  if(end.head.sha!==pr.head.sha||end.base.ref!=='dev'||end.state!=='open') throw Error('PR changed during DCO check');
+  if(end.number!==pr.number||end.head?.sha!==pr.head.sha||end.base?.ref!=='dev'||end.base?.repo?.full_name!==REPOSITORY||end.base?.sha!==pr.base.sha||end.state!=='open') throw Error('PR changed during DCO check');
   return commits.length;
 }
+// GitHub supplies these three scalar values via workflow env, not a file.
+// They describe an event snapshot, not authorization. Re-read the PR over
+// the fixed GitHub API and require an exact match before evaluating policy.
+export function eventSnapshot(env,kind) {
+  if(env.GITHUB_REPOSITORY!==REPOSITORY||env.GITHUB_EVENT_NAME!=='pull_request_target'||
+    !['main','dco'].includes(kind)) throw Error('Unexpected repository, event or gate mode');
+  if(typeof env.NEXOTARGET_PR_NUMBER!=='string'||!/^[1-9][0-9]{0,14}$/.test(env.NEXOTARGET_PR_NUMBER)||
+    env.NEXOTARGET_PR_NUMBER.trim()!==env.NEXOTARGET_PR_NUMBER||
+    !sha(env.NEXOTARGET_BASE_SHA)||!sha(env.NEXOTARGET_HEAD_SHA)||
+    env.NEXOTARGET_BASE_SHA.length!==40||env.NEXOTARGET_HEAD_SHA.length!==40)
+    throw Error('Invalid PR event identifiers');
+  const number=Number(env.NEXOTARGET_PR_NUMBER);
+  if(!Number.isSafeInteger(number)||number<1) throw Error('Invalid PR number');
+  return {number,baseRef:kind==='main'?'main':'dev',baseSha:env.NEXOTARGET_BASE_SHA,headSha:env.NEXOTARGET_HEAD_SHA};
+}
+export async function loadEventPR(api,snapshot) {
+  const pr=await api('/pulls/'+snapshot.number);
+  if(pr.number!==snapshot.number||pr.state!=='open'||
+    pr.base?.repo?.full_name!==REPOSITORY||pr.base?.ref!==snapshot.baseRef||
+    pr.base?.sha!==snapshot.baseSha||pr.head?.sha!==snapshot.headSha)
+    throw Error('PR no longer matches the event snapshot');
+  return pr;
+}
+// Narrow GET allowlist: no arbitrary URLs, headers, query strings or files.
+export function apiURL(path) {
+  if(typeof path!=='string'||path.trim()!==path||
+    !/^(?:\/pulls\/[1-9][0-9]*(?:\/commits\?per_page=100&page=[123])?|\/git\/commits\/[0-9a-f]{40}|\/git\/trees\/[0-9a-f]{40}\?recursive=1|\/actions\/workflows\/(?:ci|codeql)\.yml\/runs\?branch=dev&per_page=50|\/actions\/runs\/[1-9][0-9]*\/jobs\?per_page=100&filter=latest)$/.test(path))
+    throw Error('Disallowed GitHub API path');
+  return API_ROOT+path;
+}
 async function run() {
-  const repo=process.env.GITHUB_REPOSITORY;
-  if(repo!=='nexotiva/nexotarget'||!process.env.GITHUB_TOKEN||!process.env.GITHUB_EVENT_PATH) throw Error('Unexpected repository or missing trusted runtime inputs');
-  const pr=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).pull_request;
-  if(!pr) throw Error('Missing PR event');
+  const kind=process.argv[2];
+  const snapshot=eventSnapshot(process.env,kind);
+  if(!process.env.GITHUB_TOKEN) throw Error('Missing read-only API token');
   const api=async path=>{
-    if(typeof path!=='string'||!path.startsWith('/')||path.includes('..')||path.includes('\\')) throw Error('Invalid API path');
-    const res=await fetch('https://api.github.com/repos/'+repo+path,{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(15000)});
+    const res=await fetch(apiURL(path),{method:'GET',headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(15000)});
     if(!res.ok) throw Error('GitHub API request failed: '+res.status);
     return res.json();
   };
-  const kind=process.argv[2];
-  if(kind==='main') console.log('Integration evidence: '+JSON.stringify(await mainGate(api,pr,repo)));
-  else if(kind==='dco') console.log('Verified DCO trailers: '+await dcoGate(api,pr));
-  else throw Error('Unknown gate mode');
+  const pr=await loadEventPR(api,snapshot);
+  if(kind==='main') console.log('Integration evidence: '+JSON.stringify(await mainGate(api,pr,REPOSITORY)));
+  else console.log('Verified DCO trailers: '+await dcoGate(api,pr));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
   run().catch(e=>{console.error('Gate failed: '+e.message);process.exitCode=1;});
