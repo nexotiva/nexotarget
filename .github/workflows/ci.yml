@@ -61,6 +61,20 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm install --global pnpm@10.24.0 --ignore-scripts
+      # Temporary, trusted dev-only lock generation; never produces a passing CI run.
+      - name: Generate candidate lockfile with pnpm
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[lock bootstrap]') }}
+        shell: bash
+        run: |
+          pnpm --filter @nexotiva/nexotarget-sdk add postgres@4.3.0 --save-exact --lockfile-only --ignore-scripts
+          echo NX_LOCK_BEGIN
+          base64 -w 120 pnpm-lock.yaml
+          echo NX_LOCK_END
+          echo NX_MANIFEST_BEGIN
+          base64 -w 120 packages/sdk/package.json
+          echo NX_MANIFEST_END
+          echo 'Candidate lockfile generated. This bootstrap is not validation.'
+          exit 1
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build and run Vitest
         if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.node == 24 && ((github.event_name == 'workflow_dispatch' && inputs.coverage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci coverage]')))) }}
