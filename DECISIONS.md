@@ -166,3 +166,7 @@ Use an explicit `run --execute` trusted operator CLI, not an agent-facing execut
 ### Phase 04 consolidated validation evidence
 
 Primary CI and Linux/Windows matrix jobs passed for `9e900f5`; CodeQL execution succeeded. The macOS queue is not a compatibility waiver. Preserve the original full validation gate and require maintainer alert review and offline smoke. No automatic retry or distribution.
+
+### Final compatibility evidence
+
+Both queued macOS jobs completed successfully without retry; all six jobs in CI 52008256685 passed on the unchanged technical tree. The compatibility gate is satisfied, not waived. Maintainer security review, offline smoke and separate integration authorization remain required.

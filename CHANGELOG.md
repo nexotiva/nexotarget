@@ -87,4 +87,6 @@
 
 - Record consolidated primary CI success: 236 tests and disposable protected CLI checks; Linux and Windows Node 24/26 passed, CodeQL completed successfully, macOS jobs queued. Maintainer alert review and offline smoke still required. Documentation only.
 
+- Record final compatibility: both previously queued macOS jobs passed 221 product tests each; all six Linux/macOS/Windows Node 24/26 jobs passed on the final technical tree. No rerun; maintainer security review and smoke pending. Documentation only.
+
 No released versions.

@@ -1,11 +1,11 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 cooperative hook functionally accepted on dev after routine CI, maintainer CodeQL review and VS Code extension smoke; Phase 04.4/04.5 implemented; primary CI, Linux/Windows compatibility and CodeQL execution passed; macOS, maintainer alert review and offline smoke pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 cooperative hook functionally accepted on dev after routine CI, maintainer CodeQL review and VS Code extension smoke; Phase 04.4/04.5 implemented; primary CI, full Linux/macOS/Windows compatibility and CodeQL execution passed; maintainer alert review and offline smoke pending.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
-| Compatibility | Final candidate Linux/Windows Node 24/26 passed (4/6); macOS 24/26 queued; full gate pending |
+| Compatibility | Final candidate Linux/macOS/Windows Node 24/26 passed (6/6), CI 52008256685 |
 | Latest primary CI | 236 tests passed (221 product + 15 policy), commit `9e900f5` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1–04.3 accepted; 04.4/04.5 implemented and primary CI passed; macOS, security review and smoke pending |
+| Phase 04 | 04.1–04.3 accepted; 04.4/04.5 implemented, full CI passed; security review and smoke pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -168,3 +168,7 @@ Maintainer authorized implementing the remainder of Phase 04 as one batch on dev
 ### Consolidated Phase 04 validation (2026-12-26)
 
 On 2026-12-26, the consolidated technical revision `9e900f50b1ab5feed913abbf58025ffa9850564a` passed the primary Ubuntu/Node 24 job in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685): 221 product tests (10 protected handoff + 2 DX additions) and 15 governance tests, 236 total; frozen install, build, generated schemas and lockfile, disposable PostgreSQL integration, actual Action refusal and dependency audit (no known vulnerabilities reported). The new protected CLI refused a wrong target and forged signature, two supervised workers raced one signed approval with exactly one commit, the reference worker refused replay, and independent administrator checks confirmed exactly one approved staging table and one durable ledger entry, with the alternate target unchanged. Existing Action, hook, executor and Git regressions passed. Ubuntu/Node 26 and Windows/Node 24 and 26 jobs also completed successfully. Both macOS jobs remained queued without executed steps at evidence capture; the six-job compatibility gate is not satisfied. [CodeQL 52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) completed successfully on the same revision; maintainer review of the actual alert view and final offline smoke are outstanding. No new live Neon operation, paid resource, workflow rerun, main integration or release. Keep the existing matrix run; do not repeat successful jobs or waive the macOS gate.
+
+### Final compatibility matrix — complete (2026-12-26)
+
+On 2026-12-26, both previously queued macOS jobs in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) completed successfully on technical revision `9e900f50b1ab5feed913abbf58025ffa9850564a`: [macOS/Node 24](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804286294) and [macOS/Node 26](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804285956), each with all 9 test files and 221 product tests passing. The complete six-job Linux/macOS/Windows Node 24/26 matrix is now successful. The primary job additionally passed 15 governance tests and the disposable integration/audit checks already recorded. The intervening commit `6235ac5` changed only Markdown documentation; the validated technical tree remains unchanged. CodeQL execution also succeeded on that technical revision; maintainer alert review and final offline smoke remain pending. No rerun was needed, no new paid resource or main integration, and no release authorization.
