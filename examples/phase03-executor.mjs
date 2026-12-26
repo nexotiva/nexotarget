@@ -1,8 +1,7 @@
 // One-shot reference worker for a trusted operator-owned process.
 // The agent may supply only the stdin envelope. Never let it launch this worker
 // with its own environment/configuration or read the worker's secrets.
-import {readFile,stat} from 'node:fs/promises';
-import {isAbsolute} from 'node:path';
+import {readOperatorConfig} from './operator-config.mjs';
 import {createProtectedExecutor} from '@nexotiva/nexotarget-sdk';
 const safeError=()=>{console.error('Protected executor worker rejected configuration or input.');process.exitCode=2;};
 async function readEnvelope(){
@@ -21,10 +20,7 @@ async function readEnvelope(){
 async function main(){
   if(process.env.NEXOTARGET_DISPOSABLE_ONLY!=='YES')throw Error('Disposable opt-in required');
   const path=process.env.NEXOTARGET_PHASE03_OPERATOR_CONFIG;
-  if(!path||!isAbsolute(path))throw Error('Trusted absolute config path required');
-  const info=await stat(path);
-  if(!info.isFile()||info.size>131072)throw Error('Invalid config');
-  const config=JSON.parse(await readFile(path,'utf8'));
+  const config=await readOperatorConfig(path);
   if(!Array.isArray(config.registrations)||config.registrations.length>1000)throw Error('Invalid config');
   const registrations=[],secrets=new Map();
   for(const {passwordEnv,apiKeyEnv,...target} of config.registrations){

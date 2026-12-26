@@ -45,4 +45,6 @@
 
 - Preserve sanitized setup error messages after shared-session refactor; routine CI 51991092875 passed all 152 product and 14 policy tests, real protected PostgreSQL execution/replay/wrong-target state checks, schema consistency and dependency audit. CodeQL completed successfully on the exact revision; private alert review remains maintainer-only and must be confirmed. Compatibility and live Neon write support remain unvalidated.
 
+- Address CodeQL High finding #2 (potential file-system race in reference worker): bind validation and bounded reads to one file descriptor, compare metadata, reject unsafe POSIX file types/permissions, preserve operator ACL trust boundary, add six regression tests. CI/CodeQL and closure review pending.
+
 No released versions.
