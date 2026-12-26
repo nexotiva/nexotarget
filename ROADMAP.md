@@ -3,7 +3,8 @@
 Upstream development uses `dev`; `main` receives validated milestones only. The first main milestone is the advisory foundation, not the v0.1.0 protected-execution alpha.
 
 - Phase 00: foundation and scope approved; npm namespace and trademark checks remain open.
-- Phase 01: governance, contracts, decision engine, CI and reviewed dependency lockfile; final locked compatibility validation before integration.
+- Phase 01: governance, contracts, decision engine, CI and reviewed dependency lockfile; technical validation complete (six compatibility jobs passed).
+- Phase 01.1: OpenSSF recognition preparation: criteria-by-criteria evidence, repository administrative controls, initial Scorecard assessment and Best Practices registration. No badge claimed; do not delay the functional MVP merely to optimize scores.
 - Phase 02: PostgreSQL and Neon evidence resolvers; Git context only.
 - Phase 03: isolated typed executor; same-session revalidation and two disposable database demonstration.
 - Phase 04: CLI, GitHub Action, cooperative Claude Code hook, documentation.

@@ -10,6 +10,10 @@ NexoTarget compares operator-authorized intent with a resolved resource identity
 
 The first planned demonstration is a reviewed PostgreSQL migration intended for staging with a connection pointing to production. A future isolated executor must reject the mismatch without writing to either database.
 
+## Foundation milestone
+
+Phase 01 technical foundation validated on Linux, macOS and Windows with Node.js 24 and 26 using frozen dependencies. The [final CI run](https://github.com/nexotiva/nexotarget/actions/runs/51892118343) passed all six jobs, including the primary runner's 74-test suite, generated-schema check and dependency audit. This is an internal advisory foundation, not a product release or enforcement guarantee.
+
 ## Development
 
 Use Node.js 24 or 26 and pnpm 10.24.0. Dependencies are pinned in the reviewed pnpm lockfile. Use frozen installs; never bypass lockfile validation.
@@ -24,7 +28,7 @@ Development takes place on `dev`; validated changes enter `main` by pull request
 
 Generated [request](packages/schemas/json-schema/request.schema.json) and [result](packages/schemas/json-schema/result.schema.json) schemas are available for tooling; they do not grant execution authority.
 
-See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md).
+See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) [security policy](SECURITY.md) and [open source recognition plan](docs/security/recognition.md).
 
 Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).
 

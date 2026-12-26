@@ -1,6 +1,6 @@
 # Project status
 
-Phase 00 scope approved. Phase 01 in progress.
+Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 recognition preparation is next. Administrative controls and formal founder-document revisions are tracked separately.
 
 - [x] Initial pure decision engine.
 - [x] Zod contracts and JSON Schema generation source.
@@ -8,8 +8,10 @@ Phase 00 scope approved. Phase 01 in progress.
 - [x] Initial Linux CI: 74 tests passed (62 core and 12 contract cases).
 - [x] Initial governance and CI definitions.
 - [x] Review and commit the generated pnpm lockfile and request/result schemas; require frozen installs.
-- [ ] Confirm full TypeScript build, Vitest suite and schema generation on Node 24/26 and all CI platforms with the reviewed lockfile on dev.
-- [ ] Review security policy, DCO enforcement, branch rules, private reporting and dependency audit.
+- [x] Final frozen-lockfile CI passed all six Node/OS jobs. Schema drift check and dependency audit passed on the primary runner.
+- [x] Final dependency audit reported no known vulnerabilities at validation time.
+- [ ] Configure branch protection, private vulnerability reporting and DCO enforcement; verify owner MFA separately.
+- [ ] Reconcile approved changes into private founder-document revision v0.2 (do not publish internal documents).
 - [ ] Validate name/npm namespace and formal trademark clearance before distribution.
 - [ ] Implement authenticated resolvers and executor, integration tests and real evidence.
 - [ ] Document applicable OpenSSF/SLSA controls and verified evidence.
@@ -18,4 +20,4 @@ No packages or releases have been published. No database operations, production 
 
 ## CI efficiency and dependency remediation
 
-The initial dev audit reported five advisories (three moderate, two critical in the Vitest 3 transitive dependency tinypool). The test runner has been updated to Vitest 5.1.2, whose worker pool no longer uses tinypool. Dev CI run 51891740942 passed 74/74 tests and reported no known vulnerabilities using Vitest 5.1.2. The reviewed lockfile contains no tinypool dependency. Generated files were recovered with matching SHA-256 digests. Final frozen-lockfile compatibility and audit results are pending; previous dependency-tree results are not a substitute.
+The initial dev audit reported five advisories (three moderate, two critical in the Vitest 3 transitive dependency tinypool). The test runner has been updated to Vitest 5.1.2, whose worker pool no longer uses tinypool. Dev CI run 51891740942 passed 74/74 tests and reported no known vulnerabilities using Vitest 5.1.2. The reviewed lockfile contains no tinypool dependency. Generated files were recovered with matching SHA-256 digests. Final [CI run 51892118343](https://github.com/nexotiva/nexotarget/actions/runs/51892118343) on commit `5bb424edcac0c32d153fde0bf1f681fc4bf8f544` completed successfully: all six jobs passed, and the Ubuntu/24 log confirms 74/74 tests, schema consistency and no known vulnerabilities. The following documentation-only milestone commit does not change the validated code or workflow.
