@@ -24,3 +24,4 @@ On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9
 ## Compliance checkpoint — Baseline Level 1
 
 The v2026.08.28 Baseline worksheet covers all 24 controls. Public GitHub evidence and maintainer-confirmed administrative settings are explicitly distinguished. Submission and badge verification remain pending authenticated OpenSSF access; no release or Phase 02 implementation is authorized by this checkpoint.
+\n\nThe OpenSSF Baseline Level 1 badge was awarded and verified on 2026-12-26 under criteria v2026.08.28. Passing remains valid.\n
