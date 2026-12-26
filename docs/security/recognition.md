@@ -21,11 +21,14 @@ Initial dependency remediation: dev CI run 51891740942 passed the 74 tests and r
 | Tests and build | Final CI run 51892118343 | Verified for foundation |
 | Dependency hygiene | pnpm-lock.yaml, frozen installs, audit log | Verified at that revision |
 | Workflow permissions | CI read-only permissions and SHA-pinned actions | Present |
-| Branch protection and DCO | Repository settings, sign-off enforcement | Pending |
+| Branch protection and DCO | [Protect main](https://github.com/nexotiva/nexotarget/rules/30539007) | Main protected; DCO and required checks pending |
 | Vulnerability handling | SECURITY.md; private reporting settings | Policy present; settings pending |
 | Account MFA | Maintainer-side confirmation | Unverified |
 | Static analysis and test coverage | Establish baseline and evidence | Pending |
 | Release integrity | SBOM, provenance and OIDC publication | Pending; no release yet |
-| External recognition | Best Practices registration, Baseline criteria mapping, point-in-time Scorecard | Not yet assessed |
+| External recognition | [Best Practices project 18723](https://www.bestpractices.dev/en/projects/18723) | Registered; not assessed or awarded |
 
 Next: review the current official criteria, record each applicable requirement and evidence, configure administrative controls, then conduct a point-in-time assessment without adding redundant CI jobs. Publish badges only when their actual status can be verified. Passing, Baseline, Scorecard and SLSA are distinct programs and must not be conflated.
+
+
+See [Passing criteria evidence](openssf-passing.md) for the criterion-by-criterion working assessment, and [secure development](secure-development.md) for maintainer study material. New coverage and CodeQL jobs require result review. No badge claim or invented maintainer confirmation.

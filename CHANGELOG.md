@@ -15,4 +15,9 @@
 - Validate the technical foundation: all six Node/OS CI jobs passed, with 74 tests, schema consistency and dependency audit confirmed on the primary runner.
 - Add Phase 01.1 recognition preparation and record remaining administrative controls.
 
+- Add quickstart, synthetic demonstration, complete interface/reason reference, release and security review policies.
+- Add deterministic malformed-input, identity, expiry and fail-closed tests; reuse cases for native coverage without a new dependency.
+- Configure SHA-pinned CodeQL advanced scanning for relevant dev changes.
+- Record verified branch protection and initial OpenSSF Passing criteria evidence.
+
 No released versions.

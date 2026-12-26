@@ -30,3 +30,7 @@ Use the reviewed pnpm lockfile and frozen installs for every CI job. Keep genera
 ## D01-04 — Foundation validation and recognition preparation
 
 The technical foundation passed the frozen-lockfile compatibility matrix in CI run 51892118343 at `5bb424edcac0c32d153fde0bf1f681fc4bf8f544`. Subsequent documentation-only updates may reuse this evidence after comparing the exact diff. Integrate the foundation through the authorized dev-to-main PR, not as a package or product release. Begin Phase 01.1 with a documented evidence inventory; repository administration and private founder-document revisions remain outstanding. No security certification or external approval is implied.
+
+## D01-05 — Compliance evidence without redundant jobs
+
+Retain Vitest for routine checks. For a coverage run use the same registered tests in the native Node test runner instead of Vitest on that job; no extra dependency or duplicate suite. CodeQL scans relevant dev changes on one standard Linux runner; do not duplicate scans on main merges. New public docs distinguish the advisory foundation from future production release. OpenSSF project 18723 is registered; only the maintainer may attest knowledge or edit authenticated assessment answers. Repository protection verified; status-check enforcement and DCO remain tracked.
