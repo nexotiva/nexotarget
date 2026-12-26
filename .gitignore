@@ -7,3 +7,5 @@ coverage/
 !.env.example
 .local-build/
 *.log
+
+.vitest/

@@ -25,3 +25,7 @@ Development takes place on `dev`; validated changes enter `main` by pull request
 See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md).
 
 Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).
+
+### CI policy
+
+Routine code changes run one Linux / Node 24 validation. The `dev` push is the single source of CI for upstream changes; PRs into `main` and pushes to `main` do not duplicate the same suite. External PRs into `dev` receive their own validation. Markdown-only changes do not trigger the suite. Full Node 24/26 and Linux/macOS/Windows coverage is required at milestones, runtime or dependency changes, and before the first foundation merge; request it with `[ci full]` in a trusted `dev` commit or the manual compatibility input when available. See [CI policy](docs/architecture/ci.md).

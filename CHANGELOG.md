@@ -8,3 +8,6 @@
 - Adopt dev-to-main upstream workflow; bootstrap reproducible dependency lockfile.
 
 No released versions.
+
+- Reduce redundant CI triggers and use a single routine runner; retain milestone compatibility validation.
+- Update Vitest to 5.1.2 to remove the vulnerable tinypool dependency; verification pending.

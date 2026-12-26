@@ -18,3 +18,7 @@ The founder approved the Phase 00 scope. The Phase 01 implementation uses an int
 ## D01-01 — Upstream branches
 
 Approved by the founder: maintain `dev` and `main` only. Validate on `dev`, integrate via pull request into `main`. Keep README and applicable documentation current at each milestone. Existing retired feature branch is not used.
+
+## D01-02 — Efficient CI
+
+Founder direction: avoid unnecessary and duplicate Actions jobs. Routine upstream validation is triggered once on dev for relevant changes, with external PR validation targeting dev. Use a single Linux/Node 24 job by default; no duplicate main push or main PR suite. Preserve the full six-combination matrix for milestones and changes affecting runtime, dependencies or compatibility. Superseded runs in the same group are cancelled. Do not weaken security or merge gates.

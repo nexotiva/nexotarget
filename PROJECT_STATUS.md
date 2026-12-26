@@ -15,3 +15,7 @@ Phase 00 scope approved. Phase 01 in progress.
 - [ ] Document applicable OpenSSF/SLSA controls and verified evidence.
 
 No packages or releases have been published. No database operations, production testing, external audits or security certifications have been completed.
+
+## CI efficiency and dependency remediation
+
+The initial dev audit reported five advisories (three moderate, two critical in the Vitest 3 transitive dependency tinypool). The test runner has been updated to Vitest 5.1.2, whose worker pool no longer uses tinypool. Remediation is pending a fresh lockfile, audit and CI confirmation. The first bootstrap uses one Linux job; validate the locked dependency tree with the full compatibility matrix before main. Do not count previous results against the new dependency tree.
