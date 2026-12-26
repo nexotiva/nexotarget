@@ -1,5 +1,7 @@
 # NexoTarget
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
+
 **Verify before you execute.**
 
 Execution target verification for developers, AI agents and automation.
@@ -41,4 +43,4 @@ Routine code changes run one Linux / Node 24 validation. The `dev` push is the s
 
 Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
 
-Security analysis: CodeQL is configured on relevant dev source changes and on demand. Run `pnpm demo` after the build for an offline synthetic example. To measure coverage use `pnpm build` then `pnpm test:coverage` instead of rerunning the same suite. OpenSSF registration: [project 18723](https://www.bestpractices.dev/en/projects/18723), assessment in progress; no Passing badge is claimed. See [criteria evidence](docs/security/openssf-passing.md).
+Security analysis: CodeQL is configured on relevant dev source changes and on demand. Run `pnpm demo` after the build for an offline synthetic example. To measure coverage use `pnpm build` then `pnpm test:coverage` instead of rerunning the same suite. OpenSSF Best Practices Passing awarded (maintainer received the award notice on 2026-12-26); see [project 18723](https://www.bestpractices.dev/en/projects/18723) for the live status. The badge recognizes reported practices and does not certify production readiness or the absence of vulnerabilities. See [criteria evidence](docs/security/openssf-passing.md).
