@@ -25,3 +25,9 @@ Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiv
 On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.
 
 Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the validated Phase 01.2 candidate into main at `36851f2f0fdb6e2601ca91a7838da69ed72ed03c`. This documentation-only follow-up synchronizes dev with that merge and exercises the trusted-base integration-gate without repeating product CI. The live result and required-check ruleset activation must be verified separately.
+
+
+## Baseline Level 1 checkpoint
+
+The repository now contains a complete v2026.08.28 worksheet for all 24 controls. Public evidence is independently verified; private organization settings and alert state are labeled maintainer-confirmed. Remaining acceptance steps are authenticated form submission, public Baseline badge verification, and live integration-gate observation. Do not close Phase 01.2 or start Phase 02 until those checks are recorded.
+\n\n- [x] Submit and verify official OpenSSF Baseline Level 1 badge (v2026.08.28; 24/24 controls).\n- [ ] Observe the final integration-gate on this documentation PR and merge to main.\n

@@ -58,3 +58,9 @@ Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiv
 On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.
 
 The validated consolidation was integrated through [PR #6](https://github.com/nexotiva/nexotarget/pull/6). Live integration check verification and required ruleset enforcement are tracked in the completion checklist.
+
+
+## OpenSSF Baseline Level 1 assessment
+
+The repository evidence worksheet now matches criteria version v2026.08.28 and records each of the 24 controls, including the distinction between public verification and maintainer-confirmed administrative settings: [Baseline evidence worksheet](docs/security/openssf-baseline.md). The authenticated form was submitted successfully and the official Baseline Level 1 badge is now public: https://www.bestpractices.dev/en/projects/18723/baseline-1 The existing OpenSSF Best Practices Passing badge remains unchanged.
+\n\nBaseline Level 1 awarded on 2026-12-26 under criteria v2026.08.28. The official badge is linked above; Passing remains active at https://www.bestpractices.dev/en/projects/18723/passing.\n

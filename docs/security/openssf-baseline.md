@@ -1,32 +1,40 @@
 # OSPS Baseline Level 1 — evidence worksheet
 
-Source: [OSPS Baseline 2026.08.28, Level 1](https://baseline.openssf.org/versions/2026-08-28.html#level-1). 24 controls, using their official identifiers. This is a candidate assessment dated 2026-12-26, not a submitted form or badge. Evidence must be on main before submission. Confirm the assessment form's actual criteria version; do not automatically transpose answers between versions. "Confirmed" means repository/API evidence or a specifically stated maintainer confirmation, not an independent audit. Release-conditioned criteria remain inapplicable only while there are no releases and if the form permits N/A.
+Assessment date: 2026-12-26. Criteria version: v2026.08.28 (confirmed on the OpenSSF form at https://www.bestpractices.dev/en/projects/18723/baseline-1). The authenticated form was submitted successfully and the public Baseline Level 1 badge was verified at https://www.bestpractices.dev/en/projects/18723/baseline-1.
 
-| ID | Candidate status | Project evidence / justification |
+Evidence labels: Verified = public repository or GitHub API; Maintainer-confirmed = authenticated/private setting reported by Lucas Pinheiro; N/A = conditional criterion not applicable and subject to the form permitting N/A.
+
+| ID | Assessment | Evidence and justification |
 |---|---|---|
-| OSPS-AC-01.01 | Maintainer-confirmed | The maintainer confirmed MFA and organization security settings; [organization security](https://github.com/organizations/nexotiva/settings/security). No independent private-account access. |
-| OSPS-AC-02.01 | Verify | Sole maintainer confirmed; [organization member privileges](https://github.com/organizations/nexotiva/settings/member_privileges) must show manual assignment or minimum default privilege. A single member alone does not prove the control. |
-| OSPS-AC-03.01 | Evidenced | [Protect main](https://github.com/nexotiva/nexotarget/rules/30539007) requires PRs with no bypass actors. |
-| OSPS-AC-03.02 | Evidenced | Same ruleset prohibits primary-branch deletion; [Protect dev](https://github.com/nexotiva/nexotarget/rules/30561670) also protects dev. |
-| OSPS-BR-01.01 | Candidate | [CI policy](../architecture/ci.md), [CI workflow](../../.github/workflows/ci.yml), [PR policy helper](../../scripts/pr-policy.mjs): fixed commands, validated SHA/PR inputs, no interpolation of arbitrary PR metadata into shell. Verify final workflow evidence. |
-| OSPS-BR-01.03 | Candidate | [CI](../../.github/workflows/ci.yml) uses read-only permissions and no persisted credentials; [integration workflow](../../.github/workflows/pr-policy.yml) runs trusted base code only. External contributor execution requires approval per screenshot; review all secrets/environments and actual runs. |
-| OSPS-BR-03.01 | Evidenced | Official repository, issue tracker, website and security channels in [README](../../README.md) and [SECURITY](../../SECURITY.md) use HTTPS. |
-| OSPS-BR-03.02 | Evidenced | Public source via authenticated HTTPS GitHub channels; [release policy](../release-policy.md). No distributed package or release yet. |
-| OSPS-BR-07.01 | Maintainer-confirmed | [.gitignore](../../.gitignore) excludes environment files and logs; secret scanning/push protection confirmed, [security policy](../../SECURITY.md). |
-| OSPS-DO-01.01 | Not yet applicable | [No releases](https://github.com/nexotiva/nexotarget/releases); [quickstart](../getting-started/quickstart.md) covers current advisory functionality; reevaluate for first release. |
-| OSPS-DO-02.01 | Not yet applicable | No releases; [CONTRIBUTING](../../CONTRIBUTING.md) already explains issue reporting. |
-| OSPS-GV-02.01 | Evidenced | [Public issues](https://github.com/nexotiva/nexotarget/issues) and PRs enable discussion and suggestions. |
-| OSPS-GV-03.01 | Evidenced | [CONTRIBUTING](../../CONTRIBUTING.md) outlines contribution process. |
-| OSPS-LE-02.01 | Evidenced | [Apache-2.0](../../LICENSE) is an OSI-approved license. |
-| OSPS-LE-02.02 | Not yet applicable | No released software assets; [release policy](../release-policy.md) requires appropriate licensing. Confirm applicability in form. |
-| OSPS-LE-03.01 | Evidenced | [LICENSE](../../LICENSE) at repository root. |
-| OSPS-LE-03.02 | Not yet applicable | No release assets; include license and notices in each distributed artifact before release. |
-| OSPS-QA-01.01 | Evidenced | [Public source](https://github.com/nexotiva/nexotarget) at stable URL. |
-| OSPS-QA-01.02 | Evidenced | [Public history](https://github.com/nexotiva/nexotarget/commits/main/); protected main preserves history with merge commits. |
-| OSPS-QA-02.01 | Evidenced | [Workspace manifest](../../package.json), per-package manifests and [lockfile](../../pnpm-lock.yaml). |
-| OSPS-QA-04.01 | Not yet applicable | Single authoritative repository, multiple workspace packages; document additional codebases if introduced. |
-| OSPS-QA-05.01 | Evidenced | Reviewed tracked tree contains source/configuration/generated JSON schemas but no generated executable files; [.gitignore](../../.gitignore) excludes dist. |
-| OSPS-QA-05.02 | Evidenced | Reviewed tracked tree contains no unreviewable binary artifacts. |
-| OSPS-VM-02.01 | Evidenced | [SECURITY](../../SECURITY.md) links to private reporting and maintainer contact. |
+| OSPS-AC-01.01 | Met — maintainer-confirmed | The maintainer confirmed MFA is required for organization access. Public project: https://github.com/nexotiva/nexotarget. Organization security settings were not readable through the connector. |
+| OSPS-AC-02.01 | Met — verified/maintainer-confirmed | Organization default collaborator permission is Read, confirmed by the maintainer; repository is administered under https://github.com/nexotiva. Recheck if membership policy changes. |
+| OSPS-AC-03.01 | Met — verified | Protect main is active, requires pull requests, has no bypass actors and current_user_can_bypass=never: https://github.com/nexotiva/nexotarget/rules/30539007. |
+| OSPS-AC-03.02 | Met — verified | Protect main and Protect dev both contain deletion rules and are active: https://github.com/nexotiva/nexotarget/rules/30539007 and https://github.com/nexotiva/nexotarget/rules/30561670. |
+| OSPS-BR-01.01 | Met — verified | CI validates matrix values and uses fixed SHA-pinned actions: https://github.com/nexotiva/nexotarget/blob/main/.github/workflows/ci.yml. The integration and DCO helpers validate PR/base/head identifiers and reject malformed or stale values: https://github.com/nexotiva/nexotarget/blob/main/scripts/pr-policy.mjs. |
+| OSPS-BR-01.03 | Met — verified/maintainer-confirmed | pull_request_target is limited to pr-policy.yml and dco.yml; both checkout the trusted base SHA, use read-only permissions, disable persisted credentials, and do not execute PR-head code: https://github.com/nexotiva/nexotarget/blob/main/.github/workflows/pr-policy.yml and https://github.com/nexotiva/nexotarget/blob/main/.github/workflows/dco.yml. External-workflow approval behavior was confirmed by the maintainer. |
+| OSPS-BR-03.01 | Met — verified | Official repository, issue tracker, security-reporting link and project website use HTTPS in README and SECURITY: https://github.com/nexotiva/nexotarget/blob/main/README.md and https://github.com/nexotiva/nexotarget/blob/main/SECURITY.md. |
+| OSPS-BR-03.02 | N/A — verified | No package, release, tag or other public distribution channel exists; release policy prohibits publication until separately authorized: https://github.com/nexotiva/nexotarget/blob/main/docs/release-policy.md and https://github.com/nexotiva/nexotarget/releases. |
+| OSPS-BR-07.01 | Met — verified/maintainer-confirmed | .gitignore excludes .env files, logs, build output and coverage; the maintainer confirmed Secret Scanning and Push Protection are enabled: https://github.com/nexotiva/nexotarget/blob/main/.gitignore. |
+| OSPS-DO-01.01 | N/A — verified | The project has made no release; it is pre-alpha and the releases page is empty. Reassess before first release: https://github.com/nexotiva/nexotarget/releases. |
+| OSPS-DO-02.01 | N/A — verified | The project has made no release. SECURITY and CONTRIBUTING document current reporting routes; this release-conditioned requirement is not applicable before distribution: https://github.com/nexotiva/nexotarget/blob/main/SECURITY.md. |
+| OSPS-GV-02.01 | Met — verified | Public issues and pull requests provide searchable discussion of proposed changes and usage obstacles: https://github.com/nexotiva/nexotarget/issues. |
+| OSPS-GV-03.01 | Met — verified | CONTRIBUTING explains supported branches, tests, DCO and pull requests: https://github.com/nexotiva/nexotarget/blob/main/CONTRIBUTING.md. |
+| OSPS-LE-02.01 | Met — verified | Source code is licensed Apache-2.0: https://github.com/nexotiva/nexotarget/blob/main/LICENSE. |
+| OSPS-LE-02.02 | N/A — verified | No released software assets exist; reassess every released asset before publication: https://github.com/nexotiva/nexotarget/blob/main/docs/release-policy.md. |
+| OSPS-LE-03.01 | Met — verified | Source license is maintained at repository root in LICENSE: https://github.com/nexotiva/nexotarget/blob/main/LICENSE. |
+| OSPS-LE-03.02 | N/A — verified | No release assets exist. Future artifacts must include the license and applicable notices before distribution. |
+| OSPS-QA-01.01 | Met — verified | Source repository is public at a stable URL: https://github.com/nexotiva/nexotarget. |
+| OSPS-QA-01.02 | Met — verified | GitHub exposes public history, authors and timestamps: https://github.com/nexotiva/nexotarget/commits/main. |
+| OSPS-QA-02.01 | Met — verified | package.json, workspace manifests and pnpm-lock.yaml record direct language dependencies: https://github.com/nexotiva/nexotarget/tree/main. |
+| OSPS-QA-04.01 | N/A — verified | NexoTarget currently has one authoritative source repository; reassess if another repository becomes part of the project. |
+| OSPS-QA-05.01 | Met — verified | Tracked tree contains source, configuration and generated JSON schemas, but no generated executable artifacts; dist/build output is ignored: https://github.com/nexotiva/nexotarget/blob/main/.gitignore. |
+| OSPS-QA-05.02 | Met — verified | Public tree review found no unreviewable binary artifacts: https://github.com/nexotiva/nexotarget/tree/main. |
+| OSPS-VM-02.01 | Met — verified | SECURITY.md provides private vulnerability reporting and maintainer contact guidance: https://github.com/nexotiva/nexotarget/blob/main/SECURITY.md. |
 
-Do not submit blindly. Check all candidate and verify rows, private settings and N/A semantics; no progress percentage or additional badge is asserted. The Passing award is separate. Required status checks and DCO are important project goals but are Level 2 controls in this version, not prerequisites invented for Level 1. Before distribution, revisit all release-conditioned controls and include license and NOTICE in artifacts.
+## Administrative audit
+
+Independently verified: public repository visibility; protected main and dev; active rulesets; no ruleset bypass actors; PR requirement and strict integration-gate status on main; SHA-pinned workflow actions; minimal workflow permissions; Dependabot workflow files; private-reporting link; no releases or packages.
+
+Maintainer-confirmed (not independently readable through the connector): organization MFA, organization default Read permissions, Actions secrets presence/absence without values, external workflow approval behavior, Secret Scanning and Push Protection, and zero open CodeQL alerts with one remediated alert.
+
+Completed: all 24 answers were submitted; the public Baseline Level 1 badge was verified. Private organization settings remain labeled maintainer-confirmed. No secret values were accessed or disclosed.
