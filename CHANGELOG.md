@@ -47,4 +47,6 @@
 
 - Address CodeQL High finding #2 (potential file-system race in reference worker): bind validation and bounded reads to one file descriptor, compare metadata, reject unsafe POSIX file types/permissions, preserve operator ACL trust boundary, add six regression tests. CI/CodeQL and closure review pending.
 
+- Remediation validation (2026-12-26): [CI 51992258132](https://github.com/nexotiva/nexotarget/actions/runs/51992258132) passed at `04b2a0350fb158e10a1ad030bee1ed70a2312977` (Ubuntu/Node 24): 158 product tests, including all six new descriptor-bound config regressions, 14 policy tests, frozen dependency install, schema consistency, disposable PostgreSQL protected-executor/ledger and Git integration, independently unchanged wrong target, and no known dependency vulnerabilities reported. [CodeQL 51992258137](https://github.com/nexotiva/nexotarget/actions/runs/51992258137) analyzes that exact revision. CodeQL status at evidence capture: in_progress. Completion and maintainer confirmation of alert #2 closure are required. No new dependency, paid service, production connection, gate change or merge; final compatibility and live Neon writer validation remain pending.
+
 No released versions.
