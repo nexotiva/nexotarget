@@ -126,3 +126,7 @@ Accept the one-shot lab's functional scope after independent administrative reco
 ## D03 — Latest security review confirmed
 
 On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) on technical revision `7f9f79b407106e9e96490f2fed387b98624c0df3`. This is maintainer-reported alert status, not an independent retrieval of the private alert list. Phase 03 functional and reviewed security evidence is complete for the tested scope. The final six-job compatibility matrix and authorized main integration remain mandatory; Phase 04 implementation requires separate maintainer authorization.
+
+## D04 — Doctor-first CLI onboarding proposal
+
+Restore Doctor to the original MVP command scope, alongside init/check and later protected run. Favor useful offline diagnostics by default, explicit read-only opt-in for enrolled disposable live targets, no automatic repairs or secret discovery, and separate diagnostic results that never authorize execution. Reuse the existing SDK for advisory check; keep run within the separate trusted protected executor boundary. See Phase 04 plan for proposed acceptance criteria. No product interface is implemented by this decision record.

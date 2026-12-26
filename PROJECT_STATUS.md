@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04 plan prepared; implementation requires maintainer authorization.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 CLI development authorized; implementation pending.
 
 | Area | Current status |
 |---|---|
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | Plan prepared; implementation authorization pending |
+| Phase 04 | 04.1 authorized; Doctor-first CLI scope documented; implementation pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -120,3 +120,7 @@ Phase 03 functional acceptance is complete for the tested disposable scope only.
 ### Latest CodeQL review (2026-12-26)
 
 On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) on technical revision `7f9f79b407106e9e96490f2fed387b98624c0df3`. This is maintainer-reported alert status, not an independent retrieval of the private alert list. Phase 03 functional and reviewed security evidence is complete for the tested scope. The final six-job compatibility matrix and authorized main integration remain mandatory; Phase 04 implementation requires separate maintainer authorization.
+
+### Phase 04.1 scope clarification
+
+The maintainer authorized CLI development and raised the omitted Doctor command. Restore the original MVP commands `init`, `doctor`, `check` and narrowly scoped later `run`; Doctor is a first-class offline-first diagnostic. See the [plan](docs/phase-04-plan.md). No technical changes, CI rerun or distribution in this documentation update.

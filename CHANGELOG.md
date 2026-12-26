@@ -61,4 +61,6 @@
 
 - Record maintainer-confirmed zero open CodeQL alerts after the Phase 03 Neon acceptance revision; final compatibility and authorized integration remain pending.
 
+- Clarify the authorized Phase 04.1 plan: restore Doctor-first onboarding, init/check and later narrow run scope; specify offline diagnostic and secret-redaction acceptance criteria. Documentation only; no CLI implementation or release.
+
 No released versions.

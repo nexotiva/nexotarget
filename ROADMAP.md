@@ -10,7 +10,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
 | 02 | PostgreSQL and Neon evidence resolvers; Git context only | Live Neon and primary CI passed; CodeQL reviewed; final compatibility/integration pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Functional PostgreSQL and live Neon accepted on dev; 0 open CodeQL alerts confirmed by maintainer; final compatibility/integration pending |
-| 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Plan prepared; implementation authorization pending |
+| 04 | Doctor-first CLI, GitHub Action, cooperative Claude Code hook and documentation | 04.1 authorized; implementation pending |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
 | 07 | Stable SDK candidate, community adapters and external approval | Planned |
@@ -57,3 +57,5 @@ Phase 03 functional acceptance is complete for the tested disposable scope only.
 ### Latest CodeQL review (2026-12-26)
 
 On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) on technical revision `7f9f79b407106e9e96490f2fed387b98624c0df3`. This is maintainer-reported alert status, not an independent retrieval of the private alert list. Phase 03 functional and reviewed security evidence is complete for the tested scope. The final six-job compatibility matrix and authorized main integration remain mandatory; Phase 04 implementation requires separate maintainer authorization.
+
+Phase 04.1 scope clarified: `doctor`, `init`, `check`, offline `demo`, help/version; proposed `run` remains reserved for the narrow 04.4 operator handoff. See the [command scope and Doctor acceptance proposal](docs/phase-04-plan.md#cli-command-scope-and-doctor-first-onboarding). No merge or release authorized.

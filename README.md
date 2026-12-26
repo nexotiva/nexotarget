@@ -109,3 +109,7 @@ Phase 03 functional acceptance is complete for the tested disposable scope only.
 ### Latest CodeQL review (2026-12-26)
 
 On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) on technical revision `7f9f79b407106e9e96490f2fed387b98624c0df3`. This is maintainer-reported alert status, not an independent retrieval of the private alert list. Phase 03 functional and reviewed security evidence is complete for the tested scope. The final six-job compatibility matrix and authorized main integration remain mandatory; Phase 04 implementation requires separate maintainer authorization.
+
+### Phase 04.1 — Doctor-first CLI scope
+
+The maintainer authorized CLI development on dev. The proposed MVP restores `init`, `doctor`, `check` and the later narrowly protected `run` command. Doctor is an offline-first, read-only diagnostic with no credentials or network required for default use; explicitly opted-in live checks must reuse existing trusted read-only resolver boundaries. See [Phase 04 plan](docs/phase-04-plan.md). No CLI implementation or distribution is claimed.

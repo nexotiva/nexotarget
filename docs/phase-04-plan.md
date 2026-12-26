@@ -1,8 +1,8 @@
-# Phase 04 — MVP implementation plan (awaiting authorization)
+# Phase 04 — MVP implementation plan (04.1 authorized)
 
 ## Objective and entry gate
 
-Make NexoTarget usable by developers, automation and cooperative coding agents without expanding the protected execution boundary. Phase 03 functional acceptance on disposable PostgreSQL and Neon is recorded in [the specification](phase-03-specification.md#phase-03--live-neon-functional-acceptance-2026-12-26). The maintainer confirmed zero open alerts following the latest dev analysis ([CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976)) on 2026-12-26. Phase 04 implementation still requires maintainer approval; review and remediate any new findings before advancing. The historical macOS gap is not a waiver: full compatibility on the final integration tree and explicit authorization are required for main integration and distribution.
+Make NexoTarget usable by developers, automation and cooperative coding agents without expanding the protected execution boundary. Phase 03 functional acceptance on disposable PostgreSQL and Neon is recorded in [the specification](phase-03-specification.md#phase-03--live-neon-functional-acceptance-2026-12-26). The maintainer confirmed zero open alerts following the latest dev analysis ([CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976)) on 2026-12-26. The maintainer authorized Phase 04.1 development on dev; review and remediate any new findings before advancing. Subsequent integration stages remain subject to review and authorization. The historical macOS gap is not a waiver: full compatibility on the final integration tree and explicit authorization are required for main integration and distribution.
 
 ## Primary developer journey
 
@@ -12,13 +12,35 @@ A developer independently enrolls a disposable target, runs a deterministic advi
 
 | Stage | Deliverable | Acceptance gate |
 | --- | --- | --- |
-| 04.1 | CLI vertical slice: workspace-local command, help/version, synthetic offline demo and operator-owned verification configuration | Stable existing request/result v1, deterministic JSON and human output, explicit advisory labels, existing reason/exit semantics, invalid-input/unknown-target/expired-evidence tests, no secret output |
+| 04.1 | CLI vertical slice: Doctor-first onboarding, init, check, help/version, synthetic offline demo and operator-owned verification configuration | Stable existing request/result v1, deterministic JSON and human output, explicit advisory labels, existing reason/exit semantics, invalid-input/unknown-target/expired-evidence tests, no secret output |
 | 04.2 | GitHub Action: advisory verification in trusted CI context | Least-privilege permissions; no secrets to untrusted PRs; no privileged contributor-code execution; immutable references; local deterministic fixtures and failure-path tests |
 | 04.3 | Claude Code cooperative hook | Verify the actual supported hook interface against official documentation when implementing; known operation mapping, fail closed for unsupported or unverified target where configured, documented bypass limitations; no approval signing or writer credentials |
-| 04.4 | Protected operator handoff | Separate worker and trusted supervisor, independently signed approval for the existing typed create-empty-table artifact, exact enrollment and policy, replay protection, no retries on uncertainty and administrator reconciliation guide |
+| 04.4 | Protected operator handoff | Evaluate narrow run command via separate worker and trusted supervisor, independently signed approval for the existing typed create-empty-table artifact, exact enrollment and policy, replay protection, no retries on uncertainty and administrator reconciliation guide |
 | 04.5 | Developer experience and MVP acceptance | English quickstart, examples, CLI/Action/hook usage, threat model, compatibility and troubleshooting; full final security and compatibility gates; separate authorization before main integration or any distribution |
 
 Build 04.1 first; verify the interface before extending it to 04.2/04.3. Prefer shared SDK and canonical contracts over reimplementing verification. Keep approval signing out of public requester interfaces. Do not add arbitrary SQL, shell commands, deployment execution, production access, telemetry, hosted infrastructure or new dependencies without a justified review and explicit authorization. Existing phase-specific fixtures remain internal.
+
+## CLI command scope and Doctor-first onboarding
+
+Restore the original MVP command scope: `init`, `doctor`, `check` and `run`. The offline `demo`, help and version commands complement them. Use `check` as the proposed canonical advisory command rather than creating a second independent verifier under `verify`. Reserve `run` for 04.4, subject to review of the protected operator handoff; it must not become a general command, shell or SQL runner.
+
+| Command | Stage | Proposed responsibility |
+| --- | --- | --- |
+| `doctor` | 04.1 | Read-only environment and configuration diagnostics; offline-first, useful before enrollment or credentials |
+| `init` | 04.1 | Explicit creation of a non-secret configuration template; never overwrite existing files or establish trust automatically |
+| `check` | 04.1 | Advisory verification through the existing SDK and Result v1; human and JSON formats |
+| `demo` | 04.1 | Self-contained synthetic demonstration without credentials or real network access |
+| `run` | 04.4 | Narrow independently approved protected execution via a trusted supervisor, if the integration design is accepted |
+
+### Doctor acceptance proposal
+
+Doctor is a first-class adoption feature, not a late troubleshooting afterthought. A default invocation requires no account, database, API key or network connection. It should diagnose runtime support (Node 24/26 as specified by the project), explicitly selected configuration validity and missing prerequisites, expected environment/registered-target inconsistencies, and the presence (not values) of explicitly required credential variables. Where information is unavailable, report SKIP/WARN rather than invent evidence. Do not scan arbitrary directories, .env files, connection strings, shell history, or secret stores. Do not expose credentials, automatically enroll targets, modify files or services, sign approvals, or execute a migration.
+
+An optional explicit operator-controlled live diagnostic may reuse existing read-only PostgreSQL/Neon resolver ports against independently enrolled disposable targets, under the existing TLS/SCRAM, credential and network boundaries. No production connection, discovery of unregistered destinations, cloud provisioning, or live cloud tests in CI. Live checks are skipped by default. No automatic fixes.
+
+Propose stable per-check PASS/WARN/FAIL/SKIP identifiers, concise remediation hints, redacted human and JSON output, and diagnostic exit semantics (0 no failed required checks, 1 required diagnostic failure, 2 malformed invocation or internal failure). Doctor results are separate from the existing advisory Result v1, and cannot grant execution permission. Test missing/invalid configuration, unsupported runtimes, redaction, offline operation, unknown targets and fail-closed live opt-in with offline fixtures. Do not claim supported platforms until the mandatory compatibility matrix passes.
+
+Implement the CLI foundations and Doctor-first onboarding before extending check or downstream integrations. These interface details remain proposed until implementation tests and review.
 
 ## Test and cost policy
 
@@ -28,4 +50,4 @@ Use only dev and main. Batch each coherent technical change with README, status,
 
 The CLI is reproducible from a frozen checkout; supported integrations correctly preserve decisions and security boundaries; negative tests and secret-redaction checks pass; dependency audit and maintainer CodeQL review are recorded; the exact final technical tree passes mandatory compatibility; README and examples explain what is and is not protected. External pilots, approved alpha release, package distribution, namespace/trademark clearance and remaining recognition tasks belong to their existing governance and Phase 05 gates. Vercel, MCP, general migration execution and stable SDK interfaces are out of scope. No production readiness or release is implied.
 
-Status: plan prepared; implementation, main integration and release not authorized by this document.
+Status: Phase 04.1 development authorized by the maintainer; command design proposed, not implemented. Later stages, main integration and release remain subject to separate authorization.
