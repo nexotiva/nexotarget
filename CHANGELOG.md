@@ -43,4 +43,6 @@
 - Record maintainer-authorized macOS compatibility deferral for development only; preserve full final compatibility gate and free-tier restriction.
 - Implement Phase 03 protected executor candidate: typed sandbox DDL, independent Ed25519 approval and canonical digests, same-transaction revalidation, dedicated writer and durable replay ledger, distinct commit uncertainty, reference worker and disposable tests. Validation pending; no request/verification schema change or new dependency.
 
+- Preserve sanitized setup error messages after shared-session refactor; routine CI 51991092875 passed all 152 product and 14 policy tests, real protected PostgreSQL execution/replay/wrong-target state checks, schema consistency and dependency audit. CodeQL completed successfully on the exact revision; private alert review remains maintainer-only and must be confirmed. Compatibility and live Neon write support remain unvalidated.
+
 No released versions.
