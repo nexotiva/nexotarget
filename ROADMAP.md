@@ -1,0 +1,13 @@
+# Roadmap
+
+- Phase 00: foundation and scope approved; npm namespace and trademark checks remain open.
+- Phase 01: governance, contracts, decision engine, CI and reviewed dependency lockfile.
+- Phase 02: PostgreSQL and Neon evidence resolvers; Git context only.
+- Phase 03: isolated typed executor; same-session revalidation and two disposable database demonstration.
+- Phase 04: CLI, GitHub Action, cooperative Claude Code hook, documentation.
+- Phase 05: external pilots, security review, approved alpha release and OpenSSF evidence.
+- Phase 06: Vercel, advisory MCP and agent integrations.
+- Phase 07: stable SDK candidate, community adapters and external approval.
+- Phase 08: stable interfaces and independent security review.
+
+No dates or certification achievements are asserted.

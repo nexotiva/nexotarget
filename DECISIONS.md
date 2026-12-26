@@ -1,0 +1,16 @@
+# Approved foundation decisions
+
+| ID | Decision |
+|---|---|
+| D00-01 | Execution target verification, not a generic command firewall |
+| D00-02 | PostgreSQL and Neon first; Git context; Vercel later |
+| D00-03 | Independent operator authority, no agent-controlled trust |
+| D00-04 | Canonical identity and authenticated, fresh evidence; aliases insufficient |
+| D00-05 | Typed reviewed artifact, direct pinned session, no arbitrary commands |
+| D00-06 | Advisory decision and actual enforcement are separate |
+| D00-07 | TypeScript, Node 24/26, pnpm, Zod/JSON Schema, Vitest, Apache-2.0 and DCO |
+| D00-08 | Public organization repo and English docs; npm namespace pending |
+| D00-09 | Local-first, no default telemetry or mandatory hosted service |
+| D00-10 | Passing and Baseline first; higher recognition only on evidence |
+
+The founder approved the Phase 00 scope. The Phase 01 implementation uses an internal evaluator with a synthetic operator context. This does not satisfy the authentication or enforcement requirements. Approval workflows, runtime adapter evidence, real artifact verification and TOCTOU controls remain pending.
