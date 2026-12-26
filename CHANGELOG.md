@@ -20,6 +20,6 @@
 - Configure SHA-pinned CodeQL advanced scanning for relevant dev changes.
 - Record verified branch protection and initial OpenSSF Passing criteria evidence.
 
-- Record Phase 01.1: 80 tests passed; measured module coverage and dependency audit verified; CodeQL SARIF uploaded, alert review pending.
+- Record Phase 01.1: 80 tests passed; measured module coverage and dependency audit verified; CodeQL SARIF uploaded; maintainer reported zero open alerts on dev.
 
 No released versions.

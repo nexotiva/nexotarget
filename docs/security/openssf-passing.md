@@ -90,9 +90,9 @@ Project [18723](https://www.bestpractices.dev/en/projects/18723). Source: [offic
 
 | Criterion | Suggested status | Evidence | Rationale / outstanding action |
 |---|---|---|---|
-| `static_analysis` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | [CodeQL run](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded results; review open alerts before claiming remediation. |
-| `static_analysis_common_vulnerabilities` | Verify scan | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | security-extended queries executed in [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371); alert review pending. |
-| `static_analysis_fixed` | Verify scan | [SECURITY.md](../../SECURITY.md) | Triage confirmed medium+ exploitable findings. |
+| `static_analysis` | Candidate Met | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | [CodeQL run](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded results; maintainer reported zero open alerts on dev; no remediation claim. |
+| `static_analysis_common_vulnerabilities` | Candidate Met | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | security-extended queries executed in [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371); maintainer reported zero open alerts on dev. |
+| `static_analysis_fixed` | Maintainer-confirmed review | [SECURITY.md](../../SECURITY.md) | Maintainer reported zero open alerts on dev; assess any prior confirmed findings and applicable remediation history. |
 | `static_analysis_often` | Unmet suggested | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | Relevant dev pushes, not all commits or daily; cost trade-off. |
 | `dynamic_analysis` | Candidate Met | [tests/security-cases.mjs](../../tests/security-cases.mjs) | Input mutation and native coverage passed in [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313); review exact official criterion. |
 | `dynamic_analysis_unsafe` | Candidate N/A | [package.json](../../package.json) | Project source is TypeScript/JavaScript; reassess if memory-unsafe project code is added. |
@@ -101,8 +101,10 @@ Project [18723](https://www.bestpractices.dev/en/projects/18723). Source: [offic
 
 ## Maintainer confirmations required
 
-Confirm 2FA, private report settings and actual report history, security knowledge (see secure-development.md), and current security alerts. Do not paste credentials, private reports or personal information. Use the questionnaire's exact criteria and details when answering. No public release is authorized by this worksheet. The dev CI and scan jobs completed. Review actual CodeQL alerts before merge; validate criterion wording and human attestations independently. The initial CI evidence relates to the original foundation only.
+Confirm 2FA, private report settings and actual report history, security knowledge (see secure-development.md), and current security alerts. Do not paste credentials, private reports or personal information. Use the questionnaire's exact criteria and details when answering. No public release is authorized by this worksheet. The dev CI and scan jobs completed. Maintainer reported zero open CodeQL alerts on dev; validate criterion wording and human attestations independently. The initial CI evidence relates to the original foundation only.
 
 ## Phase 01.1 execution evidence
 
-Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; actual open findings still require review. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
+
+On 2026-12-26, the maintainer reported zero open CodeQL alerts after filtering to the analyzed dev branch. This is maintainer-confirmed evidence, not an independent API verification; the connector cannot read the alert list. The result applies to the analyzed revision and is not a guarantee of absence of vulnerabilities.
