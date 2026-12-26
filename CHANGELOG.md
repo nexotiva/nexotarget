@@ -38,3 +38,4 @@ On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9
 
 
 - Update the OpenSSF Baseline Level 1 worksheet to criteria v2026.08.28 with individual evidence for all 24 controls; distinguish independently verified settings, maintainer confirmations and release-conditioned N/A items. Submission remains pending authenticated access.
+\n\n- Submit and verify the official OpenSSF Baseline Level 1 badge for project 18723 (criteria v2026.08.28). Passing remains active; no release was created.\n
