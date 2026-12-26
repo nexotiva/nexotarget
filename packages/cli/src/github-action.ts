@@ -3,7 +3,7 @@ import {open} from 'node:fs/promises';
 import {isAbsolute} from 'node:path';
 import {Request,Result} from '@nexotiva/nexotarget-schemas';
 import {result} from '@nexotiva/nexotarget-core';
-import {runCli,type CliOutput} from './index.js';
+import {invokeAdvisory,type AdvisoryInvoke} from './advisory-preflight.js';
 import type {Env} from './config.js';
 
 // This adapter is a workflow guard, not an independent authentication or
@@ -11,7 +11,6 @@ import type {Env} from './config.js';
 const codes=['CHECK_RESULT','UNTRUSTED_WORKFLOW','INVALID_INPUT','INVALID_CHECK_RESULT'] as const;
 type ActionCode=typeof codes[number];
 export type ActionReport={actionCode:ActionCode;result:Result};
-type Invoke=(args:readonly string[])=>Promise<CliOutput>;
 
 export function trustedWorkflow(env:Env):boolean{
   return env.GITHUB_ACTIONS==='true'&&env.RUNNER_ENVIRONMENT==='github-hosted'&&
@@ -34,21 +33,8 @@ function requestFromEnv(env:Env):{request:Request;live:boolean}|null{
   if((r.operation==='apply_reviewed_migration')!==(r.artifactDigest!==undefined))return null;
   return {request:r,live:live==='true'};
 }
-function consistent(r:Result,request:Request,live:boolean,exitCode:number):boolean{
-  if(r.exitCode!==exitCode)return false;
-  if(r.expectedEnvironment!==request.environment||r.mode!=='enforce'){
-    // An SDK internal failure can have no request context. Never permit it.
-    if(!(r.decision==='DENY'&&r.exitCode===2&&r.expectedEnvironment===null&&r.mode===null&&r.resolvedEnvironment===null))return false;
-  }
-  if(r.decision==='ALLOW')return live&&r.exitCode===0&&r.reasonCode==='POLICY_MATCH'&&
-    r.expectedEnvironment===request.environment&&r.resolvedEnvironment===request.environment&&r.mode==='enforce';
-  if(r.exitCode===0||r.reasonCode==='POLICY_MATCH')return false;
-  if(r.decision==='APPROVAL_REQUIRED')return r.exitCode===1&&r.reasonCode==='APPROVAL_REQUIRED'&&
-    r.resolvedEnvironment===request.environment;
-  return r.reasonCode!=='APPROVAL_REQUIRED';
-}
 
-export async function evaluateAction(env:Env,invoke:Invoke=runCli):Promise<ActionReport>{
+export async function evaluateAction(env:Env,invoke?:AdvisoryInvoke):Promise<ActionReport>{
   if(!trustedWorkflow(env))return reject('UNTRUSTED_WORKFLOW','INVALID_TRUSTED_CONTEXT');
   const input=requestFromEnv(env);
   if(!input)return reject('INVALID_INPUT','INVALID_REQUEST');
@@ -56,17 +42,8 @@ export async function evaluateAction(env:Env,invoke:Invoke=runCli):Promise<Actio
   if(r.environment==='production')return {actionCode:'INVALID_INPUT',result:result('DENY','PRODUCTION_PROTECTED',r)};
   // Only validated scalars become arguments. No command execution, config path,
   // actual handle, credentials, mode, shell, evidence or approval from inputs.
-  const args=['check','--environment',r.environment,'--resource',r.resource,'--operation',r.operation,
-    '--mode','enforce','--format','json',...(r.artifactDigest?['--artifact-digest',r.artifactDigest]:[]),...(live?['--live']:[])];
-  try{
-    const output=await invoke(args);
-    if(output.stderr!==''||typeof output.stdout!=='string'||Buffer.byteLength(output.stdout,'utf8')>8192)
-      return reject('INVALID_CHECK_RESULT','VERIFICATION_FAILED',r);
-    const parsed=Result.safeParse(JSON.parse(output.stdout));
-    if(!parsed.success||!consistent(parsed.data,r,live,output.exitCode))
-      return reject('INVALID_CHECK_RESULT','VERIFICATION_FAILED',r);
-    return {actionCode:'CHECK_RESULT',result:parsed.data};
-  }catch{return reject('INVALID_CHECK_RESULT','VERIFICATION_FAILED',r);}
+  const checked=await invokeAdvisory(r,live,invoke);
+  return checked?{actionCode:'CHECK_RESULT',result:checked}:reject('INVALID_CHECK_RESULT','VERIFICATION_FAILED',r);
 }
 
 export function encodeActionOutputs(report:ActionReport):string{

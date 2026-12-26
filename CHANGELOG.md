@@ -75,4 +75,6 @@
 
 - Record Phase 04.2 functional acceptance on dev, successful CodeQL and maintainer all-clear review. Phase 04.3 authorization and final integration gates remain pending. Documentation only; no CI rerun.
 
+- Implement Phase 04.3 local cooperative Claude Code HTTP hook candidate and shared Action/hook advisory validation. Add 14 focused regression cases, native settings example, existing local PostgreSQL loopback checks and threat-boundary documentation. Record static NexoTarget badges for 04.5 and dynamic verification badge for 05. CI/CodeQL and actual Claude client smoke test pending; no distribution.
+
 No released versions.

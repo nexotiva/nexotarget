@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__nexotarget_lab__.*$",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:47821/pre-tool-use",
+            "timeout": 40,
+            "onFailure": "block",
+            "headers": {
+              "Authorization": "Bearer $NEXOTARGET_HOOK_TOKEN"
+            },
+            "allowedEnvVars": [
+              "NEXOTARGET_HOOK_TOKEN"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

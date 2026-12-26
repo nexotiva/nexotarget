@@ -7,6 +7,9 @@ import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved
 import {fixture} from './fixtures.mjs';
 import {executionFixture} from './executor-fixtures.mjs';
 import {ExecutionResult,Result} from '@nexotiva/nexotarget-schemas';
+import {startHookServer} from '../packages/cli/dist/claude-hook.js';
+import {runCli} from '../packages/cli/dist/index.js';
+import {post as postHook} from './claude-hook-cases.mjs';
 
 function required(key){const value=process.env[key];if(!value)throw Error('Missing disposable fixture setting');return value;}
 function target(prefix,handle,port){return {provider:'postgresql',handle,host:'127.0.0.1',port,database:'fixture_app',role:'nexotarget_probe',databaseOid:required(prefix+'_OID'),caFile:required(prefix+'_CA'),caSha256:required(prefix+'_DIGEST'),authorityId:'ci-disposable',endpointId:'endpoint-'+handle,systemIdentifier:required(prefix+'_SYSTEM')};}
@@ -67,7 +70,19 @@ try{
     const r=Result.parse(JSON.parse(outputs['result-json']));
     assert.equal(outputs['action-code'],'CHECK_RESULT');assert.equal(r.decision,decision);assert.equal(r.reasonCode,reason);
     assert.equal(r.executionPermitted,false);assert.equal(r.operationExecuted,false);assert.equal(r.exitCode,exit);
+    // Phase 04.3: real loopback hook with the same independently enrolled,
+    // restricted disposable local TLS probe. No Claude account or cloud calls.
+    const server=await startHookServer({port:0,token:'a'.repeat(43),live:true,invoke:args=>runCli(args,{
+      nodeVersion:process.versions.node,ports:createDatabasePorts(),env:{NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_OPERATOR_CONFIG:path,
+        NEXOTARGET_STAGE_PASSWORD:required('NX_STAGE_PASSWORD'),NEXOTARGET_OTHER_PASSWORD:required('NX_OTHER_PASSWORD')}})});
+    try{
+      const event={hook_event_name:'PreToolUse',tool_name:'mcp__nexotarget_lab__read_metadata',mcp_server:{name:'nexotarget_lab',source:'user'},tool_input:{environment:'staging',resource:'db'}};
+      const reply=await postHook(server,event);
+      assert.equal(reply.status,200);assert.equal(reply.body.hookSpecificOutput.permissionDecision,decision==='ALLOW'?'ask':'deny');
+      assert.match(reply.body.hookSpecificOutput.permissionDecisionReason,new RegExp(reason));
+    }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
   }
+  console.log('Claude hook: actual disposable PostgreSQL advisory ask and wrong-target denial over loopback confirmed');
   console.log('Action binary: actual disposable PostgreSQL ALLOW and wrong-target DENY, advisory flags and output file confirmed');
 }finally{await rm(actionDir,{recursive:true,force:true});}
 

@@ -10,7 +10,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
 | 02 | PostgreSQL and Neon evidence resolvers; Git context only | Live Neon and primary CI passed; CodeQL reviewed; final compatibility/integration pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Functional PostgreSQL and live Neon accepted on dev; 0 open CodeQL alerts confirmed by maintainer; final compatibility/integration pending |
-| 04 | Doctor-first CLI, GitHub Action, cooperative Claude Code hook and documentation | 04.1 and 04.2 functionally accepted on dev; 04.3 authorization pending |
+| 04 | Doctor-first CLI, GitHub Action, cooperative Claude Code hook and documentation | 04.1/04.2 accepted; 04.3 cooperative hook candidate on dev, validation pending |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
 | 07 | Stable SDK candidate, community adapters and external approval | Planned |
@@ -79,3 +79,5 @@ On 2026-12-26 [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/ru
 ### Phase 04.2 — Functional acceptance (2026-12-26)
 
 Phase 04.2 is functionally accepted on dev for its source-based advisory Action scope. [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) passed all 210 tests (195 product + 15 governance), the real disposable PostgreSQL adapter ALLOW/mismatch denial checks, protected executor regressions, and the actual GitHub composite offline-refusal assertion. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) completed successfully; the maintainer confirmed the review was all clear. Both workflows evaluated technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. No workflow rerun, production or Neon connection, package publication, or main integration. Full six-job compatibility, final integration and distribution gates remain mandatory. Phase 04.3 Claude Code cooperative hook is next and awaits maintainer authorization.
+
+Phase 04.3: native local-only Claude Code hook candidate; strict typed external MCP interface, ask/deny only, operator secrets isolated and no general execution. Phase 04.5 includes official NexoTarget SVG stage/adoption badges and usage criteria; Phase 05 adds truthful dynamic preflight badge for actual validated runs and pilot/release gates. No badge implies certification or protection merely by installation. No release or merge authorized.

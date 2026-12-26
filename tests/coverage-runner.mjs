@@ -14,3 +14,5 @@ import {registerCliCases} from './cli-cases.mjs';
 registerCliCases(test);
 import {registerActionCases} from './action-cases.mjs';
 registerActionCases(test);
+import {registerHookCases} from './claude-hook-cases.mjs';
+registerHookCases(test);

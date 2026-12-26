@@ -1,4 +1,4 @@
-# Phase 04 — MVP implementation plan (04.2 authorized)
+# Phase 04 — MVP implementation plan (04.3 authorized)
 
 ## Objective and entry gate
 
@@ -16,7 +16,7 @@ A developer independently enrolls a disposable target, runs a deterministic advi
 | 04.2 | GitHub Action: advisory verification in trusted CI context | Least-privilege permissions; no secrets to untrusted PRs; no privileged contributor-code execution; immutable references; local deterministic fixtures and failure-path tests |
 | 04.3 | Claude Code cooperative hook | Verify the actual supported hook interface against official documentation when implementing; known operation mapping, fail closed for unsupported or unverified target where configured, documented bypass limitations; no approval signing or writer credentials |
 | 04.4 | Protected operator handoff | Evaluate narrow run command via separate worker and trusted supervisor, independently signed approval for the existing typed create-empty-table artifact, exact enrollment and policy, replay protection, no retries on uncertainty and administrator reconciliation guide |
-| 04.5 | Developer experience and MVP acceptance | English quickstart, examples, CLI/Action/hook usage, threat model, compatibility and troubleshooting; full final security and compatibility gates; separate authorization before main integration or any distribution |
+| 04.5 | Developer experience and MVP acceptance | English quickstart, examples, CLI/Action/hook usage, truthful project/adoption SVG badges and criteria, threat model, compatibility and troubleshooting; full final security and compatibility gates; separate authorization before main integration or any distribution |
 
 Build 04.1 first; verify the interface before extending it to 04.2/04.3. Prefer shared SDK and canonical contracts over reimplementing verification. Keep approval signing out of public requester interfaces. Do not add arbitrary SQL, shell commands, deployment execution, production access, telemetry, hosted infrastructure or new dependencies without a justified review and explicit authorization. Existing phase-specific fixtures remain internal.
 
@@ -50,7 +50,7 @@ Use only dev and main. Batch each coherent technical change with README, status,
 
 The CLI is reproducible from a frozen checkout; supported integrations correctly preserve decisions and security boundaries; negative tests and secret-redaction checks pass; dependency audit and maintainer CodeQL review are recorded; the exact final technical tree passes mandatory compatibility; README and examples explain what is and is not protected. External pilots, approved alpha release, package distribution, namespace/trademark clearance and remaining recognition tasks belong to their existing governance and Phase 05 gates. Vercel, MCP, general migration execution and stable SDK interfaces are out of scope. No production readiness or release is implied.
 
-Status: Phase 04.1 private CLI candidate functionally accepted on dev (196 tests, zero open CodeQL alerts confirmed by maintainer, Windows offline smoke test passed). Phase 04.2 source-based Action functionally accepted on dev (210 tests, successful CodeQL and maintainer review). Phase 04.3 authorization pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.
+Status: Phase 04.1 private CLI candidate functionally accepted on dev (196 tests, zero open CodeQL alerts confirmed by maintainer, Windows offline smoke test passed). Phase 04.2 source-based Action functionally accepted on dev (210 tests, successful CodeQL and maintainer review). Phase 04.3 authorized and cooperative hook candidate implemented; validation pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.
 
 ## 04.1 validation evidence
 
@@ -71,3 +71,9 @@ On 2026-12-26 [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/ru
 ### Phase 04.2 — Functional acceptance (2026-12-26)
 
 Phase 04.2 is functionally accepted on dev for its source-based advisory Action scope. [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) passed all 210 tests (195 product + 15 governance), the real disposable PostgreSQL adapter ALLOW/mismatch denial checks, protected executor regressions, and the actual GitHub composite offline-refusal assertion. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) completed successfully; the maintainer confirmed the review was all clear. Both workflows evaluated technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. No workflow rerun, production or Neon connection, package publication, or main integration. Full six-job compatibility, final integration and distribution gates remain mandatory. Phase 04.3 Claude Code cooperative hook is next and awaits maintainer authorization.
+
+## 04.3 implementation candidate and badge plan
+
+See [Claude Code preview](getting-started/claude-code.md). Native loopback HTTP hook with explicit operator token and read-only CLI check; exact typed tool mapping; ask on verified advisory ALLOW, deny otherwise, fail closed on handler failure; external MCP adapter not provided. Reuse existing CI/CodeQL and disposable local integration. Actual Claude runtime smoke test and final compatibility remain pending. Phase 04.5 will include an institutional pre-alpha/status badge and a Uses NexoTarget adoption SVG with usage criteria and a link to the project; no claim of protection or certification. Phase 05 may add a dynamic Preflight passing badge bound to a real workflow result and explicit freshness/status criteria. All SVGs and mechanisms must be free and no public release is authorized.
+
+The optional client smoke uses temporary deny-only shell settings with a harmless echo; it does not install an MCP server or claim arbitrary shell coverage. Actual Claude client validation requires an already available free/subscription session, never a paid API call. The managed-only minimum version setting is not included in user settings.

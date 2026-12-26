@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 source-based advisory Action functionally accepted on dev; Phase 04.3 authorization pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 authorized and cooperative hook candidate implemented; validation pending.
 
 | Area | Current status |
 |---|---|
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1 and 04.2 functionally accepted; Phase 04.3 authorization pending |
+| Phase 04 | 04.1/04.2 accepted; 04.3 local hook candidate implemented, validation pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -148,3 +148,7 @@ On 2026-12-26 [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/ru
 ### Phase 04.2 — Functional acceptance (2026-12-26)
 
 Phase 04.2 is functionally accepted on dev for its source-based advisory Action scope. [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) passed all 210 tests (195 product + 15 governance), the real disposable PostgreSQL adapter ALLOW/mismatch denial checks, protected executor regressions, and the actual GitHub composite offline-refusal assertion. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) completed successfully; the maintainer confirmed the review was all clear. Both workflows evaluated technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. No workflow rerun, production or Neon connection, package publication, or main integration. Full six-job compatibility, final integration and distribution gates remain mandatory. Phase 04.3 Claude Code cooperative hook is next and awaits maintainer authorization.
+
+### Phase 04.3 — Cooperative Claude Code candidate
+
+The maintainer authorized 04.3. Added a local-only foreground HTTP PreToolUse verifier, native settings example and explicit typed external-tool mapping, sharing canonical CLI advisory validation with the GitHub Action. Verified ALLOW requests human confirmation (ask), all refusals deny, failures configured to block. Operator probe secrets stay outside the Claude environment; no automatic approval, raw SQL, tool execution, telemetry, external dependency or hosted service. 14 new regressions and existing disposable PostgreSQL loopback integration registered; CI/CodeQL and actual Claude runtime smoke test pending. The external MCP adapter is not shipped in this phase. See [Claude Code preview](docs/getting-started/claude-code.md).
