@@ -67,4 +67,6 @@
 
 - Record successful Phase 04.1 routine CI with 196 tests and existing integration/security regressions; latest CodeQL review and CLI acceptance remain pending. See PROJECT_STATUS.md.
 
+- Record successful Phase 04.1 Windows offline Doctor (human and JSON) and demo smoke tests, maintainer-confirmed zero open CodeQL alerts, and private CLI functional acceptance on dev. Phase 04.2 authorization and final integration gates remain pending. Documentation only; no CI rerun.
+
 No released versions.
