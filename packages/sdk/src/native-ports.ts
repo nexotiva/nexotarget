@@ -6,17 +6,19 @@ import { request as httpsRequest } from 'node:https';
 import {validRegistration, secret, type RegisteredTarget, type NeonTarget, type ResolverPorts} from './resolvers.js';
 
 const MAX_BODY=1024*1024;
+// Only explicitly constructed, fixed-message errors may cross the advisory transport boundary.
+class SafeConnectionError extends Error {}
 /** Internal only: operator-owned, dedicated direct connection. Never expose the SQL handle to a caller. */
 export async function withDatabaseSession<T>(
   t:Readonly<RegisteredTarget>, password:string, signal:AbortSignal, work:(sql:postgres.Sql)=>Promise<T>
 ):Promise<T>{
   signal.throwIfAborted();
-  if(!validRegistration(t)||!secret(password)||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw Error('Invalid operator connection');
+  if(!validRegistration(t)||!secret(password)||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw new SafeConnectionError('Invalid operator connection');
   let ca:Buffer;
   try{
     ca=await readFile(t.caFile);
     if(ca.length<1||ca.length>262144||createHash('sha256').update(ca).digest('hex')!==t.caSha256)throw Error('Untrusted CA');
-  }catch{throw Error('PostgreSQL trust material unavailable');}
+  }catch{throw new SafeConnectionError('PostgreSQL trust material unavailable');}
   signal.throwIfAborted();
   const sql=postgres({
     host:t.host,port:t.port,database:t.database,username:t.role,password,
@@ -74,7 +76,7 @@ async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSi
       signal.throwIfAborted();
       return observed;
     });
-  }catch{throw Error('PostgreSQL metadata unavailable');}
+  }catch(error){if(error instanceof SafeConnectionError)throw error;throw Error('PostgreSQL metadata unavailable');}
 }
 function neonGet(t:Readonly<NeonTarget>,apiKey:string,resource:'endpoint'|'branch'|'databases',signal:AbortSignal):Promise<unknown>{
   // Revalidate even direct calls to the operator-only transport. Fixed origin and GET only.
