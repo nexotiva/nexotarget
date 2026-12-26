@@ -40,12 +40,15 @@ export function enrollmentMatches(t,endpoint,branch,databases){
     db.filter(x=>x?.name===t.database).length===1&&db.filter(x=>x?.name===t.database&&x.branch_id===t.branchId&&String(x.id)===t.providerDatabaseId).length===1;
 }
 
-function getPassword(t,key){
+// Internal operator examples only; caller must first corroborate the explicit enrollment.
+export function getPassword(t,key){
+  if(t.database!==database||!['nexotarget_probe','nexotarget_executor'].includes(t.role)||!validSecret(key))
+    return Promise.reject(new SafeError('Invalid dedicated disposable lab role.'));
   // Only the exact enrolled project/branch/endpoint and non-owner lab role.
   const params=new URLSearchParams({branch_id:t.branchId,endpoint_id:t.endpointId,database_name:t.database,role_name:t.role,pooled:'false'});
   const path='/api/v2/projects/'+t.projectId+'/connection_uri?'+params;
   return new Promise((ok,reject)=>{
-    const error=()=>reject(new SafeError('Neon could not return the lab role password. Set the two probe passwords locally if your scoped key cannot read them.'));
+    const error=()=>reject(new SafeError('Neon could not return the lab role password. Set the corresponding dedicated lab-role password locally if your scoped key cannot read it.'));
     const req=httpsRequest({hostname:'console.neon.tech',port:443,path,method:'GET',agent:false,ca:[...rootCertificates],rejectUnauthorized:true,minVersion:'TLSv1.2',
       signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+key,Accept:'application/json'}},res=>{
       if(res.statusCode!==200){res.destroy();error();return;}

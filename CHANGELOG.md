@@ -55,4 +55,6 @@
 
 - Phase 03 security review (2026-12-26): [CodeQL 51994435581](https://github.com/nexotiva/nexotarget/actions/runs/51994435581) and [CI 51994435675](https://github.com/nexotiva/nexotarget/actions/runs/51994435675) completed successfully on `90d1361c5317f4be859485b46521b3456b072971`. The maintainer subsequently confirmed all three dev CodeQL alerts closed, with zero open. Earlier screenshots establish #1 and #2 closed as fixed; the latest closure of #3 is maintainer-reported, not independently inspected via the authenticated alerts API. No alert was dismissed or query disabled by the automation. Security review of this candidate is recorded as complete for the observed CodeQL results, not a guarantee of zero vulnerabilities. Live Neon protected-write validation, the final six-job compatibility matrix and authorized main integration remain pending. Only documentation is changed here; no new CI run is required.
 
+- Prepare one-shot operator-only Neon protected acceptance helper with explicit enrollment/write opt-in, separate ephemeral test approval, fixed artifact, wrong-target/forgery/commit/replay checks, restricted read-only before/after audits and offline orchestration regressions. Reuse the Phase 02 key and existing free lab; live execution, independent reconciliation and fresh CI/CodeQL pending.
+
 No released versions.
