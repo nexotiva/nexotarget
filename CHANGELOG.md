@@ -35,4 +35,7 @@
 
 - Implement the Phase 02 candidate: independent target registry, bounded PostgreSQL/Neon metadata resolvers, supplementary Git context, and advisory checkResolved integration. Add shared negative tests, disposable PostgreSQL/Git CI fixtures, and operator-only Neon lab templates. Validation pending; no schema change or additional npm dependency.
 
+- Record initial Phase 02 validation: 123 product + 14 policy tests passed, real disposable TLS/identity/Git checks passed, five compatibility jobs passed and macOS/Node 26 was cancelled. CodeQL completed; alert review remains separate.
+- Replace external psql with Postgres.js 4.3.0 (strict channel binding and SCRAM, no transitive dependencies), preserve read-only rollback/cleanup and add negative authentication tests. Add operator-only automated Neon lab setup, using the local API key and independently enrolled targets, with no secret output. Generate the pinned lockfile via pnpm; fresh CI and live Neon validation pending.
+
 No released versions.

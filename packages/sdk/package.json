@@ -14,7 +14,8 @@
     "dist"
   ],
   "dependencies": {
+    "@nexotiva/nexotarget-core": "workspace:*",
     "@nexotiva/nexotarget-schemas": "workspace:*",
-    "@nexotiva/nexotarget-core": "workspace:*"
+    "postgres": "4.3.0"
   }
 }

@@ -1,7 +1,7 @@
 // Explicit operator-only, disposable-resource smoke test. Never point this at production.
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {createNativePorts,createTargetResolver,canonicalIdentity,checkResolved} from '@nexotiva/nexotarget-sdk';
+import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved} from '@nexotiva/nexotarget-sdk';
 
 async function main(){
   if(process.env.NEXOTARGET_DISPOSABLE_ONLY!=='YES')throw Error('Explicit disposable opt-in required');
@@ -13,7 +13,7 @@ async function main(){
     const key=secretNames.get(handle);
     if(typeof key!=='string'||!/^NEXOTARGET_[A-Z0-9_]+_PASSWORD$/.test(key))return undefined;
     return {password:process.env[key]??'',apiKey:process.env.NEXOTARGET_NEON_API_KEY};
-  },createNativePorts(process.env.NEXOTARGET_PSQL??''),{timeoutMs:30000});
+  },createDatabasePorts(),{timeoutMs:30000});
   const [expected,other]=targets;
   if(expected.provider!==other.provider)throw Error('Use two targets of the same provider');
   const inventory=[{environment:'staging',resource:'lab-db',identity:canonicalIdentity(expected)},{environment:'production',resource:'lab-db',identity:canonicalIdentity(other)}];

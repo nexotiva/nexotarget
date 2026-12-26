@@ -1,47 +1,64 @@
-import { execFile } from 'node:child_process';
+import postgres from 'postgres';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
-import { isAbsolute, join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { readFile } from 'node:fs/promises';
+import { checkServerIdentity, rootCertificates } from 'node:tls';
 import { request as httpsRequest } from 'node:https';
 import {validRegistration, secret, type RegisteredTarget, type NeonTarget, type ResolverPorts} from './resolvers.js';
 
-const POSTGRES_QUERY = "BEGIN READ ONLY; SET LOCAL statement_timeout='5s'; SET LOCAL search_path=pg_catalog; SELECT pg_catalog.json_build_object('database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,'readOnly',pg_catalog.current_setting('transaction_read_only'),'systemIdentifier',c.system_identifier::text,'ssl',(SELECT ssl FROM pg_catalog.pg_stat_ssl WHERE pid=pg_catalog.pg_backend_pid()),'recovery',pg_catalog.pg_is_in_recovery()) FROM pg_catalog.pg_database AS d CROSS JOIN pg_catalog.pg_control_system() AS c WHERE d.datname=pg_catalog.current_database(); ROLLBACK;";
-const NEON_QUERY = "BEGIN READ ONLY; SET LOCAL statement_timeout='5s'; SET LOCAL search_path=pg_catalog; SELECT pg_catalog.json_build_object('database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,'readOnly',pg_catalog.current_setting('transaction_read_only')) FROM pg_catalog.pg_database AS d WHERE d.datname=pg_catalog.current_database(); ROLLBACK;";
 const MAX_BODY=1024*1024;
-function isolatedEnv():NodeJS.ProcessEnv{
-  const env:NodeJS.ProcessEnv={LC_ALL:'C',LANG:'C'};
-  if(process.platform==='win32'&&process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
-  return env;
-}
-function runPsql(executable:string,args:string[],env:NodeJS.ProcessEnv,signal:AbortSignal):Promise<string>{
-  return new Promise((resolve,reject)=>{
-    execFile(executable,args,{env,signal,timeout:15000,maxBuffer:65536,encoding:'utf8',windowsHide:true,shell:false},(err,stdout)=>{
-      if(err)reject(Error('PostgreSQL metadata unavailable'));else resolve(stdout);
-    });
-  });
-}
-const pgpassEscape=(s:string)=>s.replace(/\\/g,'\\\\').replace(/:/g,'\\:');
-async function probe(executable:string,t:Readonly<RegisteredTarget>,password:string,signal:AbortSignal):Promise<unknown>{
+/** A dedicated direct connection, never an agent-controlled URI or SQL string. */
+async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSignal):Promise<unknown>{
   signal.throwIfAborted();
-  if(!validRegistration(t)||!secret(password))throw Error('Invalid operator connection');
-  const dir=await mkdtemp(join(tmpdir(),'nexotarget-'));
+  if(!validRegistration(t)||!secret(password)||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw Error('Invalid operator connection');
+  let ca:Buffer;
   try{
-    const ca=await readFile(t.caFile);
+    ca=await readFile(t.caFile);
     if(ca.length<1||ca.length>262144||createHash('sha256').update(ca).digest('hex')!==t.caSha256)throw Error('Untrusted CA');
-    const root=join(dir,'root.pem'), pass=join(dir,'pgpass');
-    await writeFile(root,ca,{mode:0o600,flag:'wx'});
-    await writeFile(pass,[t.host,String(t.port),t.database,t.role,password].map(pgpassEscape).join(':')+'\n',{mode:0o600,flag:'wx'});
-    const env:NodeJS.ProcessEnv={...isolatedEnv(),PGHOST:t.host,PGPORT:String(t.port),PGDATABASE:t.database,PGUSER:t.role,PGPASSFILE:pass,
-      PGSSLMODE:'verify-full',PGSSLROOTCERT:root,PGSSLCERTMODE:'disable',PGGSSENCMODE:'disable',PGCHANNELBINDING:'require',
-      PGSSLMINPROTOCOLVERSION:'TLSv1.2',PGCONNECT_TIMEOUT:'5',PGCLIENTENCODING:'UTF8'};
-    const version=await runPsql(executable,['--version'],isolatedEnv(),signal);
-    const major=/^psql \(PostgreSQL\) ([0-9]+)\./.exec(version.trim())?.[1];
-    if(!major||Number(major)<16)throw Error('Unsupported PostgreSQL client');
-    const stdout=await runPsql(executable,['--no-psqlrc','--no-password','--quiet','--no-align','--tuples-only','--set=ON_ERROR_STOP=1','--command',t.provider==='postgresql'?POSTGRES_QUERY:NEON_QUERY],env,signal);
-    // One JSON row only. Never expose stdout/stderr or driver exceptions.
-    return JSON.parse(stdout.trim()) as unknown;
-  }finally{await rm(dir,{recursive:true,force:true});}
+  }catch{throw Error('PostgreSQL trust material unavailable');}
+  signal.throwIfAborted();
+  const sql=postgres({
+    host:t.host,port:t.port,database:t.database,username:t.role,password,
+    ssl:{ca,rejectUnauthorized:true,minVersion:'TLSv1.2',checkServerIdentity:(_host,cert)=>checkServerIdentity(t.host,cert)},
+    sslnegotiation:'postgres',channel_binding:'require',require_auth:'scram-sha-256',
+    max:1,min:0,max_pipeline:1,connect_timeout:5,queue_timeout:5,query_timeout:5,cancel_timeout:1,
+    idle_timeout:2,max_lifetime:30,prepare:false,fetch_types:false,infer:false,debug:false,onnotice:false,
+    target_session_attrs:'primary',connection:{application_name:'nexotarget-verification'}
+  });
+  let closing:Promise<void>|undefined;
+  const close=()=>closing??=sql.end({timeout:0});
+  const onAbort=()=>{void close().catch(()=>{});};
+  signal.addEventListener('abort',onAbort,{once:true});
+  try{
+    signal.throwIfAborted();
+    const observed=await sql.begin('read only',async tx=>{
+      signal.throwIfAborted();
+      await tx`set local statement_timeout = '5s'`.signal(signal);
+      await tx`set local search_path = pg_catalog`.signal(signal);
+      const rows=t.provider==='postgresql'
+        ? await tx`select pg_catalog.json_build_object(
+            'database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,
+            'readOnly',pg_catalog.current_setting('transaction_read_only'),
+            'systemIdentifier',c.system_identifier::text,
+            'ssl',(select ssl from pg_catalog.pg_stat_ssl where pid=pg_catalog.pg_backend_pid()),
+            'recovery',pg_catalog.pg_is_in_recovery()) as metadata
+          from pg_catalog.pg_database as d cross join pg_catalog.pg_control_system() as c
+          where d.datname=pg_catalog.current_database()`.signal(signal)
+        : await tx`select pg_catalog.json_build_object(
+            'database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,
+            'readOnly',pg_catalog.current_setting('transaction_read_only')) as metadata
+          from pg_catalog.pg_database as d where d.datname=pg_catalog.current_database()`.signal(signal);
+      if(rows.length!==1||!rows[0])throw Error('Unexpected metadata row count');
+      const metadata:unknown=rows[0].metadata;
+      await tx.rollback();
+      return metadata;
+    }).signal(signal);
+    signal.throwIfAborted();
+    return observed;
+  }catch{throw Error('PostgreSQL metadata unavailable');}
+  finally{
+    signal.removeEventListener('abort',onAbort);
+    try{await close();}catch{throw Error('PostgreSQL session cleanup failed');}
+  }
 }
 function neonGet(t:Readonly<NeonTarget>,apiKey:string,resource:'endpoint'|'branch'|'databases',signal:AbortSignal):Promise<unknown>{
   // Revalidate even direct calls to the operator-only transport. Fixed origin and GET only.
@@ -50,7 +67,7 @@ function neonGet(t:Readonly<NeonTarget>,apiKey:string,resource:'endpoint'|'branc
   const path=resource==='endpoint'?base+'/endpoints/'+t.endpointId:base+'/branches/'+t.branchId+(resource==='databases'?'/databases':'');
   return new Promise((resolve,reject)=>{
     const fail=()=>reject(Error('Neon metadata unavailable'));
-    const req=httpsRequest({hostname:'console.neon.tech',port:443,path,method:'GET',agent:false,rejectUnauthorized:true,minVersion:'TLSv1.2',signal,
+    const req=httpsRequest({hostname:'console.neon.tech',port:443,path,method:'GET',agent:false,rejectUnauthorized:true,ca:[...rootCertificates],minVersion:'TLSv1.2',signal,
       headers:{Accept:'application/json',Authorization:'Bearer '+apiKey}},res=>{
       if(res.statusCode!==200){res.destroy();fail();return;}
       let total=0;const chunks:Buffer[]=[];
@@ -64,9 +81,9 @@ function neonGet(t:Readonly<NeonTarget>,apiKey:string,resource:'endpoint'|'branc
     req.end();
   });
 }
-/** Built-in native transport. Absolute executable path and OS trust are operator-owned.
- * This is a fixed metadata probe, not an arbitrary command/SQL executor. */
-export function createNativePorts(psqlPath:string):ResolverPorts{
-  if(typeof psqlPath!=='string'||!isAbsolute(psqlPath)||/[\x00-\x1f]/.test(psqlPath))throw Error('Invalid trusted psql path');
-  return Object.freeze({probe:(t:Readonly<RegisteredTarget>,password:string,signal:AbortSignal)=>probe(psqlPath,t,password,signal),neonGet,now:()=>Date.now()});
+/** Built-in JavaScript database transport. No external executable or native bindings. */
+export function createDatabasePorts():ResolverPorts{
+  return Object.freeze({probe,neonGet,now:()=>Date.now()});
 }
+/** Compatibility name for the private pre-alpha SDK. No psql path is needed. */
+export const createNativePorts=createDatabasePorts;

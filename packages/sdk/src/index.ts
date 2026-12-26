@@ -18,7 +18,7 @@ export function check(requestInput: unknown, operatorContext: unknown): Result {
 
 export { createTargetResolver, canonicalIdentity } from './resolvers.js';
 export type { TargetResolver, TargetEvidence, RegisteredTarget, PostgresTarget, NeonTarget, Credentials, CredentialReader, ResolverPorts } from './resolvers.js';
-export { createNativePorts } from './native-ports.js';
+export { createDatabasePorts, createNativePorts } from './native-ports.js';
 export { readGitContext } from './git-context.js';
 export type { GitContext } from './git-context.js';
 

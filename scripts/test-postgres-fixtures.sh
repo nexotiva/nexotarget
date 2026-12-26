@@ -33,19 +33,25 @@ ssl_cert_file = 'server.crt'
 ssl_key_file = 'server.key'
 password_encryption = 'scram-sha-256'
 CONF
+  # A TLS server that offers trust (no SCRAM) must not be accepted by the driver.
+  { printf '%s\n' 'hostssl fixture_app nexotarget_nobind 127.0.0.1/32 trust'; cat "$d/pg_hba.conf"; } > "$d/pg_hba.fixture"
+  mv "$d/pg_hba.fixture" "$d/pg_hba.conf"
   "$bindir/pg_ctl" -D "$d" -l "$d/server.log" -w start >/dev/null
   # Only provisioning of disposable fixtures, never production or application data.
   psql_admin=("$bindir/psql" -X -w -v ON_ERROR_STOP=1 -h "$d" -p "$port" -U fixture_admin -d postgres)
   "${psql_admin[@]}" -q -c "CREATE ROLE nexotarget_probe LOGIN PASSWORD '$password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;" >/dev/null
   "${psql_admin[@]}" -q -c "CREATE DATABASE fixture_app;" >/dev/null
   "${psql_admin[@]}" -d fixture_app -q -c "GRANT CONNECT ON DATABASE fixture_app TO nexotarget_probe; GRANT EXECUTE ON FUNCTION pg_catalog.pg_control_system() TO nexotarget_probe; CREATE TABLE public.fixture_guard(id integer); INSERT INTO public.fixture_guard VALUES (1); REVOKE ALL ON TABLE public.fixture_guard FROM PUBLIC, nexotarget_probe;" >/dev/null
+  "${psql_admin[@]}" -q -c "CREATE ROLE nexotarget_nobind LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;" >/dev/null
+  "${psql_admin[@]}" -d fixture_app -q -c "GRANT CONNECT ON DATABASE fixture_app TO nexotarget_nobind; GRANT EXECUTE ON FUNCTION pg_catalog.pg_control_system() TO nexotarget_nobind;" >/dev/null
+  # The unbound role has sufficient metadata access; denial must be authentication, not SQL privileges.
+  PGSSLMODE=verify-full PGSSLROOTCERT="$d/server.crt" PGCHANNELBINDING=disable "$bindir/psql" -X -w -Atq -h 127.0.0.1 -p "$port" -U nexotarget_nobind -d fixture_app -c "SELECT system_identifier::text FROM pg_catalog.pg_control_system()" >/dev/null
   systemid="$("${psql_admin[@]}" -Atq -c 'SELECT system_identifier::text FROM pg_catalog.pg_control_system()')"
   oid="$("${psql_admin[@]}" -Atq -c "SELECT oid::text FROM pg_catalog.pg_database WHERE datname='fixture_app'")"
   digest="$(sha256sum "$d/server.crt" | cut -d' ' -f1)"
   if [[ "$name" == stage ]]; then prefix=NX_STAGE; else prefix=NX_OTHER; fi
   export "${prefix}_PASSWORD=$password" "${prefix}_SYSTEM=$systemid" "${prefix}_OID=$oid" "${prefix}_CA=$d/server.crt" "${prefix}_DIGEST=$digest"
 done
-export NX_PSQL="$bindir/psql"
 export NX_GIT="$(command -v git)"
 node tests/postgres-live.mjs
 # Independently assert no mutation of the sentinel on either disposable database.

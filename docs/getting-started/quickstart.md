@@ -27,3 +27,5 @@ Run pnpm check (build and tests), or for coverage run pnpm build followed by pnp
 - An install error should be resolved using the supported Node/pnpm versions and the committed lockfile. Do not bypass frozen installs or enable dependency scripts to force a build.
 - If the example fails, record the commit, runtime and sanitized error. Do not attempt a live test to reproduce it.
 - No public npm package, authenticated adapter or controlled executor exists at this milestone.
+
+For the optional real Neon lab, see [Phase 02](phase02-lab.md). The built-in JavaScript driver requires no local PostgreSQL or administrator privileges. The offline synthetic demo remains available without any account or API key.

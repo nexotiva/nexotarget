@@ -8,7 +8,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01 | Governance, contracts, decision engine, reviewed lockfile and CI | Technical foundation complete |
 | 01.1 | Quickstart, API, release/security documentation, coverage, CodeQL and Passing | Complete |
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
-| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Implementation candidate; CI and live Neon lab pending |
+| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Pure-JavaScript driver candidate; fresh CI and live Neon lab pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Planned |
 | 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Planned |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
@@ -24,4 +24,6 @@ Remaining: reconcile private founder documents outside the public repository; ex
 
 Do not delay the functional MVP merely to optimize scores. No future dates, production readiness or certification achievements are asserted.
 
-Phase 02 uses the existing advisory contract with native read-only probes, independently enrolled disposable identities and a bounded live Neon check. [Implementation and lab](docs/architecture/resolvers.md). Completion depends on recorded CI and live evidence, not merely code preparation.
+Phase 02 uses the existing advisory contract with JavaScript read-only probes, independently enrolled disposable identities and a bounded live Neon check. [Implementation and lab](docs/architecture/resolvers.md). Completion depends on recorded CI and live evidence, not merely code preparation.
+
+The maintainer approved eliminating the external psql installation before Phase 02 acceptance. The product uses a pinned driver; the remote Neon lab remains free-tier only. See [D02-02](DECISIONS.md#d02-02--driver-without-external-installation).

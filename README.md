@@ -60,4 +60,6 @@ See the [Baseline evidence worksheet](docs/security/openssf-baseline.md), [Score
 
 ## Phase 02 — Resolver candidate
 
-Operator-side PostgreSQL and Neon target resolution and supplementary Git context are implemented as a candidate on `dev`. CI must validate the actual revision; the live Neon lab still needs operator enrollment and disposable credentials. See [resolver design](docs/architecture/resolvers.md) and [disposable lab instructions](docs/getting-started/phase02-lab.md). This remains advisory only: no protected execution, release or production connection.
+Operator-side PostgreSQL and Neon target resolution and supplementary Git context are implemented as a candidate on `dev`. The database transport now uses a pinned pure-JavaScript driver, so users only need Node.js and pnpm; no PostgreSQL installation or admin access. The live Neon lab still requires operator-owned credentials and independently enrolled targets. The new driver revision requires fresh validation. See [resolver design](docs/architecture/resolvers.md) and [disposable lab instructions](docs/getting-started/phase02-lab.md). This remains advisory only: no protected execution, release or production connection.
+
+Use the repository's [automated Neon lab setup](docs/getting-started/phase02-lab.md#automated-lab-no-postgresql-installation) with a project-scoped key stored locally. Never send the key to an agent or commit it.

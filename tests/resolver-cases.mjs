@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
-import {createTargetResolver, canonicalIdentity, checkResolved, createNativePorts, readGitContext} from '@nexotiva/nexotarget-sdk';
+import {createTargetResolver, canonicalIdentity, checkResolved, createDatabasePorts, readGitContext} from '@nexotiva/nexotarget-sdk';
 import {fixture} from './fixtures.mjs';
+import {parseEnrollment,enrollmentMatches} from '../examples/phase02-lab-setup.mjs';
 const caFile=resolve('fictional-ca.pem');
 const pg={provider:'postgresql',handle:'stage',host:'stage.example.invalid',port:5432,database:'app',role:'probe',databaseOid:'12345',caFile,caSha256:'a'.repeat(64),authorityId:'lab',endpointId:'ep-stage',systemIdentifier:'7123456789012345678'};
 const prod={...pg,handle:'other',host:'other.example.invalid',caSha256:'b'.repeat(64),endpointId:'ep-other',systemIdentifier:'7123456789012345679'};
@@ -14,6 +15,23 @@ function mock(overrides={}){
 }
 const create=(entries=[pg],ports=mock(),credentialReader=creds,options={})=>createTargetResolver(entries,credentialReader,ports,options);
 export function registerResolverCases(test){
+  const args=['--run-disposable-lab','--project','lab-project','--stage','br-a:ep-a:ep-a.us-east-1.aws.neon.tech:1234:16396','--other','br-b:ep-b:ep-b.us-east-1.aws.neon.tech:1235:16396'];
+  test('lab enrollment accepts only two explicit distinct direct targets',()=>{
+    const [a,b]=parseEnrollment(args);assert.notEqual(a.branchId,b.branchId);assert.equal(a.databaseOid,b.databaseOid);
+    assert.throws(()=>parseEnrollment(args.slice(1)));
+    assert.throws(()=>parseEnrollment([...args.slice(0,6),args[4]]));
+    assert.throws(()=>parseEnrollment(args.map(x=>x.replace('ep-a.us-east-1.aws.neon.tech','ep-a-pooler.us-east-1.aws.neon.tech'))));
+  });
+  test('lab enrollment fails closed when provider metadata differs',()=>{
+    const [t]=parseEnrollment(args);
+    const endpoint={endpoint:{id:t.endpointId,project_id:t.projectId,branch_id:t.branchId,host:t.host,type:'read_write'}};
+    const branch={branch:{id:t.branchId,project_id:t.projectId,name:t.handle}};
+    const databases={databases:[{id:Number(t.providerDatabaseId),branch_id:t.branchId,name:t.database}]};
+    assert.equal(enrollmentMatches(t,endpoint,branch,databases),true);
+    assert.equal(enrollmentMatches(t,{endpoint:{...endpoint.endpoint,host:'wrong.neon.tech'}},branch,databases),false);
+    assert.equal(enrollmentMatches(t,endpoint,{branch:{...branch.branch,name:'other'}},databases),false);
+    assert.equal(enrollmentMatches(t,endpoint,branch,{databases:[...databases.databases,...databases.databases]}),false);
+  });
   test('PostgreSQL registered direct identity is normalized',async()=>{
     const e=await create().resolve('stage');assert.equal(e.state,'verified');assert.deepEqual(e.identity,canonicalIdentity(pg));assert.ok(e.expiresAtMs-e.issuedAtMs<=30000);
   });
@@ -99,8 +117,16 @@ export function registerResolverCases(test){
   test('Neon rejects live OID mismatch despite correct API',async()=>{
     const p=mock();assert.deepEqual(await create([neon],mock({probe:async t=>({...await p.probe(t),oid:'9876'})})).resolve('neon'),{state:'conflict'});
   });
-  test('native transport requires absolute trusted executable',()=>{
-    assert.throws(()=>createNativePorts('psql'));
+  test('JavaScript transport requires no executable and rejects malformed targets before network',async()=>{
+    const ports=createDatabasePorts();
+    await assert.rejects(ports.probe({...pg,host:'https://untrusted.invalid'},'fixture-password',new AbortController().signal),{message:'Invalid operator connection'});
+  });
+  test('JavaScript transport rejects pre-aborted probe',async()=>{
+    const controller=new AbortController();controller.abort();
+    await assert.rejects(createDatabasePorts().probe(pg,'fixture-password',controller.signal));
+  });
+  test('JavaScript transport rejects untrusted CA before connecting',async()=>{
+    await assert.rejects(createDatabasePorts().probe(pg,'fixture-password',new AbortController().signal),{message:'PostgreSQL trust material unavailable'});
   });
   test('Git context does not accept relative workspace or executable',async()=>{
     assert.deepEqual(await readGitContext({gitPath:'git',workspace:'.',repository:'lab'}),{state:'unavailable'});

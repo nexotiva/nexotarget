@@ -12,7 +12,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
 | OpenSSF Baseline Level 1 | Submission and award reported by Work; live independent recheck unavailable |
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
-| Phase 02 | Candidate implementation; CI and live Neon lab pending |
+| Phase 02 | JavaScript driver candidate; fresh CI and live Neon lab pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -42,12 +42,20 @@ See [completion record](docs/phase-01-completion.md), [roadmap](ROADMAP.md) and 
 ## Phase 02 candidate
 
 - [x] Resolver port and independent registry validation; no schema change.
-- [x] Native fixed read-only PostgreSQL metadata probe with dedicated pinned CA, direct TLS/SCRAM and independently enrolled identifiers.
+- [x] JavaScript fixed read-only PostgreSQL metadata probe with dedicated pinned CA, direct TLS/SCRAM and independently enrolled identifiers.
 - [x] Neon endpoint, branch and DB metadata verification and direct TLS/DB OID binding with before/after API comparison.
 - [x] Supplementary Git context and integration with the existing advisory evaluator.
-- [x] Unit/negative cases, disposable CI fixtures and operator-only manual smoke-test template prepared.
+- [x] Unit/negative cases, disposable CI fixtures, operator-only lab setup and manual smoke-test template prepared.
 - [ ] Confirm CI, CodeQL and compatibility results for the candidate revision; review any actual findings.
 - [ ] Run live Neon lab with two explicitly isolated disposable targets, project-scoped key and read-only login credentials; record sanitized results.
 - [ ] Accept Phase 02 after all evidence is reviewed; integrate validated changes through the existing required gate.
 
 No real Neon calls or production tests were performed during authoring. See [design](docs/architecture/resolvers.md) and [manual lab](docs/getting-started/phase02-lab.md).
+
+### Phase 02 driver revision
+
+The initial psql candidate at `e38c43716102a1c9e63706af42eb6cf129509564` passed the [primary CI job](https://github.com/nexotiva/nexotarget/actions/runs/51979755702/job/160713251837): 123 product tests, 14 policy tests, independent disposable PostgreSQL TLS/wrong-target and no-write tests, Git context, frozen dependencies and generated schema checks; the audit reported no known vulnerabilities. Five of six compatibility jobs succeeded; macOS/Node 26 was cancelled before running. [CodeQL 51979755682](https://github.com/nexotiva/nexotarget/actions/runs/51979755682) completed; private alert state was not independently accessible. This is historical evidence, not validation of the replacement driver.
+
+The maintainer approved removal of the external PostgreSQL client requirement. Use Postgres.js (`postgres` 4.3.0, exact pin, zero transitive dependencies and bundled TypeScript declarations) rather than node-postgres `pg` 8.23.1 because the latter's released API only opts in to channel binding when offered. Postgres.js explicitly supports `channel_binding: 'require'` and `require_auth: 'scram-sha-256'`. See the [released driver documentation](https://www.npmjs.com/package/postgres/v/4.3.0) and [upstream pg channel binding proposal](https://github.com/brianc/node-postgres/pull/3746). Require exact-host certificate validation, pinned CA bytes, TLS >= 1.2, direct non-pooled endpoints, bounded connection/query/cancellation, read-only transactions with rollback and guaranteed close. No psql executable, external installation, native extension or admin rights for application users. Keep PostgreSQL tools only in the isolated CI fixture provisioning script. Schema and advisory result semantics stay unchanged.
+
+The [one-off lock generation](https://github.com/nexotiva/nexotarget/actions/runs/51986421112) used pnpm 10.24.0 with `--lockfile-only --ignore-scripts`, deliberately stopped before validation, and produced exactly one package addition. The temporary bootstrap step is removed from the candidate tree. Fresh frozen-install compatibility CI, CodeQL and live Neon evidence remain required. Use free-tier Neon and standard public GitHub Actions runners only; no paid upgrades or additional services. The maintainer owns the disposable project and API credentials. Check quota availability before live probes; suspend lab computes after use. No production resources or secret values in the repository or shared CI.
