@@ -1,31 +1,45 @@
-# Quickstart — advisory foundation
+# Quickstart — NexoTarget MVP candidate
 
-NexoTarget's current source is an experimental library, not a released CLI, a resource resolver or an enforcement service. Only run these examples with synthetic data.
-
-## Prerequisites and installation
-Install Git, Node.js 24 or 26 LTS, and pnpm 10.24.0 from their official sources. No AI account, provider account, database, secret or paid service is needed. Use an ordinary unprivileged account.
+Private pre-alpha source preview on dev, not a published package or production-ready service. Begin entirely offline with synthetic data; no AI account, provider account, database, secret or paid service required. Node.js 24 or 26 and pnpm 10.24.0 are the intended runtimes; final platform compatibility is subject to the recorded six-job evidence.
 
 ```sh
 git clone https://github.com/nexotiva/nexotarget.git
 cd nexotarget
-git switch main
+git switch dev
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build
-pnpm demo
+pnpm cli doctor
+pnpm cli demo
 ```
 
-The demo uses the internal SDK check() with a local synthetic request, policy, grant, clock and evidence. It compares staging with a second fake production identity. Expect two JSON results: matching -> ALLOW/POLICY_MATCH; mismatch -> DENY/TARGET_MISMATCH. Both contain enforcement=false, executionPermitted=false and operationExecuted=false. A failed assertion causes the demo to exit unsuccessfully; it never connects to a database. The result exitCode field is not the demo process exit code.
+Use a reviewed immutable dev commit for reproducibility (dev is moving). Doctor reports missing configuration as WARN and unavailable prerequisites as SKIP. It is not a live pass. Demo prints synthetic matching staging ALLOW/POLICY_MATCH and mismatched destination DENY/TARGET_MISMATCH. Both are advisory, with no operation executed. JSON: `pnpm --silent cli demo --format json`. The independent SDK synthetic demo remains available via `pnpm demo`.
 
-Read the [example source](../../examples/wrong-database.mjs) and [synthetic fixtures](../../tests/fixtures.mjs). See the [interface reference](../architecture/api.md) for every input/output.
+## Choose the integration
 
-## Verify a checkout
-Run pnpm check (build and tests), or for coverage run pnpm build followed by pnpm test:coverage instead of running the same suite twice. For schema generation use pnpm schema. Check out an identified commit for reproducibility; main is a moving branch, not an immutable release. Report non-security problems in [Issues](https://github.com/nexotiva/nexotarget/issues/new/choose) and vulnerabilities privately as described in [SECURITY.md](../../SECURITY.md).
+| Goal | Start here | Boundary |
+| --- | --- | --- |
+| Local diagnostics and read-only identity check | [CLI](cli.md) | Advisory Result v1; no execution permission |
+| Trusted hosted CI preflight | [GitHub Action](github-action.md) | Pinned reviewed source; no untrusted PR secrets |
+| Cooperative agent hook | [Claude Code](claude-code.md) | Scoped typed tool matching, ask/deny; not universal enforcement |
+| Independently approved typed sandbox artifact | [Protected run](protected-run.md) | Separate operator and fixed worker, same-session validation and ledger |
+| Show actual adoption | [Official badges](badges.md) | Informational static mark, not protection/certification |
 
-## Safe use and troubleshooting
-- Do not supply real credentials, connection strings, customer data or an agent-generated trusted context.
-- Never use a result as permission to execute SQL or a shell command. Mode=enforce changes decision exit semantics only.
-- An install error should be resolved using the supported Node/pnpm versions and the committed lockfile. Do not bypass frozen installs or enable dependency scripts to force a build.
-- If the example fails, record the commit, runtime and sanitized error. Do not attempt a live test to reproduce it.
-- No public npm package, authenticated adapter or controlled executor exists at this milestone.
+## Verify the source
 
-For the optional real Neon lab, see [Phase 02](phase02-lab.md). The built-in JavaScript driver requires no local PostgreSQL or administrator privileges. The offline synthetic demo remains available without any account or API key.
+```sh
+pnpm check
+pnpm schema
+```
+
+Use native coverage instead of repeating the same suite when needed: `pnpm build` then `pnpm test:coverage`. CI uses two disposable local PostgreSQL clusters for actual protected execution; no cloud resources are needed. Do not rerun the completed Neon lab. The [API](../architecture/api.md), [contract definitions](../architecture/contracts.md) and [trust boundaries](../security/trust-boundaries.md) distinguish an advisory decision from a protected worker result.
+
+## Troubleshooting
+
+- Wrong Node/pnpm version or lockfile mismatch: use pinned supported tools; never bypass frozen installs or enable dependency scripts to force a build.
+- Missing configuration: Doctor can run offline; init creates only an incomplete non-secret template. An independent operator must enroll and authorize the destination.
+- DENY or APPROVAL_REQUIRED: investigate reason codes, do not alter policy/evidence to force an ALLOW. A successful advisory check is not execution permission.
+- Hook missing: use an isolated workspace, review native settings and minimum supported Claude version. A listed hook alone is not proof of blocking.
+- Protected run NOT_SUBMITTED: no current handoff; investigate prerequisites independently. UNCONFIRMED or INDETERMINATE: stop and reconcile ledger and table; no retries.
+- Report bugs with reviewed commit, runtime, sanitized fixed reason and minimal synthetic reproduction via [Issues](https://github.com/nexotiva/nexotarget/issues/new/choose). Use [SECURITY.md](../../SECURITY.md) for private vulnerability reporting. Never include credentials, raw driver errors, customer data or signed live approvals.
+
+The [release policy](../release-policy.md) applies. No package/release or production use is authorized by these examples.

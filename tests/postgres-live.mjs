@@ -6,7 +6,7 @@ import {execFileSync,spawn,spawnSync} from 'node:child_process';
 import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved,readGitContext,policyDigest} from '@nexotiva/nexotarget-sdk';
 import {fixture} from './fixtures.mjs';
 import {executionFixture} from './executor-fixtures.mjs';
-import {ExecutionResult,Result} from '@nexotiva/nexotarget-schemas';
+import {ExecutionResult,Result,RunReport} from '@nexotiva/nexotarget-schemas';
 import {startHookServer} from '../packages/cli/dist/claude-hook.js';
 import {runCli} from '../packages/cli/dist/index.js';
 import {post as postHook} from './claude-hook-cases.mjs';
@@ -99,27 +99,44 @@ const forged=await execute(ef.executor(),{...approved,approval:{...approved.appr
 assert.equal(forged.reasonCode,'INVALID_APPROVAL');
 const badCa=await execute(ef.executor({registrations:[{...writers[0],caFile:b.caFile,caSha256:b.caSha256}]}),approved);
 assert.equal(badCa.outcome,'FAILED');assert.equal(badCa.operationExecuted,false);
-// Two separate connections race the same approval. Exactly one may commit.
-// Exercise the operator worker in a separate process as one of the two contenders.
+// Phase 04.4: the supported CLI supervises a fixed worker. Two independent
+// operator processes race the same signed envelope; exactly one can commit.
+// Preserve the Phase 03 reference worker as an additional replay regression.
 const workerDir=await mkdtemp(join(tmpdir(),'nexotarget-executor-'));
 let race;
 try{
-  const configPath=join(workerDir,'operator.json');
+  const configPath=join(workerDir,'operator.json'),otherPath=join(workerDir,'other.json'),referencePath=join(workerDir,'reference.json');
   const {credentials:_,...operator}=ef.options;
-  await writeFile(configPath,JSON.stringify({...operator,registrations:writers.map(t=>({...t,passwordEnv:t.handle==='stage'?'NEXOTARGET_STAGE_WRITER_PASSWORD':'NEXOTARGET_OTHER_WRITER_PASSWORD'}))}),{mode:0o600,flag:'wx'});
-  const worker=(envelope)=>new Promise((ok,reject)=>{
-    const child=spawn(process.execPath,[resolve('examples/phase03-executor.mjs')],{shell:false,stdio:['pipe','pipe','pipe'],env:{NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE03_OPERATOR_CONFIG:configPath,NEXOTARGET_STAGE_WRITER_PASSWORD:required('NX_STAGE_WRITER_PASSWORD'),NEXOTARGET_OTHER_WRITER_PASSWORD:required('NX_OTHER_WRITER_PASSWORD')}});
+  const raw={...operator,registrations:writers.map(t=>({...t,passwordEnv:t.handle==='stage'?'NEXOTARGET_STAGE_WRITER_PASSWORD':'NEXOTARGET_OTHER_WRITER_PASSWORD'}))};
+  await writeFile(configPath,JSON.stringify({schemaVersion:1,...raw}),{mode:0o600,flag:'wx'});
+  await writeFile(otherPath,JSON.stringify({schemaVersion:1,...raw,actualHandle:'other'}),{mode:0o600,flag:'wx'});
+  await writeFile(referencePath,JSON.stringify(raw),{mode:0o600,flag:'wx'});
+  const worker=(envelope,{reference=false,path=configPath}={})=>new Promise((ok,reject)=>{
+    const args=reference?[resolve('examples/phase03-executor.mjs')]:[resolve('packages/cli/dist/bin.js'),'run','--execute','--format','json'];
+    const child=spawn(process.execPath,args,{shell:false,stdio:['pipe','pipe','pipe'],env:{NEXOTARGET_DISPOSABLE_ONLY:'YES',
+      NEXOTARGET_PROTECTED_RUN:'YES',NEXOTARGET_PHASE04_OPERATOR_CONFIG:path,NEXOTARGET_PHASE03_OPERATOR_CONFIG:referencePath,
+      NEXOTARGET_STAGE_WRITER_PASSWORD:required('NX_STAGE_WRITER_PASSWORD'),NEXOTARGET_OTHER_WRITER_PASSWORD:required('NX_OTHER_WRITER_PASSWORD')}});
     let output='',stderr='';
-    const timeout=setTimeout(()=>{child.kill();reject(Error('Worker timeout'));},35000);
+    const timeout=setTimeout(()=>{child.kill();reject(Error('Worker timeout; fixture state must be reconciled'));},55000);
     child.stdout.on('data',s=>{output+=s;if(output.length>65536)child.kill();});
     child.stderr.on('data',s=>{stderr+=s;if(stderr.length>65536)child.kill();});
     child.on('error',()=>{clearTimeout(timeout);reject(Error('Worker launch failed'));});
     child.stdin.on('error',()=>{});
-    child.on('close',code=>{clearTimeout(timeout);try{assert.equal(stderr,'');const r=JSON.parse(output);assert.equal(code,r.exitCode);ok(r);}catch{reject(Error('Worker did not return a protected result'));}});
+    child.on('close',code=>{clearTimeout(timeout);try{
+      assert.equal(stderr,'');const json=JSON.parse(output);
+      if(reference){const r=ExecutionResult.parse(json);assert.equal(code,r.exitCode);ok(r);return;}
+      const report=RunReport.parse(json);assert.equal(report.handoff,'RESULT');assert.equal(code,report.exitCode);ok(report.execution);
+    }catch(e){reject(Error('Worker did not return a protected result: '+String(e)));}});
     child.stdin.end(JSON.stringify(envelope));
   });
   const envelope={request:approved.request,artifact:approved.artifact,approval:approved.approval};
-  race=await Promise.all([worker(envelope),execute(ef.executor(),approved)]);
+  const badRoute=await worker(envelope,{path:otherPath});
+  assert.equal(badRoute.outcome,'BLOCKED');assert.equal(badRoute.verification?.reasonCode,'TARGET_MISMATCH');
+  const badSignature=await worker({...envelope,approval:{...envelope.approval,signature:'A'.repeat(86)}});
+  assert.equal(badSignature.reasonCode,'INVALID_APPROVAL');
+  race=await Promise.all([worker(envelope),worker(envelope)]);
+  const referenceReplay=await worker(envelope,{reference:true});assert.equal(referenceReplay.reasonCode,'APPROVAL_REPLAY');
+  console.log('Protected CLI run: wrong target and forged approval denied, two supervised workers raced one approval, reference worker replay denied');
 }finally{await rm(workerDir,{recursive:true,force:true});}
 assert.equal(race.filter(r=>r.outcome==='COMMITTED').length,1,JSON.stringify(race));
 assert.equal(race.filter(r=>r.reasonCode==='APPROVAL_REPLAY').length,1,JSON.stringify(race));

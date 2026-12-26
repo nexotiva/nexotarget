@@ -1,4 +1,4 @@
-# CLI preview — Phase 04.1
+# CLI preview — Phase 04
 
 Private, workspace-local pre-alpha candidate. It is not a published npm package or a general execution tool. Use the reviewed lockfile and Node.js 24 or 26; the complete platform matrix is still pending.
 
@@ -41,7 +41,7 @@ pnpm cli doctor --live --format json
 pnpm cli check --live --environment staging --resource lab-db --operation read_metadata --format json
 ```
 
-No cloud credentials or live cloud calls are used by automated CLI tests; they use synthetic resolver ports. The existing PostgreSQL CI integration remains the real transport test. The completed Neon Phase 03 evidence is retained and is not reset or repeated. The protected run command remains reserved for a separate trusted integration in Phase 04.4. No arbitrary shell/SQL, telemetry, hosted service, public CLI distribution or release is authorized.
+No cloud credentials or live cloud calls are used by automated CLI tests; they use synthetic resolver ports. The existing PostgreSQL CI integration remains the real transport test. The completed Neon Phase 03 evidence is retained and is not reset or repeated. The separate [protected run command](protected-run.md) is now implemented as an operator-only one-shot handoff; it is not an advisory check or a general execution interface. No arbitrary shell/SQL, telemetry, hosted service, public CLI distribution or release is authorized.
 
 ## Validation evidence
 

@@ -34,7 +34,7 @@ async function withConfig(config,fn){
 }
 const liveEnv=path=>({NEXOTARGET_OPERATOR_CONFIG:path,NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_STAGE_PASSWORD:'fixture-stage-secret',NEXOTARGET_OTHER_PASSWORD:'fixture-other-secret'});
 export function registerCliCases(test){
-  test('CLI help/version and unsupported run are explicit',async()=>{
+  test('CLI help/version and explicit protected run opt-in',async()=>{
     assert.match((await runCli(['--help'])).stdout,/doctor/);
     assert.equal((await runCli(['--version'])).stdout.trim(),VERSION);
     assert.equal((await runCli(['run'])).exitCode,2);

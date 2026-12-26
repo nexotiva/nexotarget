@@ -16,3 +16,7 @@ import {registerActionCases} from './action-cases.mjs';
 registerActionCases(test);
 import {registerHookCases} from './claude-hook-cases.mjs';
 registerHookCases(test);
+import {registerProtectedRunCases} from './protected-run-cases.mjs';
+registerProtectedRunCases(test);
+import {registerDxCases} from './dx-cases.mjs';
+registerDxCases(test);

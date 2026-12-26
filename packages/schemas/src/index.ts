@@ -99,3 +99,19 @@ export type MigrationArtifact = z.infer<typeof MigrationArtifact>;
 export type ApprovalPayload = z.infer<typeof ApprovalPayload>;
 export type SignedApproval = z.infer<typeof SignedApproval>;
 export type ExecutionResult = z.infer<typeof ExecutionResult>;
+
+/** Operator handoff, distinct from advisory Result and the worker's
+ * ExecutionResult. A lost reply is never a denial. */
+export const ProtectedEnvelope=z.strictObject({request:Request,artifact:MigrationArtifact,approval:SignedApproval});
+export type ProtectedEnvelope=z.infer<typeof ProtectedEnvelope>;
+const runFields={schemaVersion:z.literal(1),kind:z.literal('protected_run')};
+export const RunReport=z.discriminatedUnion('handoff',[
+  z.strictObject({...runFields,handoff:z.literal('NOT_SUBMITTED'),
+    reasonCode:z.enum(['OPERATOR_OPT_IN_REQUIRED','INVALID_ENVELOPE','UNSUPPORTED_REQUEST','INVALID_OPERATOR_CONFIG']),
+    execution:z.null(),operationExecuted:z.literal(false),exitCode:z.literal(2)}),
+  z.strictObject({...runFields,handoff:z.literal('RESULT'),reasonCode:z.literal('WORKER_RESULT'),
+    execution:ExecutionResult,operationExecuted:z.boolean().nullable(),exitCode:z.union([z.literal(0),z.literal(1),z.literal(2)])}),
+  z.strictObject({...runFields,handoff:z.literal('UNCONFIRMED'),reasonCode:z.literal('WORKER_RESULT_UNAVAILABLE'),
+    execution:z.null(),operationExecuted:z.null(),exitCode:z.literal(2)})
+]).refine(r=>r.handoff!=='RESULT'||(r.operationExecuted===r.execution.operationExecuted&&r.exitCode===r.execution.exitCode));
+export type RunReport=z.infer<typeof RunReport>;

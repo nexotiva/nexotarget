@@ -158,3 +158,7 @@ The normal settings example is user/session-compatible; minimum version is check
 ### Phase 04.3 acceptance and client scope (2026-12-26)
 
 Accept the tested native hook denial and failure behavior in the Windows VS Code extension, with explicit workspace-local configuration, without claiming terminal-client or live external MCP acceptance. Retain separate operator configuration, credential isolation, advisory ask/deny semantics and the independent protected executor boundary. Phase 04.4 remains subject to authorization; no gate relaxation.
+
+## D04.4 — One-shot protected operator handoff; D04.5 — MVP experience
+
+Use an explicit `run --execute` trusted operator CLI, not an agent-facing execution endpoint. Read canonical ProtectedEnvelope and absolute operator config once, pass the protected snapshot on a private bounded pipe to a fixed worker, forward only selected enrolled credentials, and require existing independent signature and typed artifact. Keep the executor untouched. No shell, arbitrary input path/route, signing, automatic retry or generic migration. RunReport distinguishes not submitted, canonical result and missing result; missing response remains unknown, never a fabricated denial. Consolidate final validation on exact technical tree with full six-job matrix, existing CodeQL and disposable PostgreSQL fixture; do not rerun the historical Neon lab. Publish only static truthful pre-alpha and Uses NexoTarget SVGs on dev; dynamic result badge and distribution remain Phase 05. No external dependencies, paid resource or merge authorized.

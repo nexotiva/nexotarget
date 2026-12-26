@@ -1,5 +1,6 @@
 # NexoTarget
 
+[![NexoTarget pre-alpha](assets/badges/nexotarget-pre-alpha.svg)](docs/getting-started/quickstart.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
 
@@ -7,11 +8,24 @@
 
 Execution target verification for developers, AI agents and automation.
 
-> **Pre-alpha:** the advisory decision model, contracts and Phase 02 operator-side resolver candidate are in development. No public CLI, protected executor, package or release is available. Do not rely on this code to protect real infrastructure.
+> **Pre-alpha development candidate (`dev`):** CLI, advisory Action and cooperative hook, plus a narrow independently supervised protected executor. No public package, release or production-readiness claim. Final compatibility and maintainer acceptance remain required.
 
 NexoTarget compares operator-authorized intent with a resolved resource identity, trusted policy and evidence. Even an ALLOW from the current decision engine is advisory: it does not authorize execution.
 
-The first planned demonstration is a reviewed PostgreSQL migration intended for staging with a connection pointing to production. A future isolated executor must reject the mismatch without writing to either database.
+The disposable PostgreSQL demonstration checks an intended staging artifact against a separately enrolled alternative destination. The protected worker rejects the mismatch, forged approvals and replay; its sole supported artifact is a reviewed empty sandbox table. Advisory checks alone never execute operations.
+
+## Get started
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm cli doctor
+pnpm cli demo
+```
+
+[Quickstart](docs/getting-started/quickstart.md) · [CLI](docs/getting-started/cli.md) · [GitHub Action](docs/getting-started/github-action.md) · [Claude Code](docs/getting-started/claude-code.md) · [Protected run](docs/getting-started/protected-run.md) · [Official badges](docs/getting-started/badges.md)
+
+The informational adoption badge is available for actually integrated projects; it does not claim security certification or a passing preflight. Dynamic verification badges belong to Phase 05.
 
 ## Foundation milestone
 
@@ -149,3 +163,7 @@ On 2026-12-26 the initial [CI 52003108838](https://github.com/nexotiva/nexotarge
 ### Phase 04.3 — Functional acceptance (2026-12-26)
 
 Phase 04.3 is functionally accepted on dev for its cooperative hook scope (2026-12-26). [CI 52003200383](https://github.com/nexotiva/nexotarget/actions/runs/52003200383) passed 224 tests (209 product, including 14 hook regressions, plus 15 governance), the real disposable PostgreSQL loopback ask/mismatch-deny checks and existing Action/executor/ledger regressions. [CodeQL 52003200452](https://github.com/nexotiva/nexotarget/actions/runs/52003200452) completed successfully on the same technical revision `2c9f6f1140760f96d870bb5ee995c04837a6eff5`; the maintainer confirmed a clean alert review (private alert list not independently retrieved). Windows smoke evidence: the maintainer reported Claude Code CLI version 2.1.296 and used the VS Code extension in an isolated temporary workspace with the smoke settings copied to `.claude/settings.local.json`. The initial client setup did not load the hook and an early echo executed; after correcting the workspace configuration and reloading the extension, the hook was recognized. A screenshot confirmed a failed TCP connection to 127.0.0.1:47821 followed by native `PreToolUse:Bash` refusal with `onFailure` set to `block` and `ECONNREFUSED` while the server was unavailable. The maintainer subsequently confirmed `UNTRUSTED_TOOL` with the server active. This accepts the tested cooperative denial/failure behavior; it does not establish terminal-client acceptance, universal shell interception, live external MCP tool integration, production enforcement or independent proof of the extension's embedded runtime version. The external MCP adapter is not shipped. Final six-job compatibility, main integration and distribution gates remain mandatory. Phase 04.4 requires separate maintainer authorization. No new tests, resource provisioning, Neon lab execution, workflow reruns, or release.
+
+### Phase 04.4–04.5 — Consolidated MVP implementation candidate
+
+Maintainer authorized implementing the remainder of Phase 04 as one batch on dev, followed by consolidated validation. The CLI `run --execute` is an operator-only one-shot supervisor using an independently prepared absolute config snapshot, bounded canonical envelope and a fixed separate worker, with selected credentials and no shell/approval signing/retry. Missing worker result is UNCONFIRMED, distinct from worker INDETERMINATE. Existing executor and advisory contracts remain unchanged; 10 handoff/contract regressions and 2 DX/badge regressions added, actual CLI race/mismatch/forgery and reference worker replay registered in existing disposable PostgreSQL fixture. Quickstart, integration/reconciliation guides, current README and two official static informational SVG badges added. Dynamic badge and external distribution remain Phase 05. Final six-job CI, CodeQL review and maintainer smoke acceptance pending; no live Neon, paid resources, merge or publication.

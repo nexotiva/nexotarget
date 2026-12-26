@@ -1,4 +1,6 @@
 import {parseArgs,type ParseArgsConfig} from 'node:util';
+import {runProtected,formatRunReport} from './protected-run.js';
+import type {RunReport} from '@nexotiva/nexotarget-schemas';
 import {Request,type Result,type Identity,type TrustedContext} from '@nexotiva/nexotarget-schemas';
 import {result} from '@nexotiva/nexotarget-core';
 import {check,checkResolved,createDatabasePorts,type ResolverPorts} from '@nexotiva/nexotarget-sdk';
@@ -9,13 +11,13 @@ type Exit=0|1|2;
 type Status='PASS'|'WARN'|'FAIL'|'SKIP';
 type Diagnostic={id:string;status:Status;message:string};
 export type CliOutput={stdout:string;stderr:string;exitCode:Exit};
-export type Runtime={env:Env;nodeVersion:string;ports:ResolverPorts};
-const defaultRuntime=():Runtime=>({env:process.env,nodeVersion:process.versions.node,ports:createDatabasePorts()});
+export type Runtime={env:Env;nodeVersion:string;ports:ResolverPorts;protectedRun?:()=>Promise<RunReport>};
+const defaultRuntime=():Runtime=>({env:process.env,nodeVersion:process.versions.node,ports:createDatabasePorts(),protectedRun:()=>runProtected(process.env,process.stdin)});
 const supported=(v:string)=>/^(24|26)\.[0-9]+\.[0-9]+(?:[-+].*)?$/.test(v);
 const output=(value:string,exitCode:Exit=0):CliOutput=>({stdout:value+'\n',stderr:'',exitCode});
 const usageError=():CliOutput=>({stdout:'',stderr:'Invalid command, options, or configuration. Run nexotarget --help.\n',exitCode:2});
 const help=`NexoTarget — Verify before you execute.
-Private pre-alpha CLI (advisory verification only).
+Private pre-alpha CLI (advisory checks and separate protected operator handoff).
 
 Usage:
   nexotarget doctor [--config PATH] [--format human|json] [--live]
@@ -24,12 +26,14 @@ Usage:
                    [--mode observe|enforce] [--artifact-digest SHA256]
                    [--config PATH] [--format human|json] [--live]
   nexotarget demo [--format human|json]
+  nexotarget run --execute [--format human|json]  (operator only; one signed envelope on stdin)
   nexotarget --help | --version
 
 Default: offline. No operation is executed. Live mode requires the independent
 operator's absolute NEXOTARGET_OPERATOR_CONFIG and NEXOTARGET_DISPOSABLE_ONLY=YES.
 Do not supply --config in live mode. Never use production or shared resources.
-The protected run command is reserved for Phase 04.4.`;
+Run requires a separate trusted operator, explicit opt-in and a signed typed
+artifact; never launch it from an agent-controlled environment. No arbitrary SQL.`;
 const jsonOutput=(x:unknown,exit:Exit=0)=>output(JSON.stringify(x),exit);
 const formatResult=(r:Result,asJson:boolean)=>asJson?jsonOutput(r,r.exitCode):
   output(`NexoTarget — advisory verification\n${r.decision} / ${r.reasonCode}\nExpected: ${r.expectedEnvironment??'unknown'}\nResolved: ${r.resolvedEnvironment??'unknown'}\nMode: ${r.mode??'unknown'}\nNo operation executed. Advisory ALLOW is not execution permission.\nExit code: ${r.exitCode}`,r.exitCode);
@@ -126,10 +130,10 @@ export async function runCli(args:readonly string[],runtime:Runtime=defaultRunti
     if(args.length===0||(args.length===1&&args[0]==='--help'))return output(help);
     if(args.length===1&&args[0]==='--version')return output(VERSION);
     const [command,...rest]=args;
-    if(!['doctor','init','check','demo'].includes(command??''))return usageError();
+    if(!['doctor','init','check','demo','run'].includes(command??''))return usageError();
     const options:NonNullable<ParseArgsConfig['options']>=command==='check'?{...configOptions,environment:{type:'string' as const},resource:{type:'string' as const},
       operation:{type:'string' as const},mode:{type:'string' as const},'artifact-digest':{type:'string' as const}}:
-      command==='doctor'?configOptions:command==='init'?{config:configOptions.config}:{format:configOptions.format};
+      command==='doctor'?configOptions:command==='init'?{config:configOptions.config}:command==='run'?{format:configOptions.format,execute:{type:'boolean' as const}}:{format:configOptions.format};
     const {values,tokens}=parseArgs({args:rest,options,strict:true,allowPositionals:false,tokens:true});
     const seen=new Set<string>();
     for(const token of tokens){if(token.kind!=='option'||seen.has(token.name))return usageError();seen.add(token.name);}
@@ -137,6 +141,11 @@ export async function runCli(args:readonly string[],runtime:Runtime=defaultRunti
     const format=stringValue('format')??'human';
     if(!['human','json'].includes(format))return usageError();
     const asJson=format==='json',live=values.live===true,arg=stringValue('config');
+    if(command==='run'){
+      if(values.execute!==true||!supported(runtime.nodeVersion)||!runtime.protectedRun)return usageError();
+      const report=await runtime.protectedRun();
+      return output(formatRunReport(report,asJson),report.exitCode);
+    }
     if(command==='init'){
       await initializeConfig(arg??'nexotarget.local.json');
       return output('Created a non-secret, incomplete operator configuration template. No trust or credentials created. Complete it independently before use.');

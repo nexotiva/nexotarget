@@ -83,4 +83,6 @@
 
 - Record Phase 04.3 functional acceptance: 224 tests, successful CodeQL and maintainer clean review, Windows VS Code extension smoke with server-active `UNTRUSTED_TOOL` and server-off native fail-closed refusal. Document workspace-local setup and scope limits. Phase 04.4 authorization and final integration gates remain pending. Documentation only.
 
+- Implement consolidated Phase 04.4/04.5: operator-only protected run supervisor and fixed worker, canonical envelope and transport outcome, bounded snapshot/credential handoff, no automatic retry, 12 focused handoff/DX cases, actual disposable PostgreSQL CLI race and refusal checks, refreshed docs and official static stage/adoption SVG badges. Full compatibility, security review and maintainer smoke pending. No public distribution or main integration.
+
 No released versions.
