@@ -20,6 +20,8 @@ pnpm check
 pnpm schema
 ```
 
+Development takes place on `dev`; validated changes enter `main` by pull request. Do not create feature branches in this repository.
+
 See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md).
 
 Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).

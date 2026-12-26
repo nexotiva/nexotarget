@@ -14,3 +14,7 @@
 | D00-10 | Passing and Baseline first; higher recognition only on evidence |
 
 The founder approved the Phase 00 scope. The Phase 01 implementation uses an internal evaluator with a synthetic operator context. This does not satisfy the authentication or enforcement requirements. Approval workflows, runtime adapter evidence, real artifact verification and TOCTOU controls remain pending.
+
+## D01-01 — Upstream branches
+
+Approved by the founder: maintain `dev` and `main` only. Validate on `dev`, integrate via pull request into `main`. Keep README and applicable documentation current at each milestone. Existing retired feature branch is not used.

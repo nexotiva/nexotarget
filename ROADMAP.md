@@ -1,5 +1,7 @@
 # Roadmap
 
+Upstream development uses `dev`; `main` receives validated milestones only. The first main milestone is the advisory foundation, not the v0.1.0 protected-execution alpha.
+
 - Phase 00: foundation and scope approved; npm namespace and trademark checks remain open.
 - Phase 01: governance, contracts, decision engine, CI and reviewed dependency lockfile.
 - Phase 02: PostgreSQL and Neon evidence resolvers; Git context only.
