@@ -52,3 +52,11 @@ On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9
 ## Integration policy bootstrap
 
 Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the validated Phase 01.2 candidate into main at `36851f2f0fdb6e2601ca91a7838da69ed72ed03c`. This documentation-only follow-up synchronizes dev with that merge and exercises the trusted-base integration-gate without repeating product CI. The live result and required-check ruleset activation must be verified separately.
+
+
+## OpenSSF Baseline Level 1 — 2026-12-26
+
+- [x] Confirmed the form criteria version v2026.08.28 and documented all 24 controls.
+- [x] Audited public repository/ruleset/workflow evidence and recorded maintainer-confirmed private settings separately.
+- [ ] Submit the authenticated form, verify the Baseline Level 1 badge, and confirm the Passing badge remains valid.
+- [ ] Complete the live integration-gate acceptance on the documentation PR before final Phase 01.2 closure.
