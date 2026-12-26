@@ -30,3 +30,4 @@ Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the vali
 ## Baseline Level 1 checkpoint
 
 The repository now contains a complete v2026.08.28 worksheet for all 24 controls. Public evidence is independently verified; private organization settings and alert state are labeled maintainer-confirmed. Remaining acceptance steps are authenticated form submission, public Baseline badge verification, and live integration-gate observation. Do not close Phase 01.2 or start Phase 02 until those checks are recorded.
+\n\n- [x] Submit and verify official OpenSSF Baseline Level 1 badge (v2026.08.28; 24/24 controls).\n- [ ] Observe the final integration-gate on this documentation PR and merge to main.\n
