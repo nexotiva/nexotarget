@@ -1,12 +1,12 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 authorized and cooperative hook candidate implemented; validation pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 cooperative hook candidate implemented; routine CI passed, CodeQL review and Claude client smoke pending.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
 | Compatibility | Historical six-job foundation evidence; final candidate Linux/macOS/Windows Node 24/26 matrix pending |
-| Latest routine CI | 210 tests passed (195 product + 15 policy), commit `a1164df` |
+| Latest routine CI | 224 tests passed (209 product + 15 policy), commit `2c9f6f1` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1/04.2 accepted; 04.3 local hook candidate implemented, validation pending |
+| Phase 04 | 04.1/04.2 accepted; 04.3 hook routine CI passed, CodeQL review and client smoke pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -152,3 +152,7 @@ Phase 04.2 is functionally accepted on dev for its source-based advisory Action 
 ### Phase 04.3 — Cooperative Claude Code candidate
 
 The maintainer authorized 04.3. Added a local-only foreground HTTP PreToolUse verifier, native settings example and explicit typed external-tool mapping, sharing canonical CLI advisory validation with the GitHub Action. Verified ALLOW requests human confirmation (ask), all refusals deny, failures configured to block. Operator probe secrets stay outside the Claude environment; no automatic approval, raw SQL, tool execution, telemetry, external dependency or hosted service. 14 new regressions and existing disposable PostgreSQL loopback integration registered; CI/CodeQL and actual Claude runtime smoke test pending. The external MCP adapter is not shipped in this phase. See [Claude Code preview](docs/getting-started/claude-code.md).
+
+### Phase 04.3 — Routine validation (2026-12-26)
+
+On 2026-12-26 the initial [CI 52003108838](https://github.com/nexotiva/nexotarget/actions/runs/52003108838) failed due to a malformed test-source substitution; all 195 prior product tests passed. The fix retained every regression. [CI 52003200383](https://github.com/nexotiva/nexotarget/actions/runs/52003200383) passed at technical revision `2c9f6f1140760f96d870bb5ee995c04837a6eff5` on Ubuntu/Node 24: 209 product tests (14 new hook cases) and 15 governance tests, 224 total. Frozen installation, build, schemas and lockfile, dependency audit (no known vulnerabilities found), real disposable PostgreSQL hook ask/mismatch deny over loopback, Action binary/composite and protected executor/ledger regressions passed. [CodeQL 52003200452](https://github.com/nexotiva/nexotarget/actions/runs/52003200452) evaluates the same revision. CodeQL is running; successful conclusion and maintainer alert review remain pending. Actual Claude Code client smoke remains pending; the external MCP adapter is not shipped and no live MCP operation, live Neon, full platform compatibility or production enforcement is claimed. No new external dependencies, additional workflow jobs, paid resources, main integration or publication.
