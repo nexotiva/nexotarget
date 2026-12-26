@@ -77,4 +77,6 @@
 
 - Implement Phase 04.3 local cooperative Claude Code HTTP hook candidate and shared Action/hook advisory validation. Add 14 focused regression cases, native settings example, existing local PostgreSQL loopback checks and threat-boundary documentation. Record static NexoTarget badges for 04.5 and dynamic verification badge for 05. CI/CodeQL and actual Claude client smoke test pending; no distribution.
 
+- Correct a malformed test-source substitution in the Claude hook settings regression (initial CI 52003108838 failed to parse the new suite; 195 existing product tests passed). Preserve all 14 new cases and all prior security checks; fresh validation required.
+
 No released versions.
