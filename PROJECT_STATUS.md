@@ -60,3 +60,4 @@ Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the vali
 - [x] Audited public repository/ruleset/workflow evidence and recorded maintainer-confirmed private settings separately.
 - [ ] Submit the authenticated form, verify the Baseline Level 1 badge, and confirm the Passing badge remains valid.
 - [ ] Complete the live integration-gate acceptance on the documentation PR before final Phase 01.2 closure.
+\n\n- [x] Submit and verify OpenSSF Baseline Level 1 (criteria v2026.08.28); official badge public at https://www.bestpractices.dev/en/projects/18723/baseline-1.\n
