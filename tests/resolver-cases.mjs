@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {createTargetResolver, canonicalIdentity, checkResolved, createDatabasePorts, readGitContext} from '@nexotiva/nexotarget-sdk';
 import {fixture} from './fixtures.mjs';
+import {registerExecutorCases} from './executor-cases.mjs';
 import {parseEnrollment,enrollmentMatches} from '../examples/phase02-lab-setup.mjs';
 const caFile=resolve('fictional-ca.pem');
 const pg={provider:'postgresql',handle:'stage',host:'stage.example.invalid',port:5432,database:'app',role:'probe',databaseOid:'12345',caFile,caSha256:'a'.repeat(64),authorityId:'lab',endpointId:'ep-stage',systemIdentifier:'7123456789012345678'};
@@ -15,6 +16,7 @@ function mock(overrides={}){
 }
 const create=(entries=[pg],ports=mock(),credentialReader=creds,options={})=>createTargetResolver(entries,credentialReader,ports,options);
 export function registerResolverCases(test){
+  registerExecutorCases(test);
   const args=['--run-disposable-lab','--project','lab-project','--stage','br-a:ep-a:ep-a.us-east-1.aws.neon.tech:1234:16396','--other','br-b:ep-b:ep-b.us-east-1.aws.neon.tech:1235:16396'];
   test('lab enrollment accepts only two explicit distinct direct targets',()=>{
     const [a,b]=parseEnrollment(args);assert.notEqual(a.branchId,b.branchId);assert.equal(a.databaseOid,b.databaseOid);

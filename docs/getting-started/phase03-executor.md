@@ -1,0 +1,54 @@
+# Phase 03 — Operator-owned executor preview
+
+The existing Neon read-only lab and Phase 02 script are unchanged. This preview is not a general SQL migration runner and must not be used on production. Node.js 24/26 and pnpm are sufficient for the worker; no local PostgreSQL installation is required.
+
+## Automated demonstration
+
+The primary Ubuntu CI job provisions independent loopback PostgreSQL clusters with different trust roots, restricted test writers and test-only ephemeral approval keys. It verifies the approved DDL commit, mismatch rejection, forged signature, wrong CA, concurrent replay prevention, replay from a fresh executor, duplicate DDL/rollback, and unchanged wrong database and sentinel. The test signer is deliberately under tests/, not in the runtime. CI fixtures use PostgreSQL server tools already present on the runner; ordinary users do not install them. See [CI](../architecture/ci.md).
+
+## Independent operator preparation (future disposable Neon or local isolated lab)
+
+Do not use Phase 02's read-only nexotarget_probe for writes. In a disposable, independently enrolled non-production DB, an administrator creates a separate limited login nexotarget_executor (no superuser, role creation, database creation, replication or bypass RLS; no privileged group membership). Restrict database connectivity and network egress. Do not give its password to the requester, agent or signer. Provision these fixed schemas and ledger as the independent admin, not as the executor:
+
+```sql
+CREATE SCHEMA nexotarget_sandbox;
+CREATE SCHEMA nexotarget_guard;
+CREATE TABLE nexotarget_guard.applied_approvals (
+  approval_id uuid PRIMARY KEY,
+  artifact_digest text NOT NULL
+);
+REVOKE ALL ON SCHEMA nexotarget_guard FROM PUBLIC;
+REVOKE ALL ON TABLE nexotarget_guard.applied_approvals FROM PUBLIC;
+GRANT USAGE, CREATE ON SCHEMA nexotarget_sandbox TO nexotarget_executor;
+GRANT USAGE ON SCHEMA nexotarget_guard TO nexotarget_executor;
+GRANT SELECT, INSERT ON nexotarget_guard.applied_approvals TO nexotarget_executor;
+```
+
+For standalone PostgreSQL grant EXECUTE on pg_catalog.pg_control_system() for identity verification; grant only CONNECT to the intended database. Do not use an owner or administrative role. Ensure there are no unexpected inherited privileges, triggers, rules, RLS, event triggers or untrusted objects in this lab. The operator is responsible for these trusted database prerequisites. Keep separate credentials and distinct trust roots for independent PostgreSQL instances. For Neon use the already enrolled independent branch/endpoint/DB IDs and a lab-only scoped API key with GET access. Do not enable paid resources. Never run these provisioning statements against production or shared infrastructure.
+
+## Trust and input
+
+Run the one-shot reference worker only as a separate trusted operator OS/service identity. Set NEXOTARGET_DISPOSABLE_ONLY=YES and NEXOTARGET_PHASE03_OPERATOR_CONFIG to an absolute protected JSON configuration file. The operator sets the configuration and environment, not the agent; on Windows restrict ACLs; on Unix restrict ownership and permissions. Set the secrets in the worker's protected environment, never in stdin or in the repository. The config contains registrations with the same Phase 02 fields but dedicated role nexotarget_executor plus passwordEnv and, for Neon, apiKeyEnv (NEXOTARGET_..._PASSWORD and NEXOTARGET_..._API_KEY variable names); actualHandle, principalId, policy and approvalPublicKey (Ed25519 SPKI public PEM). Configure the exact policy digest with policyDigest(policyWithoutRevisionDigest). The factory snapshots the validated registry and policy. Keep the private key entirely outside the worker and agent.
+
+The independent approver reviews the artifact and grant and signs approvalBytes(payload) with Ed25519 (Node crypto.sign with null algorithm); the payload is {schemaVersion:1,approvalId:<unique UUID>,grant:<existing Grant contract>}. Signature is 64 bytes encoded as canonical base64url. The grant includes migrationDigest(artifact), policy revision, principal, resource, target identity, operation, environment and bounded validity. Never auto-sign agent requests or expose a signing tool. A signed grant does not override policy.
+
+After the operator has installed frozen dependencies and built the SDK, the trusted supervisor may invoke:
+
+```sh
+node examples/phase03-executor.mjs
+```
+
+Send one JSON envelope on stdin and close it: {request,artifact,approval}. The worker accepts no alternate destination or credential fields, no raw SQL, no interactive prompts. An operator-owned supervisor is essential; executing this script from an agent-controlled shell is not an isolation boundary. No private signing key is stored in the repository or worker.
+
+## Outcome interpretation
+
+- BLOCKED (exit 1): no migration submitted; verification or approval denied.
+- FAILED (exit 2): pre-DDL technical failure, no migration submitted.
+- COMMITTED (exit 0): transaction acknowledged by the DB; typed DDL and approval ledger committed together.
+- INDETERMINATE (exit 2): DDL submitted but rollback/commit not confirmed. Do not retry automatically. Independent admin checks ledger and exact table state on the enrolled destination. If ledger/DB state has been restored or cloned, re-enroll and rotate approval trust before further writes.
+
+The verification object remains advisory and all its execution flags remain false. The outer protected result reports only the scoped worker invocation; it cannot guarantee protection against alternative privileged paths. Phase 04 will add the supported public integration surface after acceptance.
+
+## Current scope
+
+The CI fixture is the automated Phase 03 demonstration. A live Neon write demonstration requires a separately reviewed disposable writer role and approval; no existing read-only credentials, branches or customer resources were modified by implementation. See [Phase 03 specification](../phase-03-specification.md).

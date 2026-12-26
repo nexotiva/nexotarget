@@ -47,7 +47,7 @@ export function validRegistration(t:RegisteredTarget):boolean {
   return false;
 }
 function same(a:unknown,b:unknown):boolean {return JSON.stringify(a)===JSON.stringify(b);}
-function registry(entries:readonly RegisteredTarget[]):Map<string,Readonly<RegisteredTarget>> {
+export function registry(entries:readonly RegisteredTarget[]):Map<string,Readonly<RegisteredTarget>> {
   if(!Array.isArray(entries)||entries.length<1||entries.length>1000)throw Error('Invalid operator registry');
   const handles=new Map<string,Readonly<RegisteredTarget>>(), routes=new Set<string>(), identities=new Set<string>();
   const clusters=new Map<string,string>(), roots=new Map<string,string>(), endpoints=new Map<string,string>();
@@ -75,12 +75,12 @@ function registry(entries:readonly RegisteredTarget[]):Map<string,Readonly<Regis
   }
   return handles;
 }
-function metadataMatches(t:Readonly<RegisteredTarget>, raw:unknown):boolean {
+export function metadataMatches(t:Readonly<RegisteredTarget>, raw:unknown, readOnly:'on'|'off'='on'):boolean {
   const row=object(raw);
-  if(!row||row.database!==t.database||row.role!==t.role||row.oid!==t.databaseOid||row.readOnly!=='on')return false;
+  if(!row||row.database!==t.database||row.role!==t.role||row.oid!==t.databaseOid||row.readOnly!==readOnly)return false;
   return t.provider==='neon'||(row.systemIdentifier===t.systemIdentifier&&row.ssl===true&&row.recovery===false);
 }
-async function neonSnapshot(t:Readonly<NeonTarget>, key:string, ports:ResolverPorts, signal:AbortSignal):Promise<string|null>{
+export async function neonSnapshot(t:Readonly<NeonTarget>, key:string, ports:ResolverPorts, signal:AbortSignal):Promise<string|null>{
   signal.throwIfAborted();
   const e=object(object(await ports.neonGet(t,key,'endpoint',signal))?.endpoint);
   signal.throwIfAborted();
@@ -98,7 +98,7 @@ async function neonSnapshot(t:Readonly<NeonTarget>, key:string, ports:ResolverPo
     dbs.filter(x=>x?.id===d.id).length!==1)return null;
   return JSON.stringify([e.id,e.project_id,e.branch_id,e.host,e.type,b.id,b.project_id,d.id,d.name,d.branch_id]);
 }
-function bounded<T>(work:Promise<T>,signal:AbortSignal):Promise<T>{
+export function bounded<T>(work:Promise<T>,signal:AbortSignal):Promise<T>{
   return new Promise((resolve,reject)=>{
     const abort=()=>reject(Error('Resolution cancelled'));
     signal.addEventListener('abort',abort,{once:true});

@@ -40,4 +40,7 @@
 
 - Record replacement-driver validation: 127 product and 14 policy tests, disposable PostgreSQL/Git integration, no known dependency vulnerabilities, and successful CodeQL analysis with maintainer-confirmed 0 open / 1 fixed alert. Live Neon lab passed on Windows: intended target ALLOW/POLICY_MATCH, wrong target DENY/TARGET_MISMATCH, advisory only. Both lab computes confirmed idle. 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. Formal integration pending.
 
+- Record maintainer-authorized macOS compatibility deferral for development only; preserve full final compatibility gate and free-tier restriction.
+- Implement Phase 03 protected executor candidate: typed sandbox DDL, independent Ed25519 approval and canonical digests, same-transaction revalidation, dedicated writer and durable replay ledger, distinct commit uncertainty, reference worker and disposable tests. Validation pending; no request/verification schema change or new dependency.
+
 No released versions.

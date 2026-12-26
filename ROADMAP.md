@@ -9,7 +9,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01.1 | Quickstart, API, release/security documentation, coverage, CodeQL and Passing | Complete |
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
 | 02 | PostgreSQL and Neon evidence resolvers; Git context only | Live Neon and primary CI passed; CodeQL reviewed; final compatibility/integration pending |
-| 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Planned |
+| 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Candidate implemented on dev; CI/security acceptance pending |
 | 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Planned |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
@@ -20,7 +20,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 
 Passing awarded 2026-12-26. Baseline Level 1 submission and award reported by the authenticated Work session; [live badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative. The independent follow-up could not retrieve the live Baseline status. Initial Scorecard: 6.4/10 on preceding main. See [current status](PROJECT_STATUS.md) and [recognition evidence](docs/security/recognition.md).
 
-Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 03 implementation is authorized.
+Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 04 implementation is authorized.
 
 Do not delay the functional MVP merely to optimize scores. No future dates, production readiness or certification achievements are asserted.
 
@@ -28,4 +28,8 @@ Phase 02 uses the existing advisory contract with JavaScript read-only probes, i
 
 The maintainer approved eliminating the external psql installation before Phase 02 acceptance. The product uses a pinned driver; the remote Neon lab remains free-tier only. See [D02-02](DECISIONS.md#d02-02--driver-without-external-installation).
 
-The live Neon lab was accepted from the maintainer's sanitized Windows result on 2026-12-26. See [current evidence](PROJECT_STATUS.md#phase-02-validation-evidence-2026-12-26). 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. Phase 03 remains planned pending formal Phase 02 acceptance.
+The live Neon lab was accepted from the maintainer's sanitized Windows result on 2026-12-26. See [current evidence](PROJECT_STATUS.md#phase-02-validation-evidence-2026-12-26). 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. Phase 03 development on dev is now separately authorized; formal main integration remains gated.
+
+On 2026-12-26 the maintainer authorized development of Phase 03 on `dev` while the Phase 02 macOS compatibility jobs remain unavailable. CI 51986888068 passed the four Linux/Windows Node 24/26 jobs; the macOS jobs had no assigned runner or executed steps. The third attempt still showed macOS/24 cancelled and macOS/26 queued. This is an outstanding infrastructure validation gap, not a code failure or macOS support claim. The new development iteration uses the routine Ubuntu/24 CI and CodeQL; the pending historical run may be superseded by the dev push's normal concurrency policy. Full six-job evidence on the final technical tree is mandatory before main integration/release; no modification of the existing integration gate or paid resource use.
+
+Phase 03 scope and acceptance: [specification](docs/phase-03-specification.md). Phase 04 remains planned; the MVP is not yet released.

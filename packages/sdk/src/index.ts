@@ -42,3 +42,7 @@ export async function checkResolved(requestInput:unknown, operatorContext:Operat
     return check(req.data,{...start.data,nowMs:Date.now(),evidence:signal?.aborted?{state:'unavailable'}:evidence});
   }catch{return result('DENY','VERIFICATION_FAILED',null,null,true);}
 }
+
+export { createProtectedExecutor, migrationDigest, policyDigest, approvalBytes } from './executor.js';
+export type { ProtectedExecutor, ExecutorOptions } from './executor.js';
+export type { MigrationArtifact, ApprovalPayload, SignedApproval, ExecutionResult } from '@nexotiva/nexotarget-schemas';

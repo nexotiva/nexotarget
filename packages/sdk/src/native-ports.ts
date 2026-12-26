@@ -6,8 +6,10 @@ import { request as httpsRequest } from 'node:https';
 import {validRegistration, secret, type RegisteredTarget, type NeonTarget, type ResolverPorts} from './resolvers.js';
 
 const MAX_BODY=1024*1024;
-/** A dedicated direct connection, never an agent-controlled URI or SQL string. */
-async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSignal):Promise<unknown>{
+/** Internal only: operator-owned, dedicated direct connection. Never expose the SQL handle to a caller. */
+export async function withDatabaseSession<T>(
+  t:Readonly<RegisteredTarget>, password:string, signal:AbortSignal, work:(sql:postgres.Sql)=>Promise<T>
+):Promise<T>{
   signal.throwIfAborted();
   if(!validRegistration(t)||!secret(password)||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw Error('Invalid operator connection');
   let ca:Buffer;
@@ -30,14 +32,20 @@ async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSi
   signal.addEventListener('abort',onAbort,{once:true});
   try{
     signal.throwIfAborted();
-    const observed=await sql.begin('read only',async tx=>{
-      signal.throwIfAborted();
-      await tx`set local statement_timeout = '5s'`.signal(signal);
-      await tx`set local search_path = pg_catalog`.signal(signal);
+    const value=await work(sql);
+    return value;
+  }finally{
+    signal.removeEventListener('abort',onAbort);
+    try{await close();}catch{throw Error('PostgreSQL session cleanup failed');}
+  }
+}
+
+/** Fixed catalog reads; used by both the advisory and the protected transaction. */
+export async function readSessionMetadata(tx:postgres.TransactionSql,t:Readonly<RegisteredTarget>,signal:AbortSignal):Promise<unknown>{
       const rows=t.provider==='postgresql'
         ? await tx`select pg_catalog.json_build_object(
             'database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,
-            'readOnly',pg_catalog.current_setting('transaction_read_only'),
+            'readOnly',pg_catalog.current_setting('transaction_read_only'),'pid',pg_catalog.pg_backend_pid()::text,'sessionUser',session_user,
             'systemIdentifier',c.system_identifier::text,
             'ssl',(select ssl from pg_catalog.pg_stat_ssl where pid=pg_catalog.pg_backend_pid()),
             'recovery',pg_catalog.pg_is_in_recovery()) as metadata
@@ -45,24 +53,32 @@ async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSi
           where d.datname=pg_catalog.current_database()`.signal(signal)
         : await tx`select pg_catalog.json_build_object(
             'database',pg_catalog.current_database(),'role',current_user,'oid',d.oid::text,
-            'readOnly',pg_catalog.current_setting('transaction_read_only')) as metadata
+            'readOnly',pg_catalog.current_setting('transaction_read_only'),'pid',pg_catalog.pg_backend_pid()::text,'sessionUser',session_user,'recovery',pg_catalog.pg_is_in_recovery()) as metadata
           from pg_catalog.pg_database as d where d.datname=pg_catalog.current_database()`.signal(signal);
       if(rows.length!==1||!rows[0])throw Error('Unexpected metadata row count');
       const metadata:unknown=rows[0].metadata;
-      await tx.rollback();
       return metadata;
-    }).signal(signal);
-    signal.throwIfAborted();
-    return observed;
+}
+
+async function probe(t:Readonly<RegisteredTarget>,password:string,signal:AbortSignal):Promise<unknown>{
+  try{
+    return await withDatabaseSession(t,password,signal,async sql=>{
+      const observed=await sql.begin('read only',async tx=>{
+        signal.throwIfAborted();
+        await tx`set local statement_timeout = '5s'`.signal(signal);
+        await tx`set local search_path = pg_catalog`.signal(signal);
+        const metadata=await readSessionMetadata(tx,t,signal);
+        await tx.rollback();
+        return metadata;
+      }).signal(signal);
+      signal.throwIfAborted();
+      return observed;
+    });
   }catch{throw Error('PostgreSQL metadata unavailable');}
-  finally{
-    signal.removeEventListener('abort',onAbort);
-    try{await close();}catch{throw Error('PostgreSQL session cleanup failed');}
-  }
 }
 function neonGet(t:Readonly<NeonTarget>,apiKey:string,resource:'endpoint'|'branch'|'databases',signal:AbortSignal):Promise<unknown>{
   // Revalidate even direct calls to the operator-only transport. Fixed origin and GET only.
-  if(!validRegistration(t)||t.provider!=='neon'||!secret(apiKey)||!['endpoint','branch','databases'].includes(resource))return Promise.reject(Error('Invalid Neon connection'));
+  if(process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0'||!validRegistration(t)||t.provider!=='neon'||!secret(apiKey)||!['endpoint','branch','databases'].includes(resource))return Promise.reject(Error('Invalid Neon connection'));
   const base='/api/v2/projects/'+t.projectId;
   const path=resource==='endpoint'?base+'/endpoints/'+t.endpointId:base+'/branches/'+t.branchId+(resource==='databases'?'/databases':'');
   return new Promise((resolve,reject)=>{

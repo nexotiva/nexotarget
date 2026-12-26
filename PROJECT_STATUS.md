@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; candidate awaiting validation. The project is pre-alpha and advisory only.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 development authorized; protected-executor candidate is pre-alpha.
 
 | Area | Current status |
 |---|---|
@@ -35,7 +35,7 @@ See [Passing evidence](docs/security/openssf-passing.md), [Baseline worksheet](d
 
 ## Remaining governance and product work
 
-Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 03 implementation is authorized.
+Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 04 implementation is authorized.
 
 See [completion record](docs/phase-01-completion.md), [roadmap](ROADMAP.md) and [Phase 02 specification](docs/phase-02-specification.md). No real database enforcement, independent security audit or production testing is claimed.
 
@@ -67,4 +67,19 @@ At candidate commit `4a55cf426b49e80cff996716cde785bc5dfb64eb`, [CI 51986888068]
 
 On 2026-12-26, the maintainer provided the sanitized output of the live Neon disposable lab on Windows, using the integrated JavaScript driver without an external psql installation. Both provider metadata checks succeeded. The intended staging target returned ALLOW/POLICY_MATCH; the other disposable target, labeled fictional production, returned DENY/TARGET_MISMATCH. Both results reported protectionLevel=verification, enforcement=false, executionPermitted=false and operationExecuted=false. The helper ended with `Neon disposable lab: PASS. No operation executed.` This is operator-reported live evidence, not an independently rerun test or a protected-execution guarantee. Both disposable computes were subsequently confirmed idle via the Neon connector. No production data, credentials or operator machine paths are recorded.
 
-Do not start Phase 03 or merge before the remaining acceptance and integration gates are satisfied. No new CI run is needed for this documentation-only record.
+Phase 03 development on dev is separately authorized below; do not merge before the remaining acceptance and integration gates are satisfied. No new CI run is needed for this documentation-only record.
+
+## Phase 03 candidate (2026-12-26)
+
+On 2026-12-26 the maintainer authorized development of Phase 03 on `dev` while the Phase 02 macOS compatibility jobs remain unavailable. CI 51986888068 passed the four Linux/Windows Node 24/26 jobs; the macOS jobs had no assigned runner or executed steps. The third attempt still showed macOS/24 cancelled and macOS/26 queued. This is an outstanding infrastructure validation gap, not a code failure or macOS support claim. The new development iteration uses the routine Ubuntu/24 CI and CodeQL; the pending historical run may be superseded by the dev push's normal concurrency policy. Full six-job evidence on the final technical tree is mandatory before main integration/release; no modification of the existing integration gate or paid resource use.
+
+Phase 03 candidate implements independent Ed25519 approval of a canonical typed artifact, exact policy/principal/target/expiry binding, direct same-transaction metadata revalidation, production denial, a dedicated non-admin writer, atomic append-only approval ledger, narrowly scoped create-empty-table DDL in an isolated sandbox schema, and distinct committed/blocked/failed/indeterminate outcomes. A reference one-shot worker accepts only an untrusted request/artifact/signed approval envelope; trusted setup stays under a separate operator identity. Existing advisory Result v1, request schema, TLS/strict SCRAM and free-tier policy remain unchanged. Unit/negative and disposable PostgreSQL integration tests are prepared, not yet validated. Live Neon mutation remains untested and no cloud lab or production resource has been modified. See [Phase 03 specification](docs/phase-03-specification.md).
+
+- [x] Execution specification, threat model and strict separate internal result contract.
+- [x] Independent signed approval, canonical digests and preflight.
+- [x] Single direct transaction, repeated metadata and policy checks, production and unsupported-operation denial.
+- [x] Scoped DDL, durable replay ledger and reference operator worker.
+- [x] Unit/negative, disposable integration and independent state-verification tests prepared.
+- [ ] Actual CI and CodeQL results and alert review.
+- [ ] Final full platform matrix (macOS pending) and maintainer-approved integration.
+- [ ] Separate live disposable Neon writer evidence before claiming protected Neon write support.
