@@ -1,0 +1,31 @@
+{
+  "name": "nexotarget-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Execution target verification. Open source by Nexotiva.",
+  "homepage": "https://nexotiva.com.br",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexotiva/nexotarget.git"
+  },
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run tests/core.test.mjs tests/contracts.test.mjs",
+    "check": "pnpm build && pnpm test",
+    "schema": "pnpm build && node packages/schemas/dist/generate.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.8.3",
+    "vitest": "5.1.2",
+    "@nexotiva/nexotarget-core": "workspace:*",
+    "@nexotiva/nexotarget-schemas": "workspace:*",
+    "@nexotiva/nexotarget-sdk": "workspace:*"
+  }
+}

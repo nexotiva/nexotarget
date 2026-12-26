@@ -1,0 +1,32 @@
+# Approved foundation decisions
+
+| ID | Decision |
+|---|---|
+| D00-01 | Execution target verification, not a generic command firewall |
+| D00-02 | PostgreSQL and Neon first; Git context; Vercel later |
+| D00-03 | Independent operator authority, no agent-controlled trust |
+| D00-04 | Canonical identity and authenticated, fresh evidence; aliases insufficient |
+| D00-05 | Typed reviewed artifact, direct pinned session, no arbitrary commands |
+| D00-06 | Advisory decision and actual enforcement are separate |
+| D00-07 | TypeScript, Node 24/26, pnpm, Zod/JSON Schema, Vitest, Apache-2.0 and DCO |
+| D00-08 | Public organization repo and English docs; npm namespace pending |
+| D00-09 | Local-first, no default telemetry or mandatory hosted service |
+| D00-10 | Passing and Baseline first; higher recognition only on evidence |
+
+The founder approved the Phase 00 scope. The Phase 01 implementation uses an internal evaluator with a synthetic operator context. This does not satisfy the authentication or enforcement requirements. Approval workflows, runtime adapter evidence, real artifact verification and TOCTOU controls remain pending.
+
+## D01-01 — Upstream branches
+
+Approved by the founder: maintain `dev` and `main` only. Validate on `dev`, integrate via pull request into `main`. Keep README and applicable documentation current at each milestone. Existing retired feature branch is not used.
+
+## D01-02 — Efficient CI
+
+Founder direction: avoid unnecessary and duplicate Actions jobs. Routine upstream validation is triggered once on dev for relevant changes, with external PR validation targeting dev. Use a single Linux/Node 24 job by default; no duplicate main push or main PR suite. Preserve the full six-combination matrix for milestones and changes affecting runtime, dependencies or compatibility. Superseded runs in the same group are cancelled. Do not weaken security or merge gates.
+
+## D01-03 — Reproducible dependency baseline
+
+Use the reviewed pnpm lockfile and frozen installs for every CI job. Keep generated request/result JSON Schema under version control and verify drift on the primary runner. Vitest 5.1.2 replaces the vulnerable earlier worker-pool dependency; CI run 51891740942 passed and reported no known vulnerabilities. The full matrix is required once for this dependency change, not for doc-only commits.
+
+## D01-04 — Foundation validation and recognition preparation
+
+The technical foundation passed the frozen-lockfile compatibility matrix in CI run 51892118343 at `5bb424edcac0c32d153fde0bf1f681fc4bf8f544`. Subsequent documentation-only updates may reuse this evidence after comparing the exact diff. Integrate the foundation through the authorized dev-to-main PR, not as a package or product release. Begin Phase 01.1 with a documented evidence inventory; repository administration and private founder-document revisions remain outstanding. No security certification or external approval is implied.
