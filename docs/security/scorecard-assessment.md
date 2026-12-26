@@ -34,3 +34,7 @@ Run [51960220453](https://github.com/nexotiva/nexotarget/actions/runs/5196022045
 | Vulnerabilities | 10 | No existing vulnerabilities detected at snapshot time |
 
 No post-consolidation score is claimed. Negative values are unknown/not scored. Do not weaken necessary CodeQL permissions for a metric.
+
+## Subsequent changes (not a new assessment)
+
+The integration gate was validated in [run 51968616203](https://github.com/nexotiva/nexotarget/actions/runs/51968616203) and made mandatory on `main` with strict up-to-date enforcement and no bypass actors. [PR #7](https://github.com/nexotiva/nexotarget/pull/7) merged under these rules. Documentation PRs [#8](https://github.com/nexotiva/nexotarget/pull/8), [#9](https://github.com/nexotiva/nexotarget/pull/9) and [#10](https://github.com/nexotiva/nexotarget/pull/10) also passed the gate (runs 51971173559, 51971321354 and 51971769635). DCO has unit-test evidence but no live contribution PR validation yet. No updated numerical score is asserted; repeat a snapshot only after material changes warrant it.
