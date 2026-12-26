@@ -1,6 +1,7 @@
 # NexoTarget
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
+[![OpenSSF Baseline Level 1](https://www.bestpractices.dev/projects/18723/baseline-1/badge)](https://www.bestpractices.dev/en/projects/18723/baseline-1)
 
 **Verify before you execute.**
 
