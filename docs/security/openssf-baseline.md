@@ -1,6 +1,6 @@
 # OSPS Baseline Level 1 — evidence worksheet
 
-Assessment date: 2026-12-26. Criteria version: v2026.08.28 (confirmed on the OpenSSF form at https://www.bestpractices.dev/en/projects/18723/baseline-1). This worksheet supports the authenticated submission; no Baseline badge is claimed until the form is saved and the public status is verified.
+Assessment date: 2026-12-26. Criteria version: v2026.08.28 (confirmed on the OpenSSF form at https://www.bestpractices.dev/en/projects/18723/baseline-1). The authenticated form was submitted successfully and the public Baseline Level 1 badge was verified at https://www.bestpractices.dev/en/projects/18723/baseline-1.
 
 Evidence labels: Verified = public repository or GitHub API; Maintainer-confirmed = authenticated/private setting reported by Lucas Pinheiro; N/A = conditional criterion not applicable and subject to the form permitting N/A.
 
@@ -37,4 +37,4 @@ Independently verified: public repository visibility; protected main and dev; ac
 
 Maintainer-confirmed (not independently readable through the connector): organization MFA, organization default Read permissions, Actions secrets presence/absence without values, external workflow approval behavior, Secret Scanning and Push Protection, and zero open CodeQL alerts with one remediated alert.
 
-Pending authenticated checks: submit all 24 answers, save, verify the Baseline Level 1 public badge, and re-check private organization settings. No secret values were accessed or disclosed.
+Completed: all 24 answers were submitted; the public Baseline Level 1 badge was verified. Private organization settings remain labeled maintainer-confirmed. No secret values were accessed or disclosed.
