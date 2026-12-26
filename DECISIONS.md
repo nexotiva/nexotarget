@@ -162,3 +162,7 @@ Accept the tested native hook denial and failure behavior in the Windows VS Code
 ## D04.4 — One-shot protected operator handoff; D04.5 — MVP experience
 
 Use an explicit `run --execute` trusted operator CLI, not an agent-facing execution endpoint. Read canonical ProtectedEnvelope and absolute operator config once, pass the protected snapshot on a private bounded pipe to a fixed worker, forward only selected enrolled credentials, and require existing independent signature and typed artifact. Keep the executor untouched. No shell, arbitrary input path/route, signing, automatic retry or generic migration. RunReport distinguishes not submitted, canonical result and missing result; missing response remains unknown, never a fabricated denial. Consolidate final validation on exact technical tree with full six-job matrix, existing CodeQL and disposable PostgreSQL fixture; do not rerun the historical Neon lab. Publish only static truthful pre-alpha and Uses NexoTarget SVGs on dev; dynamic result badge and distribution remain Phase 05. No external dependencies, paid resource or merge authorized.
+
+### Phase 04 consolidated validation evidence
+
+Primary CI and Linux/Windows matrix jobs passed for `9e900f5`; CodeQL execution succeeded. The macOS queue is not a compatibility waiver. Preserve the original full validation gate and require maintainer alert review and offline smoke. No automatic retry or distribution.

@@ -85,4 +85,6 @@
 
 - Implement consolidated Phase 04.4/04.5: operator-only protected run supervisor and fixed worker, canonical envelope and transport outcome, bounded snapshot/credential handoff, no automatic retry, 12 focused handoff/DX cases, actual disposable PostgreSQL CLI race and refusal checks, refreshed docs and official static stage/adoption SVG badges. Full compatibility, security review and maintainer smoke pending. No public distribution or main integration.
 
+- Record consolidated primary CI success: 236 tests and disposable protected CLI checks; Linux and Windows Node 24/26 passed, CodeQL completed successfully, macOS jobs queued. Maintainer alert review and offline smoke still required. Documentation only.
+
 No released versions.

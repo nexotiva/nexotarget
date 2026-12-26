@@ -1,12 +1,12 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 cooperative hook functionally accepted on dev after routine CI, maintainer CodeQL review and VS Code extension smoke; Phase 04.4/04.5 implementation authorized and candidate prepared; consolidated validation pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 functionally accepted on dev; Phase 04.3 cooperative hook functionally accepted on dev after routine CI, maintainer CodeQL review and VS Code extension smoke; Phase 04.4/04.5 implemented; primary CI, Linux/Windows compatibility and CodeQL execution passed; macOS, maintainer alert review and offline smoke pending.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
-| Compatibility | Historical six-job foundation evidence; final candidate Linux/macOS/Windows Node 24/26 matrix pending |
-| Latest routine CI | 224 tests passed (209 product + 15 policy), commit `2c9f6f1` |
+| Compatibility | Final candidate Linux/Windows Node 24/26 passed (4/6); macOS 24/26 queued; full gate pending |
+| Latest primary CI | 236 tests passed (221 product + 15 policy), commit `9e900f5` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1–04.3 accepted; 04.4/04.5 implemented, consolidated acceptance pending |
+| Phase 04 | 04.1–04.3 accepted; 04.4/04.5 implemented and primary CI passed; macOS, security review and smoke pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -164,3 +164,7 @@ Phase 04.3 is functionally accepted on dev for its cooperative hook scope (2026-
 ### Phase 04.4–04.5 — Consolidated MVP implementation candidate
 
 Maintainer authorized implementing the remainder of Phase 04 as one batch on dev, followed by consolidated validation. The CLI `run --execute` is an operator-only one-shot supervisor using an independently prepared absolute config snapshot, bounded canonical envelope and a fixed separate worker, with selected credentials and no shell/approval signing/retry. Missing worker result is UNCONFIRMED, distinct from worker INDETERMINATE. Existing executor and advisory contracts remain unchanged; 10 handoff/contract regressions and 2 DX/badge regressions added, actual CLI race/mismatch/forgery and reference worker replay registered in existing disposable PostgreSQL fixture. Quickstart, integration/reconciliation guides, current README and two official static informational SVG badges added. Dynamic badge and external distribution remain Phase 05. Final six-job CI, CodeQL review and maintainer smoke acceptance pending; no live Neon, paid resources, merge or publication.
+
+### Consolidated Phase 04 validation (2026-12-26)
+
+On 2026-12-26, the consolidated technical revision `9e900f50b1ab5feed913abbf58025ffa9850564a` passed the primary Ubuntu/Node 24 job in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685): 221 product tests (10 protected handoff + 2 DX additions) and 15 governance tests, 236 total; frozen install, build, generated schemas and lockfile, disposable PostgreSQL integration, actual Action refusal and dependency audit (no known vulnerabilities reported). The new protected CLI refused a wrong target and forged signature, two supervised workers raced one signed approval with exactly one commit, the reference worker refused replay, and independent administrator checks confirmed exactly one approved staging table and one durable ledger entry, with the alternate target unchanged. Existing Action, hook, executor and Git regressions passed. Ubuntu/Node 26 and Windows/Node 24 and 26 jobs also completed successfully. Both macOS jobs remained queued without executed steps at evidence capture; the six-job compatibility gate is not satisfied. [CodeQL 52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) completed successfully on the same revision; maintainer review of the actual alert view and final offline smoke are outstanding. No new live Neon operation, paid resource, workflow rerun, main integration or release. Keep the existing matrix run; do not repeat successful jobs or waive the macOS gate.
