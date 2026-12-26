@@ -1,18 +1,20 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 development authorized; protected-executor candidate is pre-alpha.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04 plan prepared; implementation requires maintainer authorization.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
-| Compatibility | Six OS/Node jobs passed on validated revisions |
-| Latest remediation | 94 tests passed (80 product + 14 policy) |
+| Compatibility | Historical six-job foundation evidence; final candidate Linux/macOS/Windows Node 24/26 matrix pending |
+| Latest routine CI | 178 tests passed (164 product + 14 policy), commit `7f9f79b` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
 | OpenSSF Baseline Level 1 | Submission and award reported by Work; live independent recheck unavailable |
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
+| Phase 03 | Functional PostgreSQL/Neon accepted; new CodeQL alert review and final compatibility/integration pending |
+| Phase 04 | Plan prepared; implementation authorization pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -106,3 +108,11 @@ Phase 03 security review (2026-12-26): [CodeQL 51994435581](https://github.com/n
 ### Phase 03 — Neon acceptance preparation (2026-12-26)
 
 Read-only independent administrator inspection of the existing free-tier disposable lab confirmed two distinct direct read/write endpoints and provider DB records, the dedicated non-admin writer and probe without privileged group membership, admin-owned sandbox/guard schemas, a primary-key approval ledger granting writer SELECT/INSERT only, no enabled event triggers, and zero sandbox tables and ledger entries in either branch. No provisioned resource or database data was changed. The one-shot protected acceptance candidate reuses the local Phase 02 project-scoped key. Offline orchestration regressions, routine CI/CodeQL and the operator's live result plus independent administrator reconciliation are pending. Do not rerun an uncertain or completed lab. macOS/final six-job compatibility and maintainer-authorized integration remain pending.
+
+## Phase 03 — live Neon functional acceptance (2026-12-26)
+
+[CI 51998253002](https://github.com/nexotiva/nexotarget/actions/runs/51998253002) completed successfully at `7f9f79b407106e9e96490f2fed387b98624c0df3` on Ubuntu / Node 24: 164 product tests and 14 policy tests (178 total), frozen installation, generated schema/lockfile consistency, real disposable PostgreSQL and Git integration, and dependency audit with no known vulnerabilities reported. [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) completed successfully and uploaded SARIF on the same revision. This is not confirmation of the current alert count; the maintainer's review of the new dev analysis is outstanding. The earlier 0 open / 3 closed status was confirmed for the previous reviewed revision.
+
+On 2026-12-26 the maintainer's Windows live Neon run returned wrong target BLOCKED / POLICY_REJECTED (advisory TARGET_MISMATCH), forged approval BLOCKED / INVALID_APPROVAL, authorized staging COMMITTED / COMMIT_CONFIRMED, and reuse of the exact approval BLOCKED / APPROVAL_REPLAY. The restricted-session pre/post audit reported zero objects and ledger entries in both destinations before the run; afterwards staging had one empty table and one matching ledger entry and the alternative had zero of both. An independent read-only administrator inspection via the Neon connector confirmed exactly that durable state, including the table's single non-null integer primary-key column, writer ownership, exact approval UUID and artifact digest matching the operator's output, and no writer UPDATE/DELETE/TRUNCATE privilege on the ledger. No other client sessions or active event triggers were observed. Both disposable computes were suspended after inspection. Raw enrollment identifiers and approval identifiers are intentionally omitted from the public record. Do not repeat or reset this one-shot lab.
+
+Phase 03 functional acceptance is complete for the tested disposable scope only. Final security alert review, the full six-job compatibility matrix on the eventual integration tree (including macOS), and maintainer-authorized main integration remain mandatory. No production readiness, general SQL execution, unbypassable enforcement or release is claimed. No new resources, dependencies, workflow changes or manual CI reruns were needed.

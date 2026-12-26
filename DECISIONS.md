@@ -118,3 +118,7 @@ Phase 03 security review (2026-12-26): [CodeQL 51994435581](https://github.com/n
 ## D03 — One-shot disposable Neon acceptance harness
 
 Reuse the Phase 02 independent enrollment and project-scoped local API key; use only the separate restricted writer and GET-only credential retrieval for the enrolled lab endpoints. Require explicit write-test opt-in and an empty ledger/sandbox. Sign only the fixed reviewed test artifact with an ephemeral test key outside the worker; no signing service or arbitrary SQL. Exercise mismatch, forgery, one confirmed commit and replay via separate one-shot workers. Audit both targets in read-only sessions and require independent administrator reconciliation before acceptance. No cloud writes in CI, no automatic retry, no reset/cleanup of durable state, no new dependency or resource, no production or distribution. Phase 04 remains planning-only until acceptance and authorization.
+
+## D03 — Accept disposable Neon functional evidence
+
+Accept the one-shot lab's functional scope after independent administrative reconciliation of the authorized staging commit and empty alternate destination. The ledger and table are retained as evidence. No automatic retry, reset or cloud writes in CI. The lab result does not waive the fresh alert review or final six-job integration gate. Phase 04 plan may now be prepared; implementation and distribution require separate maintainer authorization.

@@ -57,4 +57,6 @@
 
 - Prepare one-shot operator-only Neon protected acceptance helper with explicit enrollment/write opt-in, separate ephemeral test approval, fixed artifact, wrong-target/forgery/commit/replay checks, restricted read-only before/after audits and offline orchestration regressions. Reuse the Phase 02 key and existing free lab; live execution, independent reconciliation and fresh CI/CodeQL pending.
 
+- Record Phase 03 live Neon functional acceptance and independent read-only administrator reconciliation (2026-12-26). [CI 51998253002](https://github.com/nexotiva/nexotarget/actions/runs/51998253002) passed 164 product + 14 policy tests; [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976) completed and uploaded SARIF on the same technical revision. Final alert review, compatibility and integration remain pending. Preserve the completed lab and keep computes idle. Add the Phase 04 MVP implementation plan without authorizing implementation or distribution.
+
 No released versions.
