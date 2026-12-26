@@ -1,6 +1,6 @@
 # Project status
 
-Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 recognition preparation in progress. Administrative controls and formal founder-document revisions are tracked separately.
+Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 technical preparation complete; OpenSSF Passing award notification received. Baseline and Scorecard assessment remain pending. Administrative controls and formal founder-document revisions are tracked separately.
 
 - [x] Initial pure decision engine.
 - [x] Zod contracts and JSON Schema generation source.
@@ -15,9 +15,10 @@ Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 rec
 - [ ] Reconcile approved changes into private founder-document revision v0.2 (do not publish internal documents).
 - [ ] Validate name/npm namespace and formal trademark clearance before distribution.
 - [ ] Implement authenticated resolvers and executor, integration tests and real evidence.
-- [ ] Document applicable OpenSSF/SLSA controls and verified evidence.
+- [x] Record OpenSSF Passing award notification and publish linked badge.
+- [ ] Evaluate OpenSSF Baseline Level 1 and Scorecard; document remaining SLSA controls.
 
-No packages or releases have been published. No database operations, production testing, external audits or security certifications have been completed.
+No packages or releases have been published. No database operations, production testing or external security audits have been completed; Passing is a reported-practices badge, not a product security certification.
 
 ## CI efficiency and dependency remediation
 
@@ -27,3 +28,7 @@ The initial dev audit reported five advisories (three moderate, two critical in 
 ## Phase 01.1 — Compliance work
 
 OpenSSF project 18723 registered; form not edited by the automation. Added user quickstart, internal API reference, release policy, secure-development guide, private reporting instructions, synthetic demo, input-mutation tests, coverage harness and advanced CodeQL. Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change. On 2026-12-26, the maintainer reported zero open CodeQL alerts after filtering to the analyzed dev branch. This is maintainer-confirmed evidence, not an independent API verification; the connector cannot read the alert list. The result applies to the analyzed revision and is not a guarantee of absence of vulnerabilities. Secret Protection and Push protection were shown enabled in the maintainer screenshot; private-reporting and malware/dependency settings require final confirmation. Dependabot version update run 51892495721 was blocked by its 3-day release-age rule for Vite 8.4.6; do not bypass the cooldown or change validated dependencies merely to clear the job. No release or credential use.
+
+## Recognition milestone
+
+The maintainer received the OpenSSF Best Practices Passing award notification on 2026-12-26 for [project 18723](https://www.bestpractices.dev/en/projects/18723). The linked official badge reflects the live program status. Passing is based on the project's reported practices, not an independent security audit, product certification or production-readiness guarantee. Baseline, Scorecard and higher levels remain separate goals.
