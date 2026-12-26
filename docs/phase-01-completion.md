@@ -1,37 +1,29 @@
-# Phase 01 — completion checklist (candidate)
+# Phase 01 — completion record
 
-Scope: foundation and recognition, not a production release. Passing awarded, official link in README. Phase 01 technical foundation passed six platform/runtime jobs and Phase 01.1 passed 80 shared tests (see status for exact revisions). Both branch rulesets independently verified. Maintainer confirmed administrative review; screenshots showed external contributor approval and read-only workflow defaults. Private settings/alerts remain maintainer-confirmed, not independent API verification.
+Technical consolidation complete as of 2026-12-26; no production release or protected executor.
 
-- [x] Record Passing, license, policy, branch protections, reproducible foundation.
-- [x] Prepare documented integration and DCO policy, Baseline worksheet and Phase 02 specification.
-- [x] Confirm initial candidate CI six-job matrix including policy tests and audit.
-- [x] Validate remediation regression tests and fresh CodeQL execution on dev.
-- [x] Maintainer confirmed 0 open and 1 closed CodeQL alert on dev; connector cannot independently inspect the closure reason.
-- [x] Record point-in-time Scorecard result (6.4/10 on preceding main); no mandatory numerical threshold.
-- [x] Merge verified candidate through dev-to-main PR #6.
-- [ ] Observe live integration-gate on this documentation-only PR. Add required check to Protect main using GitHub Actions source; verify ruleset. Keep normal direct dev pushes; DCO is PR verification and direct commits are a personal policy.
-- [ ] Confirm Baseline AC-02.01 and remaining worksheet evidence; submit in the authenticated project form if permitted. Additional badge award is not required to start Phase 02.
-- [ ] Reconcile private founder documents v0.2 outside the public repository; do not expose them.
-- [ ] Maintainer approval of [Phase 02 specification](phase-02-specification.md).
+- [x] Record Passing, license, security policy and reproducible foundation.
+- [x] Verify both branch rulesets.
+- [x] Prepare integration and DCO policy, Baseline worksheet and Phase 02 specification.
+- [x] Validate six-job CI matrix, regression tests and CodeQL remediation execution.
+- [x] Record maintainer-confirmed CodeQL closure (0 open / 1 closed on dev).
+- [x] Record initial Scorecard 6.4/10 on preceding main.
+- [x] Merge validated candidate through PR #6.
+- [x] Validate live integration gate and strict required-rule enforcement; merge PR #7.
+- [x] Document Work-reported Baseline form submission and award; add official dynamic badge.
+- [ ] Independently recheck live Baseline status when the service is accessible.
+- [ ] Exercise DCO on a genuine contribution PR.
+- [ ] Reconcile private founder documents v0.2 outside the public repository.
+- [ ] Obtain explicit maintainer approval of the [Phase 02 specification](phase-02-specification.md).
 
-Do not close Phase 01 until technical validation and critical risks are addressed. Do not claim independent audit, production readiness or released artifacts. Unresolved high/critical findings require treatment; findings and unverified settings remain explicitly tracked.
+## Technical evidence
 
-Phase 01.2 validation (2026-12-26): [CI run 51960220282](https://github.com/nexotiva/nexotarget/actions/runs/51960220282), attempt 2, passed all six OS/Node combinations at `875630ccb1149aed994f0b6cd11e05659579f91c`. Primary logs report 80 product tests and 10 policy tests passed, schema/lockfile consistency and no known dependency vulnerabilities. The initial macOS/24 job was cancelled before steps ran; the rerun succeeded. [CodeQL run 51960220280](https://github.com/nexotiva/nexotarget/actions/runs/51960220280) completed and uploaded SARIF at the same revision; the maintainer screenshot then showed one open medium finding on dev, #1, File data in outbound network request, scripts/pr-policy.mjs:135. This is not evidence of actual secret exfiltration. [Scorecard run 51960220453](https://github.com/nexotiva/nexotarget/actions/runs/51960220453) scored the preceding main revision 6.4/10.
+The initial medium CodeQL finding was remediated by removing event-file reads, validating scalar PR metadata and restricting API requests to fixed HTTPS endpoints. [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) and [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) passed at `954f9edb870ce6734dc57999602e13fad065a51a` (80 product + 14 policy tests, frozen install, schema consistency, no known dependency vulnerabilities reported). The maintainer confirmed 0 open / 1 closed CodeQL alert on dev; private alert state was not independently verified. The earlier [six-job matrix](https://github.com/nexotiva/nexotarget/actions/runs/51960220282) passed at `875630ccb1149aed994f0b6cd11e05659579f91c`; product/runtime/dependency inputs were unchanged by the policy-script remediation. The initial [Scorecard snapshot](https://github.com/nexotiva/nexotarget/actions/runs/51960220453) scored 6.4/10 on preceding main `a6e49690beb66db7abcb7066b747e1c91b2fd6a7`, not on the current revision.
 
-Remediation candidate: remove filesystem event reads; accept only the three event scalars (PR number, base SHA, head SHA) via workflow env, validate their format and repository/event, verify the current PR against the snapshot, restrict outbound GETs to explicit GitHub API paths with a fixed HTTPS repository origin and no redirects, and reject a changed DCO base. Four new regression cases cover input validation, stale PRs, API path restrictions and DCO base changes. No rule suppression or dismissal. Run routine CI and CodeQL on this revision; the preceding full matrix remains evidence for unchanged product/runtime/dependency inputs. Do not claim this finding is closed until the new alert view confirms remediation.
+The integration gate was validated in [run 51968616203](https://github.com/nexotiva/nexotarget/actions/runs/51968616203) and made mandatory on `main` with strict up-to-date enforcement and no bypass actors. [PR #7](https://github.com/nexotiva/nexotarget/pull/7) merged under these rules. Documentation PRs [#8](https://github.com/nexotiva/nexotarget/pull/8), [#9](https://github.com/nexotiva/nexotarget/pull/9) and [#10](https://github.com/nexotiva/nexotarget/pull/10) also passed the gate (runs 51971173559, 51971321354 and 51971769635). DCO has unit-test evidence but no live contribution PR validation yet.
 
-Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) succeeded at `954f9edb870ce6734dc57999602e13fad065a51a` on Ubuntu/Node 24. The log confirms 80 product tests, 14 policy tests, frozen dependency install, schema consistency and no known dependency vulnerabilities. [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) succeeded and uploaded SARIF for that exact revision. The earlier six-platform matrix remains evidence for the unchanged product and dependency tree. The connector cannot access the private alert list; the maintainer subsequently confirmed 0 open and 1 closed on dev. No additional badge or release is claimed.
+## Recognition
 
-On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.
+The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
 
-Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the validated Phase 01.2 candidate into main at `36851f2f0fdb6e2601ca91a7838da69ed72ed03c`. This documentation-only follow-up synchronizes dev with that merge and exercises the trusted-base integration-gate without repeating product CI. The live result and required-check ruleset activation must be verified separately.
-
-
-## Baseline Level 1 checkpoint
-
-The repository now contains a complete v2026.08.28 worksheet for all 24 controls. Public evidence is independently verified; private organization settings and alert state are labeled maintainer-confirmed. Remaining acceptance steps are authenticated form submission, public Baseline badge verification, and live integration-gate observation. Do not close Phase 01.2 or start Phase 02 until those checks are recorded.
-\n\n- [x] Submit and verify official OpenSSF Baseline Level 1 badge (v2026.08.28; 24/24 controls).\n- [ ] Observe the final integration-gate on this documentation PR and merge to main.\n
-
-## Final closure record — 2026-12-26
-
-PR #8 merged the documentation-only Baseline update into main at `62b81ddfd9a5d95f07fa147eff646e2bf6de418e`. The required `integration-gate` completed successfully on the exact dev head `6ab7b8a7ab6d34bb5096149b1aa57eda32795f22`; no redundant product matrix was run. Baseline Level 1 is awarded and publicly verified. Phase 01.2 is technically complete; private founder-document reconciliation and explicit Phase 02 specification approval remain governance follow-ups. Do not begin Phase 02 implementation in this change.
+Private administrative settings remain explicitly maintainer-confirmed where API verification is unavailable. No release or independent security audit is claimed. Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.

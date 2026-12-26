@@ -1,6 +1,6 @@
 # OSPS Baseline Level 1 — evidence worksheet
 
-Assessment date: 2026-12-26. Criteria version: v2026.08.28 (confirmed on the OpenSSF form at https://www.bestpractices.dev/en/projects/18723/baseline-1). The authenticated form was submitted successfully and the public Baseline Level 1 badge was verified at https://www.bestpractices.dev/en/projects/18723/baseline-1.
+Assessment date: 2026-12-26. Criteria version: v2026.08.28 (confirmed on the OpenSSF form at https://www.bestpractices.dev/en/projects/18723/baseline-1). The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
 
 Evidence labels: Verified = public repository or GitHub API; Maintainer-confirmed = authenticated/private setting reported by Lucas Pinheiro; N/A = conditional criterion not applicable and subject to the form permitting N/A.
 
@@ -35,6 +35,6 @@ Evidence labels: Verified = public repository or GitHub API; Maintainer-confirme
 
 Independently verified: public repository visibility; protected main and dev; active rulesets; no ruleset bypass actors; PR requirement and strict integration-gate status on main; SHA-pinned workflow actions; minimal workflow permissions; Dependabot workflow files; private-reporting link; no releases or packages.
 
-Maintainer-confirmed (not independently readable through the connector): organization MFA, organization default Read permissions, Actions secrets presence/absence without values, external workflow approval behavior, Secret Scanning and Push Protection, and zero open CodeQL alerts with one remediated alert.
+Maintainer-confirmed (not independently readable through the connector): organization MFA, organization default Read permissions, Actions secrets presence/absence as recorded by Work; not independently verified, external workflow approval behavior, Secret Scanning and Push Protection, and zero open CodeQL alerts with one remediated alert.
 
-Completed: all 24 answers were submitted; the public Baseline Level 1 badge was verified. Private organization settings remain labeled maintainer-confirmed. No secret values were accessed or disclosed.
+Work-reported completion: all 24 answers were submitted and the award was verified by that session. Independent follow-up access to the live Baseline status was unavailable. Private organization settings remain labeled maintainer-confirmed. No secret values were accessed or disclosed.

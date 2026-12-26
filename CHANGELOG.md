@@ -29,13 +29,8 @@
 
 - Record Phase 01.2 six-job CI success, 80 product and 10 policy tests, dependency audit, CodeQL upload and initial Scorecard 6.4/10 on preceding main.
 - Address medium CodeQL finding #1 by replacing event-file input with validated scalar metadata and exact API endpoint allowlist; add regression tests. Remediation CI (94 tests) and CodeQL SARIF upload passed; alert closure confirmed by the maintainer.
+- Validate the integration gate in run 51968616203, activate strict mandatory enforcement and merge PR #7 under the ruleset; PRs #8–#10 subsequently passed the gate.
+- Record the authenticated Work session's reported Baseline Level 1 submission and award (v2026.08.28); preserve Passing. Independent live Baseline recheck was unavailable.
+- Correct the Baseline badge to the official SVG endpoint `/projects/18723/baseline`, reconcile current status and historical evidence, remove malformed literal newline sequences and clarify outstanding governance tasks.
 
 No released versions.
-
-Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) succeeded at `954f9edb870ce6734dc57999602e13fad065a51a` on Ubuntu/Node 24. The log confirms 80 product tests, 14 policy tests, frozen dependency install, schema consistency and no known dependency vulnerabilities. [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) succeeded and uploaded SARIF for that exact revision. The earlier six-platform matrix remains evidence for the unchanged product and dependency tree. The connector cannot access the private alert list; the maintainer subsequently confirmed 0 open and 1 closed on dev. No additional badge or release is claimed.
-
-On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.
-
-
-- Update the OpenSSF Baseline Level 1 worksheet to criteria v2026.08.28 with individual evidence for all 24 controls; distinguish independently verified settings, maintainer confirmations and release-conditioned N/A items. Submission remains pending authenticated access.
-\n\n- Submit and verify the official OpenSSF Baseline Level 1 badge for project 18723 (criteria v2026.08.28). Passing remains active; no release was created.\n
