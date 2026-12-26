@@ -22,3 +22,7 @@ Approved by the founder: maintain `dev` and `main` only. Validate on `dev`, inte
 ## D01-02 — Efficient CI
 
 Founder direction: avoid unnecessary and duplicate Actions jobs. Routine upstream validation is triggered once on dev for relevant changes, with external PR validation targeting dev. Use a single Linux/Node 24 job by default; no duplicate main push or main PR suite. Preserve the full six-combination matrix for milestones and changes affecting runtime, dependencies or compatibility. Superseded runs in the same group are cancelled. Do not weaken security or merge gates.
+
+## D01-03 — Reproducible dependency baseline
+
+Use the reviewed pnpm lockfile and frozen installs for every CI job. Keep generated request/result JSON Schema under version control and verify drift on the primary runner. Vitest 5.1.2 replaces the vulnerable earlier worker-pool dependency; CI run 51891740942 passed and reported no known vulnerabilities. The full matrix is required once for this dependency change, not for doc-only commits.

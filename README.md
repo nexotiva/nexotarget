@@ -12,15 +12,17 @@ The first planned demonstration is a reviewed PostgreSQL migration intended for 
 
 ## Development
 
-Use Node.js 24 or 26 and pnpm 10.24.0. The bootstrap branch does not yet have a reviewed lockfile; dependency resolution must be reviewed before merge.
+Use Node.js 24 or 26 and pnpm 10.24.0. Dependencies are pinned in the reviewed pnpm lockfile. Use frozen installs; never bypass lockfile validation.
 
 ```sh
-pnpm install --no-frozen-lockfile --ignore-scripts
+pnpm install --frozen-lockfile --ignore-scripts
 pnpm check
 pnpm schema
 ```
 
 Development takes place on `dev`; validated changes enter `main` by pull request. Do not create feature branches in this repository.
+
+Generated [request](packages/schemas/json-schema/request.schema.json) and [result](packages/schemas/json-schema/result.schema.json) schemas are available for tooling; they do not grant execution authority.
 
 See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md).
 

@@ -1,6 +1,6 @@
 # Phase 01 contracts
 
-Schema version 1 is provisional and internal. Zod is the canonical source. Run pnpm schema to generate the public request/result JSON Schema; trusted-context schemas remain internal. Fields unknown to strict objects are rejected.
+Schema version 1 is provisional and internal. Zod is the canonical source. Run pnpm schema to generate the public request/result JSON Schema, which is committed under packages/schemas/json-schema; trusted-context schemas remain internal. Fields unknown to strict objects are rejected.
 
 Canonical identity tuple: provider, authorityId, resourceId, endpointId, databaseId. These IDs are synthetic at present. Different logical resources cannot share a tuple. The operator, not the requester, supplies the grant, policy, evidence and trusted clock. A future adapter must establish identity independently. The decision engine makes no network requests.
 

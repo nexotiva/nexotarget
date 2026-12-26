@@ -41,38 +41,15 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm install --global pnpm@10.24.0 --ignore-scripts
-      - name: Install dependencies
-        shell: bash
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile --ignore-scripts
-          elif [ "${GITHUB_EVENT_NAME}" = push ] && [ "${GITHUB_REF}" = refs/heads/dev ]; then
-            pnpm install --no-frozen-lockfile --ignore-scripts
-          else
-            echo "Reviewed lockfile required."
-            exit 1
-          fi
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm check
-      - run: node packages/schemas/dist/generate.js
-      - name: Bootstrap lockfile and generated schema evidence
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 24 && github.event_name == 'push' && github.ref == 'refs/heads/dev'
+      - name: Verify generated schemas and lockfile
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         shell: bash
         run: |
-          if git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1; then
-            git diff --exit-code -- pnpm-lock.yaml packages/schemas/json-schema
-          else
-            node --input-type=module <<'NODE'
-          import {readFileSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          for (const [key,path] of [['LOCK','pnpm-lock.yaml'],['REQUEST','packages/schemas/json-schema/request.schema.json'],['RESULT','packages/schemas/json-schema/result.schema.json']]) {
-            const b=readFileSync(path);
-            console.log('NXT_SHA_'+key+' '+createHash('sha256').update(b).digest('hex'));
-            const encoded=b.toString('base64');
-            for(let i=0;i<encoded.length;i+=2048) console.log('NXT_DATA_'+key+' '+encoded.slice(i,i+2048));
-            console.log('NXT_END_'+key);
-          }
-          NODE
-          fi
+          node packages/schemas/dist/generate.js
+          git ls-files --error-unmatch pnpm-lock.yaml packages/schemas/json-schema/request.schema.json packages/schemas/json-schema/result.schema.json
+          git diff --exit-code -- pnpm-lock.yaml packages/schemas/json-schema
       - name: Dependency audit
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: pnpm audit --audit-level high
