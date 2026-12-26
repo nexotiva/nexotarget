@@ -63,3 +63,4 @@ On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9
 ## D01-09 — Baseline evidence discipline
 
 Use OpenSSF Baseline criteria version v2026.08.28. Mark a control only from public repository/API evidence or an explicit maintainer confirmation; label the source in the justification. Use N/A only for a conditional requirement whose condition is absent and where the form permits N/A. Do not claim a Baseline badge until the authenticated form is saved and the public badge is independently verified. Keep the existing Passing recognition unchanged.
+\n\n## D01-10 — Baseline Level 1 awarded\n\nThe authenticated v2026.08.28 assessment was submitted with all 24 controls classified Met or permitted N/A. The public Baseline Level 1 badge was verified on 2026-12-26. Keep the official badge linked and preserve the existing Passing status; this is self-attested recognition, not a security certification.\n
