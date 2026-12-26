@@ -24,4 +24,14 @@
 
 - Record OpenSSF Best Practices Passing award notification (2026-12-26, project 18723) and add the official linked badge. No software release or product security certification is implied.
 
+- Prepare read-only trusted-base integration and contribution DCO checks with deterministic unit tests, SHA-pinned checkout v7.0.1, tighter documentation-only filtering and broader CodeQL input coverage.
+- Add point-in-time Scorecard assessment, OSPS Baseline worksheet, Phase 01 completion criteria and Phase 02 specification. Validation and administrative enforcement are pending.
+
+- Record Phase 01.2 six-job CI success, 80 product and 10 policy tests, dependency audit, CodeQL upload and initial Scorecard 6.4/10 on preceding main.
+- Address medium CodeQL finding #1 by replacing event-file input with validated scalar metadata and exact API endpoint allowlist; add regression tests. Remediation CI (94 tests) and CodeQL SARIF upload passed; alert closure confirmed by the maintainer.
+
 No released versions.
+
+Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) succeeded at `954f9edb870ce6734dc57999602e13fad065a51a` on Ubuntu/Node 24. The log confirms 80 product tests, 14 policy tests, frozen dependency install, schema consistency and no known dependency vulnerabilities. [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) succeeded and uploaded SARIF for that exact revision. The earlier six-platform matrix remains evidence for the unchanged product and dependency tree. The connector cannot access the private alert list; the maintainer subsequently confirmed 0 open and 1 closed on dev. No additional badge or release is claimed.
+
+On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.

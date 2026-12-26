@@ -2,7 +2,7 @@
 
 Use English for public contributions. Discuss substantial changes in an issue before implementation. Use `dev` for maintainer development and validation, then a pull request from `dev` to `main`. External contributors may work in their own forks and target `dev`. Do not create feature branches in this repository or push unreviewed changes to main. Keep changes focused and include tests and docs. Run pnpm check and pnpm schema using a supported runtime. No secrets or proprietary code.
 
-By contributing under Apache-2.0, contributors must have the right to submit their work. Use the [Developer Certificate of Origin 1.1](https://developercertificate.org/) and sign off your own commits (git commit -s); never sign for someone else. Main is protected by the Protect main ruleset; automated DCO and required status checks remain pending.
+By contributing under Apache-2.0, contributors must have the right to submit their work. Use the [Developer Certificate of Origin 1.1](https://developercertificate.org/) and sign off your own commits (git commit -s); never sign for someone else. Main and dev are protected against deletion and force pushes. The contribution DCO workflow checks all commits in PRs to dev for a matching author sign-off. Maintainers using direct dev commits must personally comply with DCO; automation cannot attest on their behalf. The workflow does not retroactively sign history or constitute cryptographic authentication. Required ruleset enforcement is pending live validation. Do not bypass a failed DCO check; ask each author to correct their own commits.
 
 Security-sensitive changes need explicit maintainer review. Do not submit live credentials or private reports via public issues. See SECURITY.md.
 

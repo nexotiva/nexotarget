@@ -1,0 +1,30 @@
+name: Integration policy
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency:
+  group: integration-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  integration-gate:
+    name: integration-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Checkout trusted base only. Never execute the PR head or consume its artifacts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Verify source, merge tree and trusted CI evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NEXOTARGET_PR_NUMBER: ${{ github.event.pull_request.number }}
+          NEXOTARGET_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          NEXOTARGET_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/pr-policy.mjs main

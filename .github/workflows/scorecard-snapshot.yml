@@ -1,0 +1,33 @@
+name: Scorecard snapshot
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/scorecard-snapshot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  security-events: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify pinned Scorecard CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --max-time 120 --output scorecard.tar.gz https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz
+          echo '3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3  scorecard.tar.gz' | sha256sum --check
+          tar -xzf scorecard.tar.gz scorecard
+      - name: Assess the public default branch (point in time)
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/scorecard" --repo=github.com/nexotiva/nexotarget --format=json --show-details > "$RUNNER_TEMP/scorecard-result.json"
+          jq -c '{date,repo,scorecard,score,checks: [.checks[]|{name,score,reason}]}' "$RUNNER_TEMP/scorecard-result.json"
