@@ -80,6 +80,10 @@ jobs:
           node packages/schemas/dist/generate.js
           git ls-files --error-unmatch pnpm-lock.yaml packages/schemas/json-schema/request.schema.json packages/schemas/json-schema/result.schema.json
           git diff --exit-code -- pnpm-lock.yaml packages/schemas/json-schema
+      - name: Disposable PostgreSQL identity integration
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
+        shell: bash
+        run: pnpm test:postgres-fixtures
       - name: Dependency audit
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: pnpm audit --audit-level high

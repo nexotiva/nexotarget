@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 remains a draft awaiting maintainer approval. The project is pre-alpha and advisory only.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; candidate awaiting validation. The project is pre-alpha and advisory only.
 
 | Area | Current status |
 |---|---|
@@ -12,7 +12,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
 | OpenSSF Baseline Level 1 | Submission and award reported by Work; live independent recheck unavailable |
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
-| Phase 02 | Awaiting explicit approval |
+| Phase 02 | Candidate implementation; CI and live Neon lab pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -35,6 +35,19 @@ See [Passing evidence](docs/security/openssf-passing.md), [Baseline worksheet](d
 
 ## Remaining governance and product work
 
-Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
+Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 03 implementation is authorized.
 
 See [completion record](docs/phase-01-completion.md), [roadmap](ROADMAP.md) and [Phase 02 specification](docs/phase-02-specification.md). No real database enforcement, independent security audit or production testing is claimed.
+
+## Phase 02 candidate
+
+- [x] Resolver port and independent registry validation; no schema change.
+- [x] Native fixed read-only PostgreSQL metadata probe with dedicated pinned CA, direct TLS/SCRAM and independently enrolled identifiers.
+- [x] Neon endpoint, branch and DB metadata verification and direct TLS/DB OID binding with before/after API comparison.
+- [x] Supplementary Git context and integration with the existing advisory evaluator.
+- [x] Unit/negative cases, disposable CI fixtures and operator-only manual smoke-test template prepared.
+- [ ] Confirm CI, CodeQL and compatibility results for the candidate revision; review any actual findings.
+- [ ] Run live Neon lab with two explicitly isolated disposable targets, project-scoped key and read-only login credentials; record sanitized results.
+- [ ] Accept Phase 02 after all evidence is reviewed; integrate validated changes through the existing required gate.
+
+No real Neon calls or production tests were performed during authoring. See [design](docs/architecture/resolvers.md) and [manual lab](docs/getting-started/phase02-lab.md).

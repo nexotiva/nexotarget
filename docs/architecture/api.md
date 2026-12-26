@@ -21,7 +21,7 @@ Only read_metadata and apply_reviewed_migration are modeled as supported decisio
 Must be supplied independently of the requester; validation only checks structure. All objects reject unknown fields.
 - schemaVersion: 1; principalId: same ID constraints; nowMs: trusted nonnegative integer clock in milliseconds, <= Number.MAX_SAFE_INTEGER.
 - policy: state (trusted/untrusted/conflict/unavailable), revisionDigest (64 lowercase hex), maxEvidenceAgeMs (integer 1–300000), inventory (up to 1000 entries), denyOperations and approvalOperations (operation arrays up to 7 each). Each entry binds environment + resource to identity. Duplicate logical keys or canonical identities deny.
-- identity: provider (postgresql or neon), authorityId, resourceId, endpointId and databaseId (all bounded IDs). These are synthetic in the current implementation.
+- identity: provider (postgresql or neon), authorityId, resourceId, endpointId and databaseId (all bounded IDs). The foundation uses synthetic identities; Phase 02 candidate resolves registered physical/provider identities as documented below.
 - grant: principalId, environment, resource, operation, optional artifactDigest, policyRevisionDigest, targetIdentity, notBeforeMs, expiresAtMs. The time bounds are inclusive start and exclusive expiry; grant and request must match.
 - evidence: state verified (also level VERIFIED, identity, issuedAtMs, expiresAtMs) or unverified/conflict/unavailable (state only). It must be current and within the policy maximum age. A caller must not assert that evidence is verified.
 
@@ -50,6 +50,10 @@ See [result schema](../../packages/schemas/json-schema/result.schema.json). sche
 ## Other workspace exports
 - @nexotiva/nexotarget-core: baselineDecision(operationClass, environment) -> Decision; baseline is a ceiling, not an authorization. OperationClass=READ/WRITE/DESTRUCTIVE/DEPLOY/PRIVILEGE/FINANCIAL/UNKNOWN. evaluateValidated(request, context) -> Result assumes already validated inputs and a trusted operator integration; do not call directly with unknown inputs. result(decision, reasonCode, requestOrNull, resolvedEnvironmentOrNull?, error?) -> Result is an internal output constructor, not evidence of a decision.
 - @nexotiva/nexotarget-schemas: Zod schema values Environment, Mode, Operation, OperationClass, Decision, Reason, Request, InventoryEntry, Grant, Policy, Evidence, TrustedContext and Result expose safeParse/parse; inferred types are provided for the main contracts. JSON Schema generation is a build command, not an API.
-- No CLI parameters, HTTP endpoints, MCP tools, connection strings or external approval interface are implemented.
+- No public CLI, HTTP endpoints, MCP tools, caller connection strings or external approval interface are implemented.
 
 The [contract source](../../packages/schemas/src/index.ts) is canonical. This reference must be updated with schema and behavior changes.
+
+## Phase 02 candidate exports
+
+The SDK also exports createTargetResolver(registrations, credentialReader, ports, options), createNativePorts(absolutePsqlPath), canonicalIdentity(registration), checkResolved(request, operatorContextWithoutEvidenceOrClock, resolver, actualHandle, signal?) and readGitContext({gitPath,workspace,repository}, signal?). These are trusted operator-side, in-process interfaces only. Do not expose the registry, transport, credential callback or actual-handle selection to an agent. See [resolver architecture](resolvers.md) and [lab](../getting-started/phase02-lab.md) for constraints and examples. Result remains schemaVersion 1, with enforcement, executionPermitted and operationExecuted always false.

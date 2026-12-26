@@ -8,7 +8,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01 | Governance, contracts, decision engine, reviewed lockfile and CI | Technical foundation complete |
 | 01.1 | Quickstart, API, release/security documentation, coverage, CodeQL and Passing | Complete |
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
-| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Draft awaiting maintainer approval |
+| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Implementation candidate; CI and live Neon lab pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Planned |
 | 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Planned |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
@@ -20,6 +20,8 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 
 Passing awarded 2026-12-26. Baseline Level 1 submission and award reported by the authenticated Work session; [live badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative. The independent follow-up could not retrieve the live Baseline status. Initial Scorecard: 6.4/10 on preceding main. See [current status](PROJECT_STATUS.md) and [recognition evidence](docs/security/recognition.md).
 
-Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
+Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 03 implementation is authorized.
 
 Do not delay the functional MVP merely to optimize scores. No future dates, production readiness or certification achievements are asserted.
+
+Phase 02 uses the existing advisory contract with native read-only probes, independently enrolled disposable identities and a bounded live Neon check. [Implementation and lab](docs/architecture/resolvers.md). Completion depends on recorded CI and live evidence, not merely code preparation.

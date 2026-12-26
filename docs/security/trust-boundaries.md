@@ -9,3 +9,7 @@ The current result always has protectionLevel=verification, enforcement=false, e
 Precedence: validate request/context; policy trust/inventory; explicit deny; grant binding/time/artifact; evidence state/age; inventory identity mismatch; coverage; baseline and additional approval.
 
 Future resolvers must authenticate resources with trustworthy sources, reject unverified aliases/clones, protect credentials and restrict network destinations. Future executor must revalidate on the same direct session, hash the exact authorized artifact, reject unsupported operation forms and prevent alternative privileged paths. Until then there is no security barrier. No provider call, SQL execution or telemetry exists in Phase 01.
+
+## Phase 02 operator-side boundary
+
+The resolver registry, CA roots, credentials, executable locations and actual connection handle are owned by an independent operator integration. No caller-selected URLs or commands. Metadata probes use only fixed read-only queries and Neon GETs; evidence is short-lived and failures deny. A native psql session is closed after verification, so this phase cannot enforce a later operation or prevent a time-of-check/time-of-use race. Never expose the trusted registry/ports as agent tools. See [resolver threat model](../architecture/resolvers.md).

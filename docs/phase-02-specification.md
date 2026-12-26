@@ -1,4 +1,4 @@
-# Phase 02 — Target resolution specification (draft for maintainer approval)
+# Phase 02 — Target resolution specification (implementation candidate; acceptance pending)
 
 ## Goal and non-goals
 
@@ -25,4 +25,8 @@ Produce trustworthy, short-lived PostgreSQL and Neon resource identity evidence 
 | 02.4 | Git context and integration | Branch/name cannot grant authority; strict, normalized evidence feeds existing evaluator. |
 | 02.5 | Validation and documentation | Unit, negative/security, disposable integration tests; frozen dependency audit, schema consistency, appropriate compatibility matrix and CodeQL. Document limitations and update README/status/roadmap/decisions/changelog. |
 
-Acceptance of Phase 02: independently authenticated evidence identifies the expected disposable target; wrong, ambiguous, expired and unavailable destinations never return verified evidence or a policy match. Demonstrate wrong-database denial without writing to either resource. An ALLOW remains advisory (enforcement=false, executionPermitted=false, operationExecuted=false). All new network access and credential boundaries must be reviewed, with no live production credentials. Maintainer approval is required before execution tests or releases in later phases.
+Acceptance of Phase 02: independently authenticated evidence identifies the expected disposable target; wrong registered destinations may yield a verified actual identity but must never yield a policy match; ambiguous, expired and unavailable evidence must never yield a policy match. Demonstrate wrong-database denial without writing to either resource. An ALLOW remains advisory (enforcement=false, executionPermitted=false, operationExecuted=false). All new network access and credential boundaries must be reviewed, with no live production credentials. Maintainer approval is required before execution tests or releases in later phases.
+
+## Implementation decisions and acceptance status
+
+The maintainer authorized the next phase's implementation; see D02-01 in [decisions](../DECISIONS.md). The initial native transport uses fixed psql/libpq metadata probes without a shell, plus direct official Neon HTTPS GETs. It is an internal preview, not the execution driver. A standalone PostgreSQL identity requires a dedicated operator-pinned CA, direct server metadata and independently enrolled system ID/OID. Neon requires a provider endpoint/branch/database snapshot before and after a direct TLS metadata probe with independently enrolled DB OID. See [resolver design](architecture/resolvers.md). No npm dependency or schema changes are required. [Disposable lab](getting-started/phase02-lab.md) documents the remaining manual Neon inputs. CI/CodeQL and real Neon evidence must be recorded before acceptance. Phase 03 is not started.

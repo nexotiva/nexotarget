@@ -8,3 +8,5 @@ import {registerSecurityCases} from './security-cases.mjs';
 registerCoreCases(test,evaluateValidated,baselineDecision);
 registerContractCases(test);
 registerSecurityCases(test);
+import {registerResolverCases} from './resolver-cases.mjs';
+registerResolverCases(test);

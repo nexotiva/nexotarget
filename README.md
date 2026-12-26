@@ -7,7 +7,7 @@
 
 Execution target verification for developers, AI agents and automation.
 
-> **Pre-alpha:** only the decision model and contracts exist. No adapter, CLI, protected executor, package or release is available. Do not rely on this code to protect real infrastructure.
+> **Pre-alpha:** the advisory decision model, contracts and Phase 02 operator-side resolver candidate are in development. No public CLI, protected executor, package or release is available. Do not rely on this code to protect real infrastructure.
 
 NexoTarget compares operator-authorized intent with a resolved resource identity, trusted policy and evidence. Even an ALLOW from the current decision engine is advisory: it does not authorize execution.
 
@@ -56,4 +56,8 @@ The integration gate was validated in [run 51968616203](https://github.com/nexot
 
 The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
 
-See the [Baseline evidence worksheet](docs/security/openssf-baseline.md), [Scorecard assessment](docs/security/scorecard-assessment.md), [completion checklist](docs/phase-01-completion.md) and [Phase 02 specification](docs/phase-02-specification.md). Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
+See the [Baseline evidence worksheet](docs/security/openssf-baseline.md), [Scorecard assessment](docs/security/scorecard-assessment.md), [completion checklist](docs/phase-01-completion.md) and [Phase 02 specification](docs/phase-02-specification.md). Remaining: reconcile private founder documents outside the public repository; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 03 implementation is authorized.
+
+## Phase 02 — Resolver candidate
+
+Operator-side PostgreSQL and Neon target resolution and supplementary Git context are implemented as a candidate on `dev`. CI must validate the actual revision; the live Neon lab still needs operator enrollment and disposable credentials. See [resolver design](docs/architecture/resolvers.md) and [disposable lab instructions](docs/getting-started/phase02-lab.md). This remains advisory only: no protected execution, release or production connection.
