@@ -73,4 +73,6 @@
 
 - Record Phase 04.2 routine CI success: 210 tests, real disposable PostgreSQL Action binary ALLOW and mismatch denial, and actual composite offline-refusal assertion. Latest CodeQL review and final compatibility remain pending. Documentation only.
 
+- Record Phase 04.2 functional acceptance on dev, successful CodeQL and maintainer all-clear review. Phase 04.3 authorization and final integration gates remain pending. Documentation only; no CI rerun.
+
 No released versions.
