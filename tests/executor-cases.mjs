@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {mkdtemp,writeFile,open,rename,rm,symlink,chmod,truncate} from 'node:fs/promises';
+import {mkdtemp,open,rename,rm,symlink} from 'node:fs/promises';
 import {readOperatorConfig,readConfigFromHandle} from '../examples/operator-config.mjs';
 import {generateKeyPairSync} from 'node:crypto';
 import {MigrationArtifact,ExecutionResult} from '@nexotiva/nexotarget-schemas';
@@ -9,6 +9,14 @@ import {createProtectedExecutor,migrationDigest,approvalBytes,policyDigest} from
 import {executionFixture} from './executor-fixtures.mjs';
 const a={provider:'postgresql',handle:'stage',host:'stage.example.invalid',port:5432,database:'fixture_app',role:'nexotarget_executor',databaseOid:'12345',caFile:resolve('fictional-ca.pem'),caSha256:'a'.repeat(64),authorityId:'lab',endpointId:'ep-stage',systemIdentifier:'7123456789012345678'};
 const b={...a,handle:'other',host:'other.example.invalid',endpointId:'ep-other',caSha256:'b'.repeat(64),systemIdentifier:'7123456789012345679'};
+// Exclusive creation and all subsequent writes/metadata changes use a descriptor.
+async function createConfigFile(path,content,mode=0o600){
+  const handle=await open(path,'wx',0o600);
+  try{
+    await handle.writeFile(content);
+    if(process.platform!=='win32'&&mode!==0o600)await handle.chmod(mode);
+  }finally{await handle.close();}
+}
 async function configFixture(fn){
   const dir=await mkdtemp(join(tmpdir(),'nexotarget-config-'));
   try{await fn(dir);}finally{await rm(dir,{recursive:true,force:true});}
@@ -16,7 +24,7 @@ async function configFixture(fn){
 export function registerExecutorCases(test){
   test('operator config reads valid protected JSON and closes the file',()=>configFixture(async dir=>{
     const path=join(dir,'operator.json'),value={principalId:'fixture',registrations:[]};
-    await writeFile(path,JSON.stringify(value),{mode:0o600,flag:'wx'});
+    await createConfigFile(path,JSON.stringify(value));
     assert.deepEqual(await readOperatorConfig(path),value);
     await rename(path,join(dir,'renamed.json'));
   }));
@@ -24,7 +32,7 @@ export function registerExecutorCases(test){
     await assert.rejects(readOperatorConfig('relative.json'));
     await assert.rejects(readOperatorConfig(dir));
     for(const [i,content] of ['', 'null', '[]', '{broken',Buffer.from([0xff,0xfe])].entries()){
-      const path=join(dir,'bad-'+i+'.json');await writeFile(path,content,{mode:0o600,flag:'wx'});
+      const path=join(dir,'bad-'+i+'.json');await createConfigFile(path,content);
       await assert.rejects(readOperatorConfig(path));
     }
   }));
@@ -32,43 +40,48 @@ export function registerExecutorCases(test){
     const path=join(dir,'operator.json');
     const value={v:'x'.repeat(131072-8)};
     const json=JSON.stringify(value);assert.equal(Buffer.byteLength(json),131072);
-    await writeFile(path,json,{mode:0o600,flag:'wx'});
+    await createConfigFile(path,json);
     assert.deepEqual(await readOperatorConfig(path),value);
-    await truncate(path,131073);
-    await assert.rejects(readOperatorConfig(path));
+    const oversized=join(dir,'oversized.json');
+    await createConfigFile(oversized,json+' ');
+    await assert.rejects(readOperatorConfig(oversized));
   }));
   test('operator config reads the opened descriptor, not a substituted pathname',()=>configFixture(async dir=>{
     const path=join(dir,'operator.json'),original={principalId:'trusted'};
-    await writeFile(path,JSON.stringify(original),{mode:0o600,flag:'wx'});
+    const replacement=join(dir,'replacement.json');
+    await createConfigFile(path,JSON.stringify(original));
+    await createConfigFile(replacement,JSON.stringify({principalId:'replacement'}));
     const handle=await open(path,'r');
     try{
       // Windows may prohibit rename of an open file; the POSIX race regression
       // deterministically replaces the pathname while retaining the original inode.
       if(process.platform!=='win32'){
-        await rename(path,join(dir,'old.json'));
-        await writeFile(path,JSON.stringify({principalId:'replacement'}),{mode:0o600,flag:'wx'});
+        // Both files already exist in the private fixture directory. Rename atomically;
+        // do not recreate a pathname after checking/moving it.
+        await rename(replacement,path);
       }
       assert.deepEqual(await readConfigFromHandle(handle),original);
     }finally{await handle.close();}
   }));
   test('operator config rejects changed or growing file during descriptor read',()=>configFixture(async dir=>{
     const path=join(dir,'operator.json');
-    await writeFile(path,'{"principalId":"trusted"}',{mode:0o600,flag:'wx'});
-    const handle=await open(path,'r');let changed=false;
+    await createConfigFile(path,'{"principalId":"trusted"}');
+    const handle=await open(path,'r+');let changed=false;
     try{
       // Deterministic concurrent modification after the first descriptor stat.
-      const wrapped={stat:async options=>{const info=await handle.stat(options);if(!changed){changed=true;await truncate(path,131073);}return info;},read:handle.read.bind(handle)};
+      const wrapped={stat:async options=>{const info=await handle.stat(options);if(!changed){changed=true;await handle.truncate(131073);}return info;},read:handle.read.bind(handle)};
       await assert.rejects(readConfigFromHandle(wrapped));
     }finally{await handle.close();}
   }));
   test('operator config rejects POSIX symlinks and shared writable files',()=>configFixture(async dir=>{
     if(process.platform==='win32')return; // Windows requires protected path ACLs.
     const path=join(dir,'operator.json'),link=join(dir,'link.json');
-    await writeFile(path,'{}',{mode:0o600,flag:'wx'});
+    await createConfigFile(path,'{}');
     await symlink(path,link);
     await assert.rejects(readOperatorConfig(link));
-    await chmod(path,0o666);
-    await assert.rejects(readOperatorConfig(path));
+    const writable=join(dir,'writable.json');
+    await createConfigFile(writable,'{}',0o666);
+    await assert.rejects(readOperatorConfig(writable));
   }));
   test('canonical typed artifact digest binds semantics and rejects SQL/unsafe names',()=>{
     const artifact={schemaVersion:1,kind:'create_empty_table',table:'nx_example'};
