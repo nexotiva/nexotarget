@@ -71,4 +71,6 @@
 
 - Implement Phase 04.2 source-based composite advisory Action candidate, protected hosted runner guard, forced enforce CLI check and canonical output file handling. Add 13 focused regressions, real disposable local PostgreSQL binary checks and an expected-refusal composite smoke test in the existing primary CI job. Document pinned source build before secrets; no new dependency, schema change, package publication or release. Routine CI and CodeQL pending.
 
+- Record Phase 04.2 routine CI success: 210 tests, real disposable PostgreSQL Action binary ALLOW and mismatch denial, and actual composite offline-refusal assertion. Latest CodeQL review and final compatibility remain pending. Documentation only.
+
 No released versions.

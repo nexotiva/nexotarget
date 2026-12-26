@@ -1,12 +1,12 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 authorized and source-based Action candidate implemented, validation pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 source-based Action candidate implemented; routine CI passed, security/acceptance review pending.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
 | Compatibility | Historical six-job foundation evidence; final candidate Linux/macOS/Windows Node 24/26 matrix pending |
-| Latest routine CI | 196 tests passed (182 product + 14 policy), commit `e22f67e` |
+| Latest routine CI | 210 tests passed (195 product + 15 policy), commit `a1164df` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1 accepted; 04.2 Action candidate implemented, routine CI and security review pending |
+| Phase 04 | 04.1 accepted; 04.2 Action candidate CI passed; latest CodeQL review and acceptance pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -140,3 +140,7 @@ On 2026-12-26 the maintainer reported a successful Windows PowerShell smoke test
 ### Phase 04.2 — GitHub Action candidate
 
 The maintainer authorized 04.2. Implemented a source-based composite advisory preflight, using the existing private CLI and canonical Result v1. Trusted protected push/manual dispatch on GitHub-hosted runners only; no PR, unprotected, production or self-hosted route. Strict enforce-mode gate, safe output file serialization, no arbitrary execution or new dependency. A reviewed SHA source checkout and frozen build precede secret-bearing checks. The 13 adapter regressions and real disposable PostgreSQL binary checks are registered in existing CI, plus one primary dev push/manual composite refusal smoke test (no extra job). Routine CI and CodeQL results pending. No Marketplace or package release, merge or final compatibility claim. See [Action preview](docs/getting-started/github-action.md).
+
+### Phase 04.2 — Routine validation (2026-12-26)
+
+On 2026-12-26 [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) completed successfully on Ubuntu/Node 24 at technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. Logs confirm 195 product tests (including all 13 Action adapter regressions) and 15 governance tests, 210 total; frozen installation, build, generated schemas/lockfile consistency and dependency audit (no known vulnerabilities reported). The actual Action binary exercised the existing two independent disposable PostgreSQL TLS probe clusters: advisory ALLOW/POLICY_MATCH on staging and DENY/TARGET_MISMATCH on the alternative development target, with canonical output files and execution flags false. The existing protected executor and independent administrator ledger/sentinel assertions passed. The real local composite invocation on the trusted dev push refused missing config (DENY/INVALID_TRUSTED_CONTEXT, exit 2); the independent assertion of expected step failure, canonical outputs and false execution flags passed. No new jobs, real cloud credentials, live Neon connection, paid resource or manual rerun. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) targets the same revision. The new CodeQL analysis is in progress; successful conclusion and maintainer alert review remain pending. Full six-job compatibility remains mandatory before authorized integration, especially given the workflow changes. The source-built Action is a private pre-alpha candidate; no external release, direct remote bundled Action or production readiness is claimed.
