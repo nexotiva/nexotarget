@@ -21,9 +21,9 @@ Initial dependency remediation: dev CI run 51891740942 passed the 74 tests and r
 | Tests and build | Final CI run 51892118343 | Verified for foundation |
 | Dependency hygiene | pnpm-lock.yaml, frozen installs, audit log | Verified at that revision |
 | Workflow permissions | CI read-only permissions and SHA-pinned actions | Present |
-| Branch protection and DCO | [Protect main](https://github.com/nexotiva/nexotarget/rules/30539007) | Main protected; DCO and required checks pending |
-| Vulnerability handling | SECURITY.md; private reporting settings | Policy present; settings pending |
-| Account MFA | Maintainer-side confirmation | Unverified |
+| Branch protection and DCO | [Protect main](https://github.com/nexotiva/nexotarget/rules/30539007) | Main and dev protected; PR DCO and integration-check implementation under validation; mandatory check pending |
+| Vulnerability handling | SECURITY.md; private reporting settings | Policy present; private reporting maintainer-confirmed |
+| Account MFA | Maintainer-side confirmation | Maintainer-confirmed; not independently verified |
 | Static analysis and test coverage | [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313), [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) | 80 tests passed; coverage measured; maintainer reported zero open CodeQL alerts on dev |
 | Release integrity | SBOM, provenance and OIDC publication | Pending; no release yet |
 | External recognition | [Best Practices project 18723](https://www.bestpractices.dev/en/projects/18723) | Passing award notification received 2026-12-26; Baseline and Scorecard pending |
@@ -41,3 +41,7 @@ On 2026-12-26, the maintainer reported zero open CodeQL alerts after filtering t
 ## Passing award
 
 The maintainer received the OpenSSF Best Practices Passing award notification on 2026-12-26 for [project 18723](https://www.bestpractices.dev/en/projects/18723). The linked official badge reflects the live program status. Passing is based on the project's reported practices, not an independent security audit, product certification or production-readiness guarantee. Baseline, Scorecard and higher levels remain separate goals.
+
+## Phase 01.2 evidence
+
+See the [OSPS Baseline Level 1 worksheet](openssf-baseline.md) and [Scorecard assessment](scorecard-assessment.md). A worksheet is not an award; Scorecard is an assessment, not a certification. Administrative confirmation and screenshot evidence are distinguished from API evidence. Pending final CI and live ruleset activation.

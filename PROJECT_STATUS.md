@@ -11,7 +11,9 @@ Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 tec
 - [x] Final frozen-lockfile CI passed all six Node/OS jobs. Schema drift check and dependency audit passed on the primary runner.
 - [x] Final dependency audit reported no known vulnerabilities at validation time.
 - [x] Protect main active, verified ruleset 30539007; retired feature branch removed.
-- [ ] Confirm private vulnerability reporting, Dependabot and MFA configuration with maintainer; enforce CI status and DCO after workflow review.
+- [x] Protect dev active, verified ruleset 30561670; deletion and non-fast-forward updates blocked.
+- [x] Record maintainer confirmation of remaining administrative settings and screenshots of fork approval and read-only default workflow permissions.
+- [ ] Validate integration and DCO workflows; activate required integration check after live verification.
 - [ ] Reconcile approved changes into private founder-document revision v0.2 (do not publish internal documents).
 - [ ] Validate name/npm namespace and formal trademark clearance before distribution.
 - [ ] Implement authenticated resolvers and executor, integration tests and real evidence.
@@ -32,3 +34,9 @@ OpenSSF project 18723 registered; form not edited by the automation. Added user 
 ## Recognition milestone
 
 The maintainer received the OpenSSF Best Practices Passing award notification on 2026-12-26 for [project 18723](https://www.bestpractices.dev/en/projects/18723). The linked official badge reflects the live program status. Passing is based on the project's reported practices, not an independent security audit, product certification or production-readiness guarantee. Baseline, Scorecard and higher levels remain separate goals.
+
+## Phase 01.2 — Consolidation candidate (2026-12-26)
+
+Maintainer confirmation covers repository administrative review, including private vulnerability reporting, dependency and secret protections, MFA and integrations. Screenshots confirmed external contributor workflow approval, read-only default token permissions and prohibition on Actions creating/approving PRs. The maintainer subsequently confirmed the remaining settings, including full-SHA policy. These settings are maintainer-confirmed unless separately exposed by the API. Protect main and Protect dev are independently verified. No independent verification of private alerts or account settings is claimed.
+
+Prepared: SHA-pinned checkout v7.0.1, strict docs allowlist, PR integration evidence and author DCO helpers with tests, separate trusted-base workflows, point-in-time Scorecard workflow, scheduled Dependabot version proposals targeting dev, 24-control OSPS worksheet, and Phase 02 specification. Live CI/CodeQL results, Scorecard results, protected-branch check activation and Baseline submission remain pending. No resolver or executor is implemented.
