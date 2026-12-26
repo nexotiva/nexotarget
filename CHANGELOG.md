@@ -38,4 +38,6 @@
 - Record initial Phase 02 validation: 123 product + 14 policy tests passed, real disposable TLS/identity/Git checks passed, five compatibility jobs passed and macOS/Node 26 was cancelled. CodeQL completed; alert review remains separate.
 - Replace external psql with Postgres.js 4.3.0 (strict channel binding and SCRAM, no transitive dependencies), preserve read-only rollback/cleanup and add negative authentication tests. Add operator-only automated Neon lab setup, using the local API key and independently enrolled targets, with no secret output. Generate the pinned lockfile via pnpm; fresh CI and live Neon validation pending.
 
+- Record replacement-driver validation: 127 product and 14 policy tests, disposable PostgreSQL/Git integration, no known dependency vulnerabilities, and successful CodeQL analysis with maintainer-confirmed 0 open / 1 fixed alert. Live Neon lab passed on Windows: intended target ALLOW/POLICY_MATCH, wrong target DENY/TARGET_MISMATCH, advisory only. Both lab computes confirmed idle. 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. Formal integration pending.
+
 No released versions.

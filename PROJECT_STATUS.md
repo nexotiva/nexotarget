@@ -12,7 +12,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
 | OpenSSF Baseline Level 1 | Submission and award reported by Work; live independent recheck unavailable |
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
-| Phase 02 | JavaScript driver candidate; fresh CI and live Neon lab pending |
+| Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -46,11 +46,12 @@ See [completion record](docs/phase-01-completion.md), [roadmap](ROADMAP.md) and 
 - [x] Neon endpoint, branch and DB metadata verification and direct TLS/DB OID binding with before/after API comparison.
 - [x] Supplementary Git context and integration with the existing advisory evaluator.
 - [x] Unit/negative cases, disposable CI fixtures, operator-only lab setup and manual smoke-test template prepared.
-- [ ] Confirm CI, CodeQL and compatibility results for the candidate revision; review any actual findings.
-- [ ] Run live Neon lab with two explicitly isolated disposable targets, project-scoped key and read-only login credentials; record sanitized results.
+- [x] Confirm primary CI, CodeQL completion and maintainer alert review.
+- [ ] Confirm all six required compatibility jobs.
+- [x] Run live Neon lab with two explicitly isolated disposable targets, project-scoped key and read-only login credentials; record sanitized results.
 - [ ] Accept Phase 02 after all evidence is reviewed; integrate validated changes through the existing required gate.
 
-No real Neon calls or production tests were performed during authoring. See [design](docs/architecture/resolvers.md) and [manual lab](docs/getting-started/phase02-lab.md).
+No production tests were performed; subsequent live disposable Neon evidence is recorded below. See [design](docs/architecture/resolvers.md) and [manual lab](docs/getting-started/phase02-lab.md).
 
 ### Phase 02 driver revision
 
@@ -59,3 +60,11 @@ The initial psql candidate at `e38c43716102a1c9e63706af42eb6cf129509564` passed 
 The maintainer approved removal of the external PostgreSQL client requirement. Use Postgres.js (`postgres` 4.3.0, exact pin, zero transitive dependencies and bundled TypeScript declarations) rather than node-postgres `pg` 8.23.1 because the latter's released API only opts in to channel binding when offered. Postgres.js explicitly supports `channel_binding: 'require'` and `require_auth: 'scram-sha-256'`. See the [released driver documentation](https://www.npmjs.com/package/postgres/v/4.3.0) and [upstream pg channel binding proposal](https://github.com/brianc/node-postgres/pull/3746). Require exact-host certificate validation, pinned CA bytes, TLS >= 1.2, direct non-pooled endpoints, bounded connection/query/cancellation, read-only transactions with rollback and guaranteed close. No psql executable, external installation, native extension or admin rights for application users. Keep PostgreSQL tools only in the isolated CI fixture provisioning script. Schema and advisory result semantics stay unchanged.
 
 The [one-off lock generation](https://github.com/nexotiva/nexotarget/actions/runs/51986421112) used pnpm 10.24.0 with `--lockfile-only --ignore-scripts`, deliberately stopped before validation, and produced exactly one package addition. The temporary bootstrap step is removed from the candidate tree. Fresh frozen-install compatibility CI, CodeQL and live Neon evidence remain required. Use free-tier Neon and standard public GitHub Actions runners only; no paid upgrades or additional services. The maintainer owns the disposable project and API credentials. Check quota availability before live probes; suspend lab computes after use. No production resources or secret values in the repository or shared CI.
+
+### Phase 02 validation evidence (2026-12-26)
+
+At candidate commit `4a55cf426b49e80cff996716cde785bc5dfb64eb`, [CI 51986888068](https://github.com/nexotiva/nexotarget/actions/runs/51986888068) recorded 127 product tests, 14 policy tests, frozen install, schema consistency, disposable PostgreSQL TLS/identity/no-write integration (including strict authentication), Git context integration and no known dependency vulnerabilities on the primary Ubuntu/Node 24 job. 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. [CodeQL 51986888073](https://github.com/nexotiva/nexotarget/actions/runs/51986888073) completed successfully on the same commit. The maintainer's authenticated dev CodeQL screenshot on 2026-12-26 showed 0 open and 1 closed alert (#1, medium, fixed rather than dismissed); the connector could not independently retrieve the private alert list.
+
+On 2026-12-26, the maintainer provided the sanitized output of the live Neon disposable lab on Windows, using the integrated JavaScript driver without an external psql installation. Both provider metadata checks succeeded. The intended staging target returned ALLOW/POLICY_MATCH; the other disposable target, labeled fictional production, returned DENY/TARGET_MISMATCH. Both results reported protectionLevel=verification, enforcement=false, executionPermitted=false and operationExecuted=false. The helper ended with `Neon disposable lab: PASS. No operation executed.` This is operator-reported live evidence, not an independently rerun test or a protected-execution guarantee. Both disposable computes were subsequently confirmed idle via the Neon connector. No production data, credentials or operator machine paths are recorded.
+
+Do not start Phase 03 or merge before the remaining acceptance and integration gates are satisfied. No new CI run is needed for this documentation-only record.

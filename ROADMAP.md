@@ -8,7 +8,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01 | Governance, contracts, decision engine, reviewed lockfile and CI | Technical foundation complete |
 | 01.1 | Quickstart, API, release/security documentation, coverage, CodeQL and Passing | Complete |
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
-| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Pure-JavaScript driver candidate; fresh CI and live Neon lab pending |
+| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Live Neon and primary CI passed; CodeQL reviewed; final compatibility/integration pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Planned |
 | 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Planned |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
@@ -27,3 +27,5 @@ Do not delay the functional MVP merely to optimize scores. No future dates, prod
 Phase 02 uses the existing advisory contract with JavaScript read-only probes, independently enrolled disposable identities and a bounded live Neon check. [Implementation and lab](docs/architecture/resolvers.md). Completion depends on recorded CI and live evidence, not merely code preparation.
 
 The maintainer approved eliminating the external psql installation before Phase 02 acceptance. The product uses a pinned driver; the remote Neon lab remains free-tier only. See [D02-02](DECISIONS.md#d02-02--driver-without-external-installation).
+
+The live Neon lab was accepted from the maintainer's sanitized Windows result on 2026-12-26. See [current evidence](PROJECT_STATUS.md#phase-02-validation-evidence-2026-12-26). 4 of six compatibility jobs passed (validate (ubuntu-latest, 24); validate (windows-latest, 24); validate (ubuntu-latest, 26); validate (windows-latest, 26)). Remaining: validate (macos-latest, 24): queued; validate (macos-latest, 26): queued. Phase 03 remains planned pending formal Phase 02 acceptance.
