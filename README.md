@@ -62,4 +62,5 @@ The validated consolidation was integrated through [PR #6](https://github.com/ne
 
 ## OpenSSF Baseline Level 1 assessment
 
-The repository evidence worksheet now matches criteria version v2026.08.28 and records each of the 24 controls, including the distinction between public verification and maintainer-confirmed administrative settings: [Baseline evidence worksheet](docs/security/openssf-baseline.md). The authenticated form still requires submission and public badge verification; no Baseline badge is claimed yet. The existing OpenSSF Best Practices Passing badge remains unchanged.
+The repository evidence worksheet now matches criteria version v2026.08.28 and records each of the 24 controls, including the distinction between public verification and maintainer-confirmed administrative settings: [Baseline evidence worksheet](docs/security/openssf-baseline.md). The authenticated form was submitted successfully and the official Baseline Level 1 badge is now public: https://www.bestpractices.dev/en/projects/18723/baseline-1 The existing OpenSSF Best Practices Passing badge remains unchanged.
+\n\nBaseline Level 1 awarded on 2026-12-26 under criteria v2026.08.28. The official badge is linked above; Passing remains active at https://www.bestpractices.dev/en/projects/18723/passing.\n
