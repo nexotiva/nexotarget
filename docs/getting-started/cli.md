@@ -1,6 +1,6 @@
 # CLI preview — Phase 04
 
-Private, workspace-local pre-alpha candidate. It is not a published npm package or a general execution tool. Use the reviewed lockfile and Node.js 24 or 26; the complete platform matrix is still pending.
+Workspace-local pre-alpha source preview, not a published npm package or a general execution tool. The final candidate passed the Node 24/26 Linux/macOS/Windows build and test matrix. Use the reviewed lockfile and supported runtime.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -43,10 +43,6 @@ pnpm cli check --live --environment staging --resource lab-db --operation read_m
 
 No cloud credentials or live cloud calls are used by automated CLI tests; they use synthetic resolver ports. The existing PostgreSQL CI integration remains the real transport test. The completed Neon Phase 03 evidence is retained and is not reset or repeated. The separate [protected run command](protected-run.md) is now implemented as an operator-only one-shot handoff; it is not an advisory check or a general execution interface. No arbitrary shell/SQL, telemetry, hosted service, public CLI distribution or release is authorized.
 
-## Validation evidence
+## Validation
 
-On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) passed on Ubuntu/Node 24 at technical revision `e22f67e5ec006efcc2f71d0c55bedd6fe5835469`: 182 product tests (including 18 CLI regressions) plus 14 policy tests, 196 total; frozen installation, generated schemas and lockfile consistency, disposable real PostgreSQL integration including protected execution/replay, Git fixture, and dependency audit (no known vulnerabilities found). [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) targets the same revision. The corresponding CodeQL analysis completed successfully and the maintainer confirmed zero open alerts after reviewing the latest run. This alert count is maintainer-reported, not independently retrieved through the connector. CLI live-mode tests use synthetic ports; no new live Neon CLI acceptance is claimed. Final compatibility and release gates are unchanged. No new cloud resources, workflow changes or manual reruns.
-
-### Phase 04.1 — Functional acceptance (2026-12-26)
-
-On 2026-12-26 the maintainer reported a successful Windows PowerShell smoke test of `pnpm cli doctor`, `pnpm cli doctor --format json` and `pnpm cli demo`. Doctor reported runtime PASS, missing configuration WARN and seven prerequisite/live checks SKIP; both output formats returned exit code 0 and no operation executed. The synthetic demo returned ALLOW/POLICY_MATCH for staging and DENY/TARGET_MISMATCH for the wrong destination, explicitly without real resources, credentials or execution. These results match the documented offline behavior. The maintainer also confirmed zero open alerts after [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811), whose successful conclusion was verified through GitHub. Combined with [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) (196 tests), this accepts Phase 04.1 for its private workspace-local scope. The Windows smoke test is maintainer-reported; it does not establish full Windows compatibility, real CLI Neon connectivity, or production readiness. CLI live-mode regression tests remain synthetic; the completed Phase 03 Neon lab is not repeated. The mandatory final six-job compatibility matrix, main integration and distribution gates remain unchanged. Phase 04.2 GitHub Action development is next, awaiting separate maintainer authorization.
+The final technical candidate passed the full six-job Node 24/26 Linux/macOS/Windows matrix. Earlier Windows offline Doctor/demo smoke was accepted; the final maintainer smoke remains tracked in [MVP acceptance](../phase-04-plan.md). See the [consolidated evidence](../validation/evidence.md) and [detailed historical record](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/getting-started/cli.md).

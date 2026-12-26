@@ -1,6 +1,6 @@
 # Quickstart — NexoTarget MVP candidate
 
-Private pre-alpha source preview on dev, not a published package or production-ready service. Begin entirely offline with synthetic data; no AI account, provider account, database, secret or paid service required. Node.js 24 or 26 and pnpm 10.24.0 are the intended runtimes; final platform compatibility is subject to the recorded six-job evidence.
+Pre-alpha source preview, not a published package or production-ready service. Begin entirely offline with synthetic data; no AI account, provider account, database, secret or paid service required. Use Node.js 24 or 26 and pnpm 10.24.0; the final technical candidate passed the recorded six-job Linux/macOS/Windows matrix.
 
 ```sh
 git clone https://github.com/nexotiva/nexotarget.git
@@ -12,7 +12,7 @@ pnpm cli doctor
 pnpm cli demo
 ```
 
-Use a reviewed immutable dev commit for reproducibility (dev is moving). Doctor reports missing configuration as WARN and unavailable prerequisites as SKIP. It is not a live pass. Demo prints synthetic matching staging ALLOW/POLICY_MATCH and mismatched destination DENY/TARGET_MISMATCH. Both are advisory, with no operation executed. JSON: `pnpm --silent cli demo --format json`. The independent SDK synthetic demo remains available via `pnpm demo`.
+Use a reviewed immutable commit for reproducibility (dev is moving). See [current status](../../PROJECT_STATUS.md) for integration status. Doctor reports missing configuration as WARN and unavailable prerequisites as SKIP. It is not a live pass. Demo prints synthetic matching staging ALLOW/POLICY_MATCH and mismatched destination DENY/TARGET_MISMATCH. Both are advisory, with no operation executed. JSON: `pnpm --silent cli demo --format json`. The independent SDK synthetic demo remains available via `pnpm demo`.
 
 ## Choose the integration
 

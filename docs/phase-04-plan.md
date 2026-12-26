@@ -1,103 +1,55 @@
-# Phase 04 — MVP implementation plan (04.4/04.5 authorized)
+# Phase 04 — MVP scope and acceptance
 
-## Objective and entry gate
+Make NexoTarget useful to developers, automation and cooperative coding agents without enlarging the protected execution boundary. The full previous plan is archived in the [immutable history](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/phase-04-plan.md). Current progress: [project status](../PROJECT_STATUS.md).
 
-Make NexoTarget usable by developers, automation and cooperative coding agents without expanding the protected execution boundary. Phase 03 functional acceptance on disposable PostgreSQL and Neon is recorded in [the specification](phase-03-specification.md#phase-03--live-neon-functional-acceptance-2026-12-26). The maintainer confirmed zero open alerts following the latest dev analysis ([CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976)) on 2026-12-26. The maintainer authorized Phase 04.1 development on dev; review and remediate any new findings before advancing. Subsequent integration stages remain subject to review and authorization. The historical macOS gap is not a waiver: full compatibility on the final integration tree and explicit authorization are required for main integration and distribution.
-
-## Primary developer journey
-
-A developer independently enrolls a disposable target, runs a deterministic advisory check against the intended environment, receives a machine-readable decision and actionable reason, and observes a mismatched destination fail closed. An explicitly separate operator-supervised example may demonstrate the one reviewed typed sandbox artifact with independent approval and durable replay protection. Advisory ALLOW must never be described as execution permission.
-
-## Delivery order
-
-| Stage | Deliverable | Acceptance gate |
+| Stage | Delivery | Acceptance |
 | --- | --- | --- |
-| 04.1 | CLI vertical slice: Doctor-first onboarding, init, check, help/version, synthetic offline demo and operator-owned verification configuration | Stable existing request/result v1, deterministic JSON and human output, explicit advisory labels, existing reason/exit semantics, invalid-input/unknown-target/expired-evidence tests, no secret output |
-| 04.2 | GitHub Action: advisory verification in trusted CI context | Least-privilege permissions; no secrets to untrusted PRs; no privileged contributor-code execution; immutable references; local deterministic fixtures and failure-path tests |
-| 04.3 | Claude Code cooperative hook | Verify the actual supported hook interface against official documentation when implementing; known operation mapping, fail closed for unsupported or unverified target where configured, documented bypass limitations; no approval signing or writer credentials |
-| 04.4 | Protected operator handoff | Implement narrow run command via separate worker and trusted supervisor, independently signed approval for the existing typed create-empty-table artifact, exact enrollment and policy, replay protection, no retries on uncertainty and administrator reconciliation guide |
-| 04.5 | Developer experience and MVP acceptance | English quickstart, examples, CLI/Action/hook usage, truthful project/adoption SVG badges and criteria, threat model, compatibility and troubleshooting; full final security and compatibility gates; separate authorization before main integration or any distribution |
-
-Build 04.1 first; verify the interface before extending it to 04.2/04.3. Prefer shared SDK and canonical contracts over reimplementing verification. Keep approval signing out of public requester interfaces. Do not add arbitrary SQL, shell commands, deployment execution, production access, telemetry, hosted infrastructure or new dependencies without a justified review and explicit authorization. Existing phase-specific fixtures remain internal.
+| 04.1 | Doctor-first CLI, init, check, demo, help/version | Offline diagnostics, canonical advisory result, refusal and redaction tests; accepted |
+| 04.2 | Source-based GitHub Action | Trusted CI, fixed enforce check, no secrets to untrusted code, refusal tested; accepted |
+| 04.3 | Cooperative native HTTP hook | Exact typed mapping, ask/deny, server-off fail-closed Windows VS Code smoke; accepted for tested scope |
+| 04.4 | One-shot protected run | Independent approval, fixed worker, bounded private handoff, uncertainty/replay handling; implementation and automated integration passed |
+| 04.5 | Developer experience and consolidation | Quickstart, docs, static truthful badges, full matrix and security evidence; implemented, final maintainer acceptance pending |
 
 ## CLI command scope and Doctor-first onboarding
 
-Restore the original MVP command scope: `init`, `doctor`, `check` and `run`. The offline `demo`, help and version commands complement them. Use `check` as the proposed canonical advisory command rather than creating a second independent verifier under `verify`. Reserve `run` for 04.4, subject to review of the protected operator handoff; it must not become a general command, shell or SQL runner.
+| Command | Responsibility |
+| --- | --- |
+| doctor | Read-only PASS/WARN/FAIL/SKIP diagnostics; offline default, no auto repair |
+| init | Exclusively creates an incomplete non-secret template, never grants trust |
+| check | Canonical advisory verification; never execution authority |
+| demo | Synthetic offline matching and mismatched destinations |
+| run --execute | Independent operator-owned one-shot typed handoff; not general execution |
 
-| Command | Stage | Proposed responsibility |
-| --- | --- | --- |
-| `doctor` | 04.1 | Read-only environment and configuration diagnostics; offline-first, useful before enrollment or credentials |
-| `init` | 04.1 | Explicit creation of a non-secret configuration template; never overwrite existing files or establish trust automatically |
-| `check` | 04.1 | Advisory verification through the existing SDK and Result v1; human and JSON formats |
-| `demo` | 04.1 | Self-contained synthetic demonstration without credentials or real network access |
-| `run` | 04.4 | Narrow independently approved protected execution via a trusted supervisor, if the integration design is accepted |
-
-### Doctor acceptance proposal
-
-Doctor is a first-class adoption feature, not a late troubleshooting afterthought. A default invocation requires no account, database, API key or network connection. It should diagnose runtime support (Node 24/26 as specified by the project), explicitly selected configuration validity and missing prerequisites, expected environment/registered-target inconsistencies, and the presence (not values) of explicitly required credential variables. Where information is unavailable, report SKIP/WARN rather than invent evidence. Do not scan arbitrary directories, .env files, connection strings, shell history, or secret stores. Do not expose credentials, automatically enroll targets, modify files or services, sign approvals, or execute a migration.
-
-An optional explicit operator-controlled live diagnostic may reuse existing read-only PostgreSQL/Neon resolver ports against independently enrolled disposable targets, under the existing TLS/SCRAM, credential and network boundaries. No production connection, discovery of unregistered destinations, cloud provisioning, or live cloud tests in CI. Live checks are skipped by default. No automatic fixes.
-
-Propose stable per-check PASS/WARN/FAIL/SKIP identifiers, concise remediation hints, redacted human and JSON output, and diagnostic exit semantics (0 no failed required checks, 1 required diagnostic failure, 2 malformed invocation or internal failure). Doctor results are separate from the existing advisory Result v1, and cannot grant execution permission. Test missing/invalid configuration, unsupported runtimes, redaction, offline operation, unknown targets and fail-closed live opt-in with offline fixtures. Do not claim supported platforms until the mandatory compatibility matrix passes.
-
-Implement the CLI foundations and Doctor-first onboarding before extending check or downstream integrations. These interface details remain proposed until implementation tests and review.
-
-## Test and cost policy
-
-Use only dev and main. Batch each coherent technical change with README, status, decisions, roadmap and changelog updates. Reuse the current 178-test baseline; add focused regression cases to the existing suite and use one routine Ubuntu/Node 24 CI plus CodeQL per coherent technical batch. No live cloud credentials or mutations in CI, no historical successful-job reruns, no paid resources. Reserve the complete Linux/macOS/Windows Node 24/26 matrix for the final candidate and preserve all required gates. The completed Neon lab must not be reset or rerun.
+Use [CLI guide](getting-started/cli.md), [protected run](getting-started/protected-run.md), [Action](getting-started/github-action.md), and [Claude Code](getting-started/claude-code.md). No production, generic SQL, arbitrary commands, signer in requester/worker or live external MCP adapter.
 
 ## MVP exit criteria
 
-The CLI is reproducible from a frozen checkout; supported integrations correctly preserve decisions and security boundaries; negative tests and secret-redaction checks pass; dependency audit and maintainer CodeQL review are recorded; the exact final technical tree passes mandatory compatibility; README and examples explain what is and is not protected. External pilots, approved alpha release, package distribution, namespace/trademark clearance and remaining recognition tasks belong to their existing governance and Phase 05 gates. Vercel, MCP, general migration execution and stable SDK interfaces are out of scope. No production readiness or release is implied.
+- [x] Implementation complete and frozen checkout validated.
+- [x] Primary automated tests, disposable PostgreSQL/Git integration and dependency audit passed.
+- [x] Exact technical tree passed Linux/macOS/Windows × Node 24/26.
+- [x] CodeQL execution succeeded.
+- [ ] Maintainer reviewed latest alert view and confirmed or remediated findings.
+- [ ] Maintainer final offline smoke recorded.
+- [x] Maintainer requested main integration.
+- [ ] Validated dev-to-main PR merged under mandatory integration gate.
 
-Status: Phase 04.1 private CLI candidate functionally accepted on dev (196 tests, zero open CodeQL alerts confirmed by maintainer, Windows offline smoke test passed). Phase 04.2 source-based Action functionally accepted on dev (210 tests, successful CodeQL and maintainer review). Phase 04.3 cooperative hook functionally accepted on dev (224 tests, clean maintainer CodeQL review and VS Code extension denial/failure smoke). Phase 04.4 and 04.5 consolidated implementation authorized; final validation pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.
+The [validation record](validation/evidence.md) contains the exact commit, CI links and accepted prior smoke tests. Do not repeat approved Neon or Claude tests without a relevant change. External pilots, namespace/trademark, provenance, release and publication require separate Phase 05 authorization.
 
-## 04.1 validation evidence
+## Final maintainer smoke
 
-On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) passed on Ubuntu/Node 24 at technical revision `e22f67e5ec006efcc2f71d0c55bedd6fe5835469`: 182 product tests (including 18 CLI regressions) plus 14 policy tests, 196 total; frozen installation, generated schemas and lockfile consistency, disposable real PostgreSQL integration including protected execution/replay, Git fixture, and dependency audit (no known vulnerabilities found). [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) targets the same revision. The corresponding CodeQL analysis completed successfully and the maintainer confirmed zero open alerts after reviewing the latest run. This alert count is maintainer-reported, not independently retrieved through the connector. CLI live-mode tests use synthetic ports; no new live Neon CLI acceptance is claimed. Final compatibility and release gates are unchanged. No new cloud resources, workflow changes or manual reruns.
+Use a clean ordinary PowerShell session in a reviewed repository checkout, without loading the laboratory .env or operator secrets. Remove only the process-local protected opt-ins/config selection so the run is explicitly offline:
 
-### Phase 04.1 — Functional acceptance (2026-12-26)
+```powershell
+Remove-Item Env:NEXOTARGET_PROTECTED_RUN, Env:NEXOTARGET_DISPOSABLE_ONLY, Env:NEXOTARGET_PHASE04_OPERATOR_CONFIG, Env:NEXOTARGET_OPERATOR_CONFIG -ErrorAction SilentlyContinue
+git switch dev
+git pull --ff-only origin dev
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+node packages/cli/dist/bin.js --help
+node packages/cli/dist/bin.js doctor
+node packages/cli/dist/bin.js demo
+node packages/cli/dist/bin.js run --execute --format json
+$LASTEXITCODE
+```
 
-On 2026-12-26 the maintainer reported a successful Windows PowerShell smoke test of `pnpm cli doctor`, `pnpm cli doctor --format json` and `pnpm cli demo`. Doctor reported runtime PASS, missing configuration WARN and seven prerequisite/live checks SKIP; both output formats returned exit code 0 and no operation executed. The synthetic demo returned ALLOW/POLICY_MATCH for staging and DENY/TARGET_MISMATCH for the wrong destination, explicitly without real resources, credentials or execution. These results match the documented offline behavior. The maintainer also confirmed zero open alerts after [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811), whose successful conclusion was verified through GitHub. Combined with [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) (196 tests), this accepts Phase 04.1 for its private workspace-local scope. The Windows smoke test is maintainer-reported; it does not establish full Windows compatibility, real CLI Neon connectivity, or production readiness. CLI live-mode regression tests remain synthetic; the completed Phase 03 Neon lab is not repeated. The mandatory final six-job compatibility matrix, main integration and distribution gates remain unchanged. Phase 04.2 GitHub Action development is next, awaiting separate maintainer authorization.
-
-## 04.2 implementation candidate
-
-Source-based composite Action from a pinned reviewed checkout; caller builds without secrets before preflight. Strict protected hosted runner context and enforce-only canonical CLI check, safe GITHUB_OUTPUT fields, no execution permission. Tests are registered in the existing routine suite and local PostgreSQL integration; the existing primary dev push/manual job exercises actual composite offline refusal. See [Action preview](getting-started/github-action.md). The CI workflow change requires final six-job evidence before main integration; no separate workflow/job or paid service. Routine CI and maintainer CodeQL review passed. Later stages require maintainer authorization.
-
-### Phase 04.2 — Routine validation (2026-12-26)
-
-On 2026-12-26 [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) completed successfully on Ubuntu/Node 24 at technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. Logs confirm 195 product tests (including all 13 Action adapter regressions) and 15 governance tests, 210 total; frozen installation, build, generated schemas/lockfile consistency and dependency audit (no known vulnerabilities reported). The actual Action binary exercised the existing two independent disposable PostgreSQL TLS probe clusters: advisory ALLOW/POLICY_MATCH on staging and DENY/TARGET_MISMATCH on the alternative development target, with canonical output files and execution flags false. The existing protected executor and independent administrator ledger/sentinel assertions passed. The real local composite invocation on the trusted dev push refused missing config (DENY/INVALID_TRUSTED_CONTEXT, exit 2); the independent assertion of expected step failure, canonical outputs and false execution flags passed. No new jobs, real cloud credentials, live Neon connection, paid resource or manual rerun. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) targets the same revision. CodeQL completed successfully on the same technical revision, as verified through GitHub; the maintainer reported the latest alert review was all clear on 2026-12-26. The connector does not independently retrieve the private alert list, and no new numeric alert count is asserted. Full six-job compatibility remains mandatory before authorized integration, especially given the workflow changes. The source-built Action is a private pre-alpha candidate; no external release, direct remote bundled Action or production readiness is claimed.
-
-### Phase 04.2 — Functional acceptance (2026-12-26)
-
-Phase 04.2 is functionally accepted on dev for its source-based advisory Action scope. [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993) passed all 210 tests (195 product + 15 governance), the real disposable PostgreSQL adapter ALLOW/mismatch denial checks, protected executor regressions, and the actual GitHub composite offline-refusal assertion. [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) completed successfully; the maintainer confirmed the review was all clear. Both workflows evaluated technical revision `a1164df8d964dacf6cc8ff99ce7223d94d91495e`. No workflow rerun, production or Neon connection, package publication, or main integration. Full six-job compatibility, final integration and distribution gates remain mandatory. Phase 04.3 Claude Code cooperative hook is next and awaits maintainer authorization.
-
-## 04.3 implementation candidate and badge plan
-
-See [Claude Code preview](getting-started/claude-code.md). Native loopback HTTP hook with explicit operator token and read-only CLI check; exact typed tool mapping; ask on verified advisory ALLOW, deny otherwise, fail closed on handler failure; external MCP adapter not provided. Reuse existing CI/CodeQL and disposable local integration. The VS Code extension smoke has since been accepted for the tested denial/failure behavior; final compatibility remains pending. Phase 04.5 will include an institutional pre-alpha/status badge and a Uses NexoTarget adoption SVG with usage criteria and a link to the project; no claim of protection or certification. Phase 05 may add a dynamic Preflight passing badge bound to a real workflow result and explicit freshness/status criteria. All SVGs and mechanisms must be free and no public release is authorized.
-
-The optional client smoke uses temporary deny-only shell settings with a harmless echo; it does not install an MCP server or claim arbitrary shell coverage. Actual Claude client validation requires an already available free/subscription session, never a paid API call. The managed-only minimum version setting is not included in user settings.
-
-### Phase 04.3 — Routine validation (2026-12-26)
-
-On 2026-12-26 the initial [CI 52003108838](https://github.com/nexotiva/nexotarget/actions/runs/52003108838) failed due to a malformed test-source substitution; all 195 prior product tests passed. The fix retained every regression. [CI 52003200383](https://github.com/nexotiva/nexotarget/actions/runs/52003200383) passed at technical revision `2c9f6f1140760f96d870bb5ee995c04837a6eff5` on Ubuntu/Node 24: 209 product tests (14 new hook cases) and 15 governance tests, 224 total. Frozen installation, build, schemas and lockfile, dependency audit (no known vulnerabilities found), real disposable PostgreSQL hook ask/mismatch deny over loopback, Action binary/composite and protected executor/ledger regressions passed. [CodeQL 52003200452](https://github.com/nexotiva/nexotarget/actions/runs/52003200452) evaluates the same revision. At the time of this routine evidence capture, CodeQL conclusion, alert review and actual Claude Code client smoke were pending; see the subsequent acceptance record below. the external MCP adapter is not shipped and no live MCP operation, live Neon, full platform compatibility or production enforcement is claimed. No new external dependencies, additional workflow jobs, paid resources, main integration or publication.
-
-### Phase 04.3 — Functional acceptance (2026-12-26)
-
-Phase 04.3 is functionally accepted on dev for its cooperative hook scope (2026-12-26). [CI 52003200383](https://github.com/nexotiva/nexotarget/actions/runs/52003200383) passed 224 tests (209 product, including 14 hook regressions, plus 15 governance), the real disposable PostgreSQL loopback ask/mismatch-deny checks and existing Action/executor/ledger regressions. [CodeQL 52003200452](https://github.com/nexotiva/nexotarget/actions/runs/52003200452) completed successfully on the same technical revision `2c9f6f1140760f96d870bb5ee995c04837a6eff5`; the maintainer confirmed a clean alert review (private alert list not independently retrieved). Windows smoke evidence: the maintainer reported Claude Code CLI version 2.1.296 and used the VS Code extension in an isolated temporary workspace with the smoke settings copied to `.claude/settings.local.json`. The initial client setup did not load the hook and an early echo executed; after correcting the workspace configuration and reloading the extension, the hook was recognized. A screenshot confirmed a failed TCP connection to 127.0.0.1:47821 followed by native `PreToolUse:Bash` refusal with `onFailure` set to `block` and `ECONNREFUSED` while the server was unavailable. The maintainer subsequently confirmed `UNTRUSTED_TOOL` with the server active. This accepts the tested cooperative denial/failure behavior; it does not establish terminal-client acceptance, universal shell interception, live external MCP tool integration, production enforcement or independent proof of the extension's embedded runtime version. The external MCP adapter is not shipped. Final six-job compatibility, main integration and distribution gates remain mandatory. Phase 04.4 requires separate maintainer authorization. No new tests, resource provisioning, Neon lab execution, workflow reruns, or release.
-
-### Phase 04.4–04.5 — Consolidated MVP implementation candidate
-
-Maintainer authorized implementing the remainder of Phase 04 as one batch on dev, followed by consolidated validation. The CLI `run --execute` is an operator-only one-shot supervisor using an independently prepared absolute config snapshot, bounded canonical envelope and a fixed separate worker, with selected credentials and no shell/approval signing/retry. Missing worker result is UNCONFIRMED, distinct from worker INDETERMINATE. Existing executor and advisory contracts remain unchanged; 10 handoff/contract regressions and 2 DX/badge regressions added, actual CLI race/mismatch/forgery and reference worker replay registered in existing disposable PostgreSQL fixture. Quickstart, integration/reconciliation guides, current README and two official static informational SVG badges added. Dynamic badge and external distribution remain Phase 05. Final six-job CI, CodeQL review and maintainer smoke acceptance pending; no live Neon, paid resources, merge or publication.
-
-### Consolidated Phase 04 validation (2026-12-26)
-
-On 2026-12-26, the consolidated technical revision `9e900f50b1ab5feed913abbf58025ffa9850564a` passed the primary Ubuntu/Node 24 job in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685): 221 product tests (10 protected handoff + 2 DX additions) and 15 governance tests, 236 total; frozen install, build, generated schemas and lockfile, disposable PostgreSQL integration, actual Action refusal and dependency audit (no known vulnerabilities reported). The new protected CLI refused a wrong target and forged signature, two supervised workers raced one signed approval with exactly one commit, the reference worker refused replay, and independent administrator checks confirmed exactly one approved staging table and one durable ledger entry, with the alternate target unchanged. Existing Action, hook, executor and Git regressions passed. Ubuntu/Node 26 and Windows/Node 24 and 26 jobs also completed successfully. Both macOS jobs remained queued without executed steps at evidence capture; the six-job compatibility gate is not satisfied. [CodeQL 52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) completed successfully on the same revision; maintainer review of the actual alert view and final offline smoke are outstanding. No new live Neon operation, paid resource, workflow rerun, main integration or release. Keep the existing matrix run; do not repeat successful jobs or waive the macOS gate.
-
-### Maintainer final offline smoke (pending)
-
-Use the reviewed dev checkout in a clean PowerShell session, without loading any operator secrets or disposable-lab environment. Clear process-local `NEXOTARGET_PROTECTED_RUN`, `NEXOTARGET_DISPOSABLE_ONLY` and `NEXOTARGET_OPERATOR_CONFIG`; build the existing frozen checkout. Execute `node packages/cli/dist/bin.js --help`, `node packages/cli/dist/bin.js doctor --format json`, `node packages/cli/dist/bin.js demo --format json`, and `node packages/cli/dist/bin.js run --execute --format json`. Expect help to list run, Doctor to warn about missing configuration without a write, demo to remain synthetic, and run to return NOT_SUBMITTED / OPERATOR_OPT_IN_REQUIRED, operationExecuted=false and exit 2. Check the README badge and adoption guide. The reviewed 04.3 Claude smoke and 04.2 Action are not repeated; the new actual protected write is already exercised in disposable PostgreSQL CI. Review the latest CodeQL alerts and await complete macOS compatibility evidence before formal acceptance; no Neon lab rerun, paid resources or main merge.
-
-### Final compatibility matrix — complete (2026-12-26)
-
-On 2026-12-26, both previously queued macOS jobs in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) completed successfully on technical revision `9e900f50b1ab5feed913abbf58025ffa9850564a`: [macOS/Node 24](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804286294) and [macOS/Node 26](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804285956), each with all 9 test files and 221 product tests passing. The complete six-job Linux/macOS/Windows Node 24/26 matrix is now successful. The primary job additionally passed 15 governance tests and the disposable integration/audit checks already recorded. The intervening commit `6235ac5` changed only Markdown documentation; the validated technical tree remains unchanged. CodeQL execution also succeeded on that technical revision; maintainer alert review and final offline smoke remain pending. No rerun was needed, no new paid resource or main integration, and no release authorization.
+Expected: help lists run; Doctor reports missing config WARN and live SKIP; demo synthetic ALLOW/DENY without execution; run returns NOT_SUBMITTED / OPERATOR_OPT_IN_REQUIRED, operationExecuted false, exit 2. No database needed. Check the [latest CodeQL alerts](https://github.com/nexotiva/nexotarget/security/code-scanning) on dev. Record actual outcomes, not assumed acceptance.
