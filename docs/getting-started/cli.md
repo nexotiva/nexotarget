@@ -42,3 +42,7 @@ pnpm cli check --live --environment staging --resource lab-db --operation read_m
 ```
 
 No cloud credentials or live cloud calls are used by automated CLI tests; they use synthetic resolver ports. The existing PostgreSQL CI integration remains the real transport test. The completed Neon Phase 03 evidence is retained and is not reset or repeated. The protected run command remains reserved for a separate trusted integration in Phase 04.4. No arbitrary shell/SQL, telemetry, hosted service, public CLI distribution or release is authorized.
+
+## Validation evidence
+
+On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) passed on Ubuntu/Node 24 at technical revision `e22f67e5ec006efcc2f71d0c55bedd6fe5835469`: 182 product tests (including 18 CLI regressions) plus 14 policy tests, 196 total; frozen installation, generated schemas and lockfile consistency, disposable real PostgreSQL integration including protected execution/replay, Git fixture, and dependency audit (no known vulnerabilities found). [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) targets the same revision. The corresponding CodeQL analysis was initiated and still requires a successful conclusion and maintainer alert review. CLI live-mode tests use synthetic ports; no new live Neon CLI acceptance is claimed. Final compatibility and release gates are unchanged. No new cloud resources, workflow changes or manual reruns.

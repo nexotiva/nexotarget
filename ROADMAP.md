@@ -10,7 +10,7 @@ Upstream development uses `dev`; `main` receives validated changes through manda
 | 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
 | 02 | PostgreSQL and Neon evidence resolvers; Git context only | Live Neon and primary CI passed; CodeQL reviewed; final compatibility/integration pending |
 | 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Functional PostgreSQL and live Neon accepted on dev; 0 open CodeQL alerts confirmed by maintainer; final compatibility/integration pending |
-| 04 | Doctor-first CLI, GitHub Action, cooperative Claude Code hook and documentation | 04.1 private CLI candidate; validation pending |
+| 04 | Doctor-first CLI, GitHub Action, cooperative Claude Code hook and documentation | 04.1 private CLI candidate; routine CI passed; security review and acceptance pending |
 | 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
 | 07 | Stable SDK candidate, community adapters and external approval | Planned |
@@ -60,4 +60,8 @@ On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL
 
 Phase 04.1 scope clarified: `doctor`, `init`, `check`, offline `demo`, help/version; proposed `run` remains reserved for the narrow 04.4 operator handoff. See the [command scope and Doctor acceptance proposal](docs/phase-04-plan.md#cli-command-scope-and-doctor-first-onboarding). No merge or release authorized.
 
-04.1 private workspace CLI candidate: doctor, init, check, demo and help/version. Read-only live mode requires explicit trusted operator opt-in; run remains reserved for 04.4. See [CLI guide](docs/getting-started/cli.md). Routine CI and CodeQL pending; no release or merge.
+04.1 private workspace CLI candidate: doctor, init, check, demo and help/version. Read-only live mode requires explicit trusted operator opt-in; run remains reserved for 04.4. See [CLI guide](docs/getting-started/cli.md). Routine CI passed; latest CodeQL review is required; no release or merge.
+
+### Phase 04.1 — Routine validation (2026-12-26)
+
+On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) passed on Ubuntu/Node 24 at technical revision `e22f67e5ec006efcc2f71d0c55bedd6fe5835469`: 182 product tests (including 18 CLI regressions) plus 14 policy tests, 196 total; frozen installation, generated schemas and lockfile consistency, disposable real PostgreSQL integration including protected execution/replay, Git fixture, and dependency audit (no known vulnerabilities found). [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) targets the same revision. The corresponding CodeQL analysis was initiated and still requires a successful conclusion and maintainer alert review. CLI live-mode tests use synthetic ports; no new live Neon CLI acceptance is claimed. Final compatibility and release gates are unchanged. No new cloud resources, workflow changes or manual reruns.

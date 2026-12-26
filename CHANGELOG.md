@@ -65,4 +65,6 @@
 
 - Implement the Phase 04.1 private CLI candidate (Doctor, init, check, demo, help/version), offline default, opt-in read-only operator diagnostics, shared descriptor-bound config reader, 18 focused CLI regressions and English quickstart. Fresh CI/CodeQL pending; no new external dependency, schema change, workflow change or release.
 
+- Record successful Phase 04.1 routine CI with 196 tests and existing integration/security regressions; latest CodeQL review and CLI acceptance remain pending. See PROJECT_STATUS.md.
+
 No released versions.

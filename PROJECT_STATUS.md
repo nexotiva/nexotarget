@@ -1,12 +1,12 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 CLI development authorized; implementation pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate implemented; routine CI passed, security review and acceptance pending.
 
 | Area | Current status |
 |---|---|
 | Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
 | Compatibility | Historical six-job foundation evidence; final candidate Linux/macOS/Windows Node 24/26 matrix pending |
-| Latest routine CI | 178 tests passed (164 product + 14 policy), commit `7f9f79b` |
+| Latest routine CI | 196 tests passed (182 product + 14 policy), commit `e22f67e` |
 | Branch protections and integration gate | Active and verified |
 | DCO | Implemented and unit-tested; genuine contribution PR pending |
 | OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1 private CLI candidate implemented; CI/CodeQL and maintainer review pending |
+| Phase 04 | 04.1 private CLI candidate; routine CI passed; CodeQL review and acceptance pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -127,4 +127,8 @@ The maintainer authorized CLI development and raised the omitted Doctor command.
 
 ### Phase 04.1 — CLI candidate
 
-Implemented a private workspace-local TypeScript CLI candidate: Doctor-first offline diagnostics, exclusive non-secret init, advisory check through the SDK, synthetic demo, help/version and opt-in operator-controlled read-only live diagnostics. The CLI shares the existing descriptor-bound config reader with the reference worker (the existing security regressions are retained). No arbitrary execution, signing, cloud provisioning, new external dependency or workflow change. The 18 new CLI regression cases use offline synthetic ports; fresh routine CI and CodeQL are pending. Final compatibility and distribution remain gated. See [CLI preview](docs/getting-started/cli.md).
+Implemented a private workspace-local TypeScript CLI candidate: Doctor-first offline diagnostics, exclusive non-secret init, advisory check through the SDK, synthetic demo, help/version and opt-in operator-controlled read-only live diagnostics. The CLI shares the existing descriptor-bound config reader with the reference worker (the existing security regressions are retained). No arbitrary execution, signing, cloud provisioning, new external dependency or workflow change. The 18 new CLI regression cases use offline synthetic ports; routine CI passed; latest CodeQL review is required. Final compatibility and distribution remain gated. See [CLI preview](docs/getting-started/cli.md).
+
+### Phase 04.1 — Routine validation (2026-12-26)
+
+On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) passed on Ubuntu/Node 24 at technical revision `e22f67e5ec006efcc2f71d0c55bedd6fe5835469`: 182 product tests (including 18 CLI regressions) plus 14 policy tests, 196 total; frozen installation, generated schemas and lockfile consistency, disposable real PostgreSQL integration including protected execution/replay, Git fixture, and dependency audit (no known vulnerabilities found). [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) targets the same revision. The corresponding CodeQL analysis was initiated and still requires a successful conclusion and maintainer alert review. CLI live-mode tests use synthetic ports; no new live Neon CLI acceptance is claimed. Final compatibility and release gates are unchanged. No new cloud resources, workflow changes or manual reruns.
