@@ -8,7 +8,8 @@ Scope: foundation and recognition, not a production release. Passing awarded, of
 - [x] Validate remediation regression tests and fresh CodeQL execution on dev.
 - [x] Maintainer confirmed 0 open and 1 closed CodeQL alert on dev; connector cannot independently inspect the closure reason.
 - [x] Record point-in-time Scorecard result (6.4/10 on preceding main); no mandatory numerical threshold.
-- [ ] Merge verified candidate through dev-to-main PR, then observe live integration-gate on a documentation-only PR. Add required check to Protect main using GitHub Actions source; verify ruleset. Keep normal direct dev pushes; DCO is PR verification and direct commits are a personal policy.
+- [x] Merge verified candidate through dev-to-main PR #6.
+- [ ] Observe live integration-gate on this documentation-only PR. Add required check to Protect main using GitHub Actions source; verify ruleset. Keep normal direct dev pushes; DCO is PR verification and direct commits are a personal policy.
 - [ ] Confirm Baseline AC-02.01 and remaining worksheet evidence; submit in the authenticated project form if permitted. Additional badge award is not required to start Phase 02.
 - [ ] Reconcile private founder documents v0.2 outside the public repository; do not expose them.
 - [ ] Maintainer approval of [Phase 02 specification](phase-02-specification.md).
@@ -22,3 +23,5 @@ Remediation candidate: remove filesystem event reads; accept only the three even
 Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) succeeded at `954f9edb870ce6734dc57999602e13fad065a51a` on Ubuntu/Node 24. The log confirms 80 product tests, 14 policy tests, frozen dependency install, schema consistency and no known dependency vulnerabilities. [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) succeeded and uploaded SARIF for that exact revision. The earlier six-platform matrix remains evidence for the unchanged product and dependency tree. The connector cannot access the private alert list; the maintainer subsequently confirmed 0 open and 1 closed on dev. No additional badge or release is claimed.
 
 On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement remain separate acceptance steps.
+
+Bootstrap PR [#6](https://github.com/nexotiva/nexotarget/pull/6) merged the validated Phase 01.2 candidate into main at `36851f2f0fdb6e2601ca91a7838da69ed72ed03c`. This documentation-only follow-up synchronizes dev with that merge and exercises the trusted-base integration-gate without repeating product CI. The live result and required-check ruleset activation must be verified separately.
