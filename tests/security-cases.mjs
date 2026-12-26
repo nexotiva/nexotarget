@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {check} from '@nexotiva/nexotarget-sdk';
+import {Result} from '@nexotiva/nexotarget-schemas';
+import {fixture} from './fixtures.mjs';
+import {runDemo} from '../examples/wrong-database.mjs';
+
+function assertDenied(out, expectedReason) {
+  assert.equal(Result.safeParse(out).success,true);
+  assert.equal(out.decision,'DENY');
+  if(expectedReason) assert.equal(out.reasonCode,expectedReason);
+  assert.equal(out.enforcement,false);
+  assert.equal(out.executionPermitted,false);
+  assert.equal(out.operationExecuted,false);
+}
+export function registerSecurityCases(test) {
+  test('synthetic public example exercises both intended and wrong destination',()=>{
+    const out=runDemo(); assert.equal(out.matching.decision,'ALLOW');
+    assertDenied(out.mismatch,'TARGET_MISMATCH');
+  });
+  test('deterministic input mutation rejects malformed request fields',()=>{
+    const f=fixture();
+    const invalid=[null,true,false,0,-1,[],{},'',' '.repeat(129)];
+    for(const value of invalid) assertDenied(check(value,f.context),'INVALID_REQUEST');
+    for(const field of ['schemaVersion','environment','mode','resource','operation','artifactDigest']) {
+      for(const value of [null,[],{},true,' '.repeat(129)]) {
+        assertDenied(check({...f.request,[field]:value},f.context),'INVALID_REQUEST');
+      }
+    }
+  });
+  test('identity component mutations cannot authorize the wrong resource',()=>{
+    for(const field of ['authorityId','resourceId','endpointId','databaseId','provider']) {
+      const f=fixture();
+      f.context.evidence.identity[field]=field==='provider'?'neon':'different-id';
+      assertDenied(check(f.request,f.context),'TARGET_UNVERIFIED');
+    }
+  });
+  test('time validity boundaries fail closed',()=>{
+    for(const [field,value] of [['issuedAtMs',1001],['expiresAtMs',1000],['expiresAtMs',899]]) {
+      const f=fixture();f.context.evidence[field]=value;
+      assertDenied(check(f.request,f.context),'EVIDENCE_EXPIRED');
+    }
+    for(const [field,value] of [['notBeforeMs',1001],['expiresAtMs',1000],['expiresAtMs',499]]) {
+      const f=fixture();f.context.grant[field]=value;
+      assertDenied(check(f.request,f.context),'SCOPE_MISMATCH');
+    }
+  });
+  test('throwing input accessors do not leak exceptions or permit execution',()=>{
+    const f=fixture(), poison={...f.request};
+    Object.defineProperty(poison,'resource',{enumerable:true,get(){throw Error('synthetic-private-canary');}});
+    const out=check(poison,f.context);assertDenied(out,'INVALID_TRUSTED_CONTEXT');
+    assert.ok(!JSON.stringify(out).includes('synthetic-private-canary'));
+  });
+  test('deny remains advisory regardless of mode and missing evidence',()=>{
+    for(const mode of ['observe','enforce']) for(const state of ['unverified','unavailable','conflict']) {
+      const f=fixture();f.request.mode=mode;f.context.evidence={state};
+      const out=check(f.request,f.context);assertDenied(out);
+      assert.equal(out.exitCode,state==='unverified'?(mode==='observe'?0:1):2);
+    }
+  });
+}

@@ -30,3 +30,13 @@ Use the reviewed pnpm lockfile and frozen installs for every CI job. Keep genera
 ## D01-04 — Foundation validation and recognition preparation
 
 The technical foundation passed the frozen-lockfile compatibility matrix in CI run 51892118343 at `5bb424edcac0c32d153fde0bf1f681fc4bf8f544`. Subsequent documentation-only updates may reuse this evidence after comparing the exact diff. Integrate the foundation through the authorized dev-to-main PR, not as a package or product release. Begin Phase 01.1 with a documented evidence inventory; repository administration and private founder-document revisions remain outstanding. No security certification or external approval is implied.
+
+## D01-05 — Compliance evidence without redundant jobs
+
+Retain Vitest for routine checks. For a coverage run use the same registered tests in the native Node test runner instead of Vitest on that job; no extra dependency or duplicate suite. CodeQL scans relevant dev changes on one standard Linux runner; do not duplicate scans on main merges. New public docs distinguish the advisory foundation from future production release. OpenSSF project 18723 is registered; only the maintainer may attest knowledge or edit authenticated assessment answers. Repository protection verified; status-check enforcement and DCO remain tracked.
+
+## Phase 01.1 validation evidence
+
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
+
+Reuse this evidence only for an unchanged executable/configuration tree after a documentation-only diff review. Do not treat CodeQL job success as evidence of no alerts.

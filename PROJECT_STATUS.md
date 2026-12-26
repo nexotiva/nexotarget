@@ -1,6 +1,6 @@
 # Project status
 
-Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 recognition preparation is next. Administrative controls and formal founder-document revisions are tracked separately.
+Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 recognition preparation in progress. Administrative controls and formal founder-document revisions are tracked separately.
 
 - [x] Initial pure decision engine.
 - [x] Zod contracts and JSON Schema generation source.
@@ -10,7 +10,8 @@ Phase 00 scope approved. Phase 01 technical foundation validated; Phase 01.1 rec
 - [x] Review and commit the generated pnpm lockfile and request/result schemas; require frozen installs.
 - [x] Final frozen-lockfile CI passed all six Node/OS jobs. Schema drift check and dependency audit passed on the primary runner.
 - [x] Final dependency audit reported no known vulnerabilities at validation time.
-- [ ] Configure branch protection, private vulnerability reporting and DCO enforcement; verify owner MFA separately.
+- [x] Protect main active, verified ruleset 30539007; retired feature branch removed.
+- [ ] Confirm private vulnerability reporting, Dependabot and MFA configuration with maintainer; enforce CI status and DCO after workflow review.
 - [ ] Reconcile approved changes into private founder-document revision v0.2 (do not publish internal documents).
 - [ ] Validate name/npm namespace and formal trademark clearance before distribution.
 - [ ] Implement authenticated resolvers and executor, integration tests and real evidence.
@@ -21,3 +22,8 @@ No packages or releases have been published. No database operations, production 
 ## CI efficiency and dependency remediation
 
 The initial dev audit reported five advisories (three moderate, two critical in the Vitest 3 transitive dependency tinypool). The test runner has been updated to Vitest 5.1.2, whose worker pool no longer uses tinypool. Dev CI run 51891740942 passed 74/74 tests and reported no known vulnerabilities using Vitest 5.1.2. The reviewed lockfile contains no tinypool dependency. Generated files were recovered with matching SHA-256 digests. Final [CI run 51892118343](https://github.com/nexotiva/nexotarget/actions/runs/51892118343) on commit `5bb424edcac0c32d153fde0bf1f681fc4bf8f544` completed successfully: all six jobs passed, and the Ubuntu/24 log confirms 74/74 tests, schema consistency and no known vulnerabilities. The following documentation-only milestone commit does not change the validated code or workflow.
+
+
+## Phase 01.1 — Compliance work
+
+OpenSSF project 18723 registered; form not edited by the automation. Added user quickstart, internal API reference, release policy, secure-development guide, private reporting instructions, synthetic demo, input-mutation tests, coverage harness and advanced CodeQL. Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change. On 2026-12-26, the maintainer reported zero open CodeQL alerts after filtering to the analyzed dev branch. This is maintainer-confirmed evidence, not an independent API verification; the connector cannot read the alert list. The result applies to the analyzed revision and is not a guarantee of absence of vulnerabilities. Secret Protection and Push protection were shown enabled in the maintainer screenshot; private-reporting and malware/dependency settings require final confirmation. Dependabot version update run 51892495721 was blocked by its 3-day release-age rule for Vite 8.4.6; do not bypass the cooldown or change validated dependencies merely to clear the job. No release or credential use.

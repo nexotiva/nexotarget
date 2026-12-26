@@ -4,7 +4,7 @@ Upstream development uses `dev`; `main` receives validated milestones only. The 
 
 - Phase 00: foundation and scope approved; npm namespace and trademark checks remain open.
 - Phase 01: governance, contracts, decision engine, CI and reviewed dependency lockfile; technical validation complete (six compatibility jobs passed).
-- Phase 01.1: OpenSSF recognition preparation: criteria-by-criteria evidence, repository administrative controls, initial Scorecard assessment and Best Practices registration. No badge claimed; do not delay the functional MVP merely to optimize scores.
+- Phase 01.1: OpenSSF recognition preparation: criteria-by-criteria evidence, repository administrative controls, initial Scorecard assessment and Best Practices registration. Quickstart, API reference, release policy, secure-development guide, coverage and CodeQL executed successfully; maintainer reported zero open alerts; assessment submission pending; OpenSSF project 18723 registered. No badge claimed; do not delay the functional MVP merely to optimize scores.
 - Phase 02: PostgreSQL and Neon evidence resolvers; Git context only.
 - Phase 03: isolated typed executor; same-session revalidation and two disposable database demonstration.
 - Phase 04: CLI, GitHub Action, cooperative Claude Code hook, documentation.

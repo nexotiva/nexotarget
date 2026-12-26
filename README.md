@@ -28,10 +28,17 @@ Development takes place on `dev`; validated changes enter `main` by pull request
 
 Generated [request](packages/schemas/json-schema/request.schema.json) and [result](packages/schemas/json-schema/result.schema.json) schemas are available for tooling; they do not grant execution authority.
 
-See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md) [security policy](SECURITY.md) and [open source recognition plan](docs/security/recognition.md).
+Start with the [quickstart and synthetic demo](docs/getting-started/quickstart.md), [API and reason codes](docs/architecture/api.md) and [release policy](docs/release-policy.md). To report bugs or request improvements, use [GitHub Issues](https://github.com/nexotiva/nexotarget/issues/new/choose); see SECURITY.md for private reports.
+
+See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [open source recognition plan](docs/security/recognition.md).
 
 Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).
 
 ### CI policy
 
 Routine code changes run one Linux / Node 24 validation. The `dev` push is the single source of CI for upstream changes; PRs into `main` and pushes to `main` do not duplicate the same suite. External PRs into `dev` receive their own validation. Markdown-only changes do not trigger the suite. Full Node 24/26 and Linux/macOS/Windows coverage is required at milestones, runtime or dependency changes, and before the first foundation merge; request it with `[ci full]` in a trusted `dev` commit or the manual compatibility input when available. See [CI policy](docs/architecture/ci.md).
+
+
+Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
+
+Security analysis: CodeQL is configured on relevant dev source changes and on demand. Run `pnpm demo` after the build for an offline synthetic example. To measure coverage use `pnpm build` then `pnpm test:coverage` instead of rerunning the same suite. OpenSSF registration: [project 18723](https://www.bestpractices.dev/en/projects/18723), assessment in progress; no Passing badge is claimed. See [criteria evidence](docs/security/openssf-passing.md).
