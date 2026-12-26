@@ -12,3 +12,5 @@ import {registerResolverCases} from './resolver-cases.mjs';
 registerResolverCases(test);
 import {registerCliCases} from './cli-cases.mjs';
 registerCliCases(test);
+import {registerActionCases} from './action-cases.mjs';
+registerActionCases(test);

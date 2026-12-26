@@ -69,4 +69,6 @@
 
 - Record successful Phase 04.1 Windows offline Doctor (human and JSON) and demo smoke tests, maintainer-confirmed zero open CodeQL alerts, and private CLI functional acceptance on dev. Phase 04.2 authorization and final integration gates remain pending. Documentation only; no CI rerun.
 
+- Implement Phase 04.2 source-based composite advisory Action candidate, protected hosted runner guard, forced enforce CLI check and canonical output file handling. Add 13 focused regressions, real disposable local PostgreSQL binary checks and an expected-refusal composite smoke test in the existing primary CI job. Document pinned source build before secrets; no new dependency, schema change, package publication or release. Routine CI and CodeQL pending.
+
 No released versions.

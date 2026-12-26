@@ -11,3 +11,5 @@ Avoid duplicate Actions runs. Batch related code and docs into a single dev comm
 Phase 03 development is authorized on dev with the macOS validation gap documented; preserve the full final integration gate and R$0 budget. Do not claim macOS support, weaken gates, merge or publish before all required evidence and maintainer authorization. No cloud writes in CI; use disposable local fixtures only.
 
 Phase 04.1 private CLI development is authorized. Doctor defaults offline; check remains advisory; live opt-in and configuration are controlled by an independent operator, restricted to registered disposable non-production probe targets. No run command, automatic grant, secret discovery or external distribution. Preserve existing security/compatibility gates.
+
+Phase 04.2 source-based advisory GitHub Action development authorized. Build pinned reviewed source without secrets before preflight; protected trusted hosted job only; reject PR/indirect/unprotected contexts. Force enforce-mode CLI check; no observe-mode or synthetic success gate, no writer credential, no execution. Preserve final six-job gate and no distribution without approval.

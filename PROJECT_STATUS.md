@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 authorization pending.
+As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 implementation is authorized by the maintainer's request to complete the next stage; Phase 02 functional evidence recorded, macOS integration gate pending. Phase 03 functional acceptance complete on dev (disposable PostgreSQL and Neon); protected-executor candidate is pre-alpha. Phase 04.1 private CLI candidate functionally accepted on dev; Phase 04.2 authorized and source-based Action candidate implemented, validation pending.
 
 | Area | Current status |
 |---|---|
@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1 functionally accepted; 196 tests passed; maintainer confirmed 0 open CodeQL alerts; 04.2 authorization pending |
+| Phase 04 | 04.1 accepted; 04.2 Action candidate implemented, routine CI and security review pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -136,3 +136,7 @@ On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/ru
 ### Phase 04.1 — Functional acceptance (2026-12-26)
 
 On 2026-12-26 the maintainer reported a successful Windows PowerShell smoke test of `pnpm cli doctor`, `pnpm cli doctor --format json` and `pnpm cli demo`. Doctor reported runtime PASS, missing configuration WARN and seven prerequisite/live checks SKIP; both output formats returned exit code 0 and no operation executed. The synthetic demo returned ALLOW/POLICY_MATCH for staging and DENY/TARGET_MISMATCH for the wrong destination, explicitly without real resources, credentials or execution. These results match the documented offline behavior. The maintainer also confirmed zero open alerts after [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811), whose successful conclusion was verified through GitHub. Combined with [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) (196 tests), this accepts Phase 04.1 for its private workspace-local scope. The Windows smoke test is maintainer-reported; it does not establish full Windows compatibility, real CLI Neon connectivity, or production readiness. CLI live-mode regression tests remain synthetic; the completed Phase 03 Neon lab is not repeated. The mandatory final six-job compatibility matrix, main integration and distribution gates remain unchanged. Phase 04.2 GitHub Action development is next, awaiting separate maintainer authorization.
+
+### Phase 04.2 — GitHub Action candidate
+
+The maintainer authorized 04.2. Implemented a source-based composite advisory preflight, using the existing private CLI and canonical Result v1. Trusted protected push/manual dispatch on GitHub-hosted runners only; no PR, unprotected, production or self-hosted route. Strict enforce-mode gate, safe output file serialization, no arbitrary execution or new dependency. A reviewed SHA source checkout and frozen build precede secret-bearing checks. The 13 adapter regressions and real disposable PostgreSQL binary checks are registered in existing CI, plus one primary dev push/manual composite refusal smoke test (no extra job). Routine CI and CodeQL results pending. No Marketplace or package release, merge or final compatibility claim. See [Action preview](docs/getting-started/github-action.md).

@@ -1,0 +1,68 @@
+name: NexoTarget Advisory Preflight
+description: Verify an independently registered disposable database destination before a workflow proceeds.
+inputs:
+  environment:
+    description: Expected environment (development or staging).
+    required: true
+  resource:
+    description: Logical resource identifier in the independently supplied policy.
+    required: true
+  operation:
+    description: read_metadata or apply_reviewed_migration (advisory only).
+    required: true
+  artifact-digest:
+    description: Reviewed artifact SHA-256, required only for apply_reviewed_migration.
+    required: false
+    default: ''
+  live:
+    description: Explicitly enable the read-only probe; offline checks cannot allow.
+    required: false
+    default: 'false'
+outputs:
+  action-code:
+    description: Action adapter status (CHECK_RESULT, UNTRUSTED_WORKFLOW, INVALID_INPUT, INVALID_CHECK_RESULT).
+    value: ${{ steps.preflight.outputs.action-code }}
+  decision:
+    description: Canonical advisory decision.
+    value: ${{ steps.preflight.outputs.decision }}
+  reason-code:
+    description: Canonical advisory reason code.
+    value: ${{ steps.preflight.outputs.reason-code }}
+  expected-environment:
+    description: Expected environment or empty if unknown.
+    value: ${{ steps.preflight.outputs.expected-environment }}
+  resolved-environment:
+    description: Verified environment or empty if unknown.
+    value: ${{ steps.preflight.outputs.resolved-environment }}
+  exit-code:
+    description: 0 advisory ALLOW, 1 refusal, 2 error.
+    value: ${{ steps.preflight.outputs.exit-code }}
+  protection-level:
+    description: verification (not protected execution).
+    value: ${{ steps.preflight.outputs.protection-level }}
+  enforcement:
+    description: Always false; this is not an execution boundary.
+    value: ${{ steps.preflight.outputs.enforcement }}
+  execution-permitted:
+    description: Always false; no execution permission is issued.
+    value: ${{ steps.preflight.outputs.execution-permitted }}
+  operation-executed:
+    description: Always false; no operation is performed.
+    value: ${{ steps.preflight.outputs.operation-executed }}
+  result-json:
+    description: Canonical Result v1 JSON; no secrets or arbitrary input.
+    value: ${{ steps.preflight.outputs.result-json }}
+runs:
+  using: composite
+  steps:
+    - name: Advisory target preflight
+      id: preflight
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        NX_ACTION_ENVIRONMENT: ${{ inputs.environment }}
+        NX_ACTION_RESOURCE: ${{ inputs.resource }}
+        NX_ACTION_OPERATION: ${{ inputs.operation }}
+        NX_ACTION_ARTIFACT_DIGEST: ${{ inputs.artifact-digest }}
+        NX_ACTION_LIVE: ${{ inputs.live }}
+      run: node packages/cli/dist/action-bin.js

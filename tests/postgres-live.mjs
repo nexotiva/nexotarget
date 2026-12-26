@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {execFileSync,spawn} from 'node:child_process';
-import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved,readGitContext} from '@nexotiva/nexotarget-sdk';
+import {execFileSync,spawn,spawnSync} from 'node:child_process';
+import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved,readGitContext,policyDigest} from '@nexotiva/nexotarget-sdk';
 import {fixture} from './fixtures.mjs';
 import {executionFixture} from './executor-fixtures.mjs';
-import {ExecutionResult} from '@nexotiva/nexotarget-schemas';
+import {ExecutionResult,Result} from '@nexotiva/nexotarget-schemas';
 
 function required(key){const value=process.env[key];if(!value)throw Error('Missing disposable fixture setting');return value;}
 function target(prefix,handle,port){return {provider:'postgresql',handle,host:'127.0.0.1',port,database:'fixture_app',role:'nexotarget_probe',databaseOid:required(prefix+'_OID'),caFile:required(prefix+'_CA'),caSha256:required(prefix+'_DIGEST'),authorityId:'ci-disposable',endpointId:'endpoint-'+handle,systemIdentifier:required(prefix+'_SYSTEM')};}
@@ -36,6 +36,40 @@ assert.equal(match.decision,'ALLOW');assert.equal(match.executionPermitted,false
 const mismatch=await checkResolved(f.request,ctx,resolver,'other');
 assert.equal(mismatch.reasonCode,'TARGET_MISMATCH');assert.equal(mismatch.resolvedEnvironment,'production');assert.equal(mismatch.operationExecuted,false);
 console.log('Real PostgreSQL: matching identity and wrong-target denial passed (advisory only)');
+
+
+// Phase 04.2: same isolated local probe clusters, no cloud or real GitHub secrets.
+// Exercise the actual Action binary with an explicit synthetic runner context,
+// separate protected config files and fresh independent fixture grants.
+const actionDir=await mkdtemp(join(tmpdir(),'nexotarget-action-live-'));
+try{
+  const principalId='fixture-action-operator';
+  const content={state:'trusted',maxEvidenceAgeMs:30000,
+    inventory:[{environment:'staging',resource:'db',identity:canonicalIdentity(a)},{environment:'development',resource:'db',identity:canonicalIdentity(b)}],
+    denyOperations:[],approvalOperations:[]};
+  const policy={...content,revisionDigest:policyDigest(content)};
+  const registrations=[{...a,passwordEnv:'NEXOTARGET_STAGE_PASSWORD'},{...b,passwordEnv:'NEXOTARGET_OTHER_PASSWORD'}];
+  for(const [actualHandle,decision,reason,exit] of [['stage','ALLOW','POLICY_MATCH',0],['other','DENY','TARGET_MISMATCH',1]]){
+    const path=join(actionDir,actualHandle+'.json'),out=join(actionDir,actualHandle+'.out'),now=Date.now();
+    const grant={principalId,environment:'staging',resource:'db',operation:'read_metadata',policyRevisionDigest:policy.revisionDigest,
+      targetIdentity:canonicalIdentity(a),notBeforeMs:now-1000,expiresAtMs:now+60000};
+    await writeFile(path,JSON.stringify({schemaVersion:1,principalId,policy,grant,actualHandle,registrations}),{mode:0o600,flag:'wx'});
+    await writeFile(out,'',{mode:0o600,flag:'wx'});
+    const child=spawnSync(process.execPath,[resolve('packages/cli/dist/action-bin.js')],{shell:false,encoding:'utf8',timeout:40000,
+      env:{GITHUB_ACTIONS:'true',RUNNER_ENVIRONMENT:'github-hosted',GITHUB_EVENT_NAME:'push',GITHUB_REF_TYPE:'branch',
+        GITHUB_REF_PROTECTED:'true',GITHUB_REF:'refs/heads/fixture',GITHUB_OUTPUT:out,
+        NX_ACTION_ENVIRONMENT:'staging',NX_ACTION_RESOURCE:'db',NX_ACTION_OPERATION:'read_metadata',NX_ACTION_LIVE:'true',
+        NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_OPERATOR_CONFIG:path,
+        NEXOTARGET_STAGE_PASSWORD:required('NX_STAGE_PASSWORD'),NEXOTARGET_OTHER_PASSWORD:required('NX_OTHER_PASSWORD')}});
+    assert.equal(child.status,exit);assert.equal(child.stderr,'');
+    const lines=(await readFile(out,'utf8')).trimEnd().split('\n');
+    const outputs=Object.fromEntries(lines.map(line=>{const i=line.indexOf('=');return [line.slice(0,i),line.slice(i+1)];}));
+    const r=Result.parse(JSON.parse(outputs['result-json']));
+    assert.equal(outputs['action-code'],'CHECK_RESULT');assert.equal(r.decision,decision);assert.equal(r.reasonCode,reason);
+    assert.equal(r.executionPermitted,false);assert.equal(r.operationExecuted,false);assert.equal(r.exitCode,exit);
+  }
+  console.log('Action binary: actual disposable PostgreSQL ALLOW and wrong-target DENY, advisory flags and output file confirmed');
+}finally{await rm(actionDir,{recursive:true,force:true});}
 
 // Phase 03: separate least-privileged writer. Test signer is ephemeral and
 // only exists in this disposable fixture, never in the SDK.

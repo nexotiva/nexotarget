@@ -84,6 +84,41 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         shell: bash
         run: pnpm test:postgres-fixtures
+      - name: Composite Action offline refusal (expected failure test)
+        id: action_offline
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24 && github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./
+        continue-on-error: true
+        env:
+          NEXOTARGET_OPERATOR_CONFIG: ''
+        with:
+          environment: staging
+          resource: fixture
+          operation: read_metadata
+          live: 'false'
+      - name: Assert composite Action refusal and outputs
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24 && github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.action_offline.outcome }}
+          ACTION_CODE: ${{ steps.action_offline.outputs.action-code }}
+          DECISION: ${{ steps.action_offline.outputs.decision }}
+          REASON: ${{ steps.action_offline.outputs.reason-code }}
+          EXIT_CODE: ${{ steps.action_offline.outputs.exit-code }}
+          PROTECTION: ${{ steps.action_offline.outputs.protection-level }}
+          ENFORCEMENT: ${{ steps.action_offline.outputs.enforcement }}
+          PERMITTED: ${{ steps.action_offline.outputs.execution-permitted }}
+          EXECUTED: ${{ steps.action_offline.outputs.operation-executed }}
+        run: |
+          test "$OUTCOME" = failure
+          test "$ACTION_CODE" = CHECK_RESULT
+          test "$DECISION" = DENY
+          test "$REASON" = INVALID_TRUSTED_CONTEXT
+          test "$EXIT_CODE" = 2
+          test "$PROTECTION" = verification
+          test "$ENFORCEMENT" = false
+          test "$PERMITTED" = false
+          test "$EXECUTED" = false
       - name: Dependency audit
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: pnpm audit --audit-level high

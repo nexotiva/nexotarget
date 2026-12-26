@@ -1,4 +1,4 @@
-# Phase 04 — MVP implementation plan (04.1 authorized)
+# Phase 04 — MVP implementation plan (04.2 authorized)
 
 ## Objective and entry gate
 
@@ -50,7 +50,7 @@ Use only dev and main. Batch each coherent technical change with README, status,
 
 The CLI is reproducible from a frozen checkout; supported integrations correctly preserve decisions and security boundaries; negative tests and secret-redaction checks pass; dependency audit and maintainer CodeQL review are recorded; the exact final technical tree passes mandatory compatibility; README and examples explain what is and is not protected. External pilots, approved alpha release, package distribution, namespace/trademark clearance and remaining recognition tasks belong to their existing governance and Phase 05 gates. Vercel, MCP, general migration execution and stable SDK interfaces are out of scope. No production readiness or release is implied.
 
-Status: Phase 04.1 private CLI candidate functionally accepted on dev (196 tests, zero open CodeQL alerts confirmed by maintainer, Windows offline smoke test passed). Phase 04.2 authorization pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.
+Status: Phase 04.1 private CLI candidate functionally accepted on dev (196 tests, zero open CodeQL alerts confirmed by maintainer, Windows offline smoke test passed). Phase 04.2 authorized and candidate implemented; validation pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.
 
 ## 04.1 validation evidence
 
@@ -59,3 +59,7 @@ On 2026-12-26 [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/ru
 ### Phase 04.1 — Functional acceptance (2026-12-26)
 
 On 2026-12-26 the maintainer reported a successful Windows PowerShell smoke test of `pnpm cli doctor`, `pnpm cli doctor --format json` and `pnpm cli demo`. Doctor reported runtime PASS, missing configuration WARN and seven prerequisite/live checks SKIP; both output formats returned exit code 0 and no operation executed. The synthetic demo returned ALLOW/POLICY_MATCH for staging and DENY/TARGET_MISMATCH for the wrong destination, explicitly without real resources, credentials or execution. These results match the documented offline behavior. The maintainer also confirmed zero open alerts after [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811), whose successful conclusion was verified through GitHub. Combined with [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819) (196 tests), this accepts Phase 04.1 for its private workspace-local scope. The Windows smoke test is maintainer-reported; it does not establish full Windows compatibility, real CLI Neon connectivity, or production readiness. CLI live-mode regression tests remain synthetic; the completed Phase 03 Neon lab is not repeated. The mandatory final six-job compatibility matrix, main integration and distribution gates remain unchanged. Phase 04.2 GitHub Action development is next, awaiting separate maintainer authorization.
+
+## 04.2 implementation candidate
+
+Source-based composite Action from a pinned reviewed checkout; caller builds without secrets before preflight. Strict protected hosted runner context and enforce-only canonical CLI check, safe GITHUB_OUTPUT fields, no execution permission. Tests are registered in the existing routine suite and local PostgreSQL integration; the existing primary dev push/manual job exercises actual composite offline refusal. See [Action preview](getting-started/github-action.md). The CI workflow change requires final six-job evidence before main integration; no separate workflow/job or paid service. Latest routine CI and CodeQL review pending. Later stages require maintainer authorization.
