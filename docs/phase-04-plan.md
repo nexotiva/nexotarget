@@ -2,7 +2,7 @@
 
 ## Objective and entry gate
 
-Make NexoTarget usable by developers, automation and cooperative coding agents without expanding the protected execution boundary. Phase 03 functional acceptance on disposable PostgreSQL and Neon is recorded in [the specification](phase-03-specification.md#phase-03--live-neon-functional-acceptance-2026-12-26). Before starting implementation, obtain maintainer approval and review the latest dev CodeQL alerts ([CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976)); remediate any findings before advancing. The historical macOS gap is not a waiver: full compatibility on the final integration tree and explicit authorization are required for main integration and distribution.
+Make NexoTarget usable by developers, automation and cooperative coding agents without expanding the protected execution boundary. Phase 03 functional acceptance on disposable PostgreSQL and Neon is recorded in [the specification](phase-03-specification.md#phase-03--live-neon-functional-acceptance-2026-12-26). The maintainer confirmed zero open alerts following the latest dev analysis ([CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976)) on 2026-12-26. Phase 04 implementation still requires maintainer approval; review and remediate any new findings before advancing. The historical macOS gap is not a waiver: full compatibility on the final integration tree and explicit authorization are required for main integration and distribution.
 
 ## Primary developer journey
 
