@@ -50,4 +50,4 @@ Use only dev and main. Batch each coherent technical change with README, status,
 
 The CLI is reproducible from a frozen checkout; supported integrations correctly preserve decisions and security boundaries; negative tests and secret-redaction checks pass; dependency audit and maintainer CodeQL review are recorded; the exact final technical tree passes mandatory compatibility; README and examples explain what is and is not protected. External pilots, approved alpha release, package distribution, namespace/trademark clearance and remaining recognition tasks belong to their existing governance and Phase 05 gates. Vercel, MCP, general migration execution and stable SDK interfaces are out of scope. No production readiness or release is implied.
 
-Status: Phase 04.1 development authorized by the maintainer; command design proposed, not implemented. Later stages, main integration and release remain subject to separate authorization.
+Status: Phase 04.1 private CLI candidate implemented; routine CI/CodeQL and maintainer review pending. See [CLI preview](getting-started/cli.md). Later stages, main integration and release remain subject to separate authorization.

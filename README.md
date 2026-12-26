@@ -113,3 +113,7 @@ On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL
 ### Phase 04.1 — Doctor-first CLI scope
 
 The maintainer authorized CLI development on dev. The proposed MVP restores `init`, `doctor`, `check` and the later narrowly protected `run` command. Doctor is an offline-first, read-only diagnostic with no credentials or network required for default use; explicitly opted-in live checks must reuse existing trusted read-only resolver boundaries. See [Phase 04 plan](docs/phase-04-plan.md). No CLI implementation or distribution is claimed.
+
+### Phase 04.1 — CLI candidate
+
+Implemented a private workspace-local TypeScript CLI candidate: Doctor-first offline diagnostics, exclusive non-secret init, advisory check through the SDK, synthetic demo, help/version and opt-in operator-controlled read-only live diagnostics. The CLI shares the existing descriptor-bound config reader with the reference worker (the existing security regressions are retained). No arbitrary execution, signing, cloud provisioning, new external dependency or workflow change. The 18 new CLI regression cases use offline synthetic ports; fresh routine CI and CodeQL are pending. Final compatibility and distribution remain gated. See [CLI preview](docs/getting-started/cli.md).

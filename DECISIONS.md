@@ -130,3 +130,7 @@ On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL
 ## D04 — Doctor-first CLI onboarding proposal
 
 Restore Doctor to the original MVP command scope, alongside init/check and later protected run. Favor useful offline diagnostics by default, explicit read-only opt-in for enrolled disposable live targets, no automatic repairs or secret discovery, and separate diagnostic results that never authorize execution. Reuse the existing SDK for advisory check; keep run within the separate trusted protected executor boundary. See Phase 04 plan for proposed acceptance criteria. No product interface is implemented by this decision record.
+
+## D04 — Private CLI and shared operator configuration reader
+
+Use a private workspace package with no additional external dependency and an internal bin entry. Default Doctor/check to offline; no configuration-supplied evidence, automatic grant, or unregistered physical target. Only the trusted operator environment may select live configuration and opt-in; production and privileged writer roles are rejected. Share the descriptor-bound JSON reader with the existing reference worker without weakening its checks; keep existing regression cases. Separate Doctor diagnostics from canonical advisory Result v1. Init writes exclusively and only a deliberately incomplete non-secret template. No automatic repairs, arbitrary execution, or release. Validate one coherent batch using existing CI and CodeQL; full compatibility remains required later.

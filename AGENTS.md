@@ -9,3 +9,5 @@ Use only `dev` for development and `main` for validated changes in the upstream 
 Avoid duplicate Actions runs. Batch related code and docs into a single dev commit. Prefer the existing CI results; reserve the complete matrix for milestone, runtime, platform or dependency changes. Never rerun successful jobs without a relevant reason. See docs/architecture/ci.md.
 
 Phase 03 development is authorized on dev with the macOS validation gap documented; preserve the full final integration gate and R$0 budget. Do not claim macOS support, weaken gates, merge or publish before all required evidence and maintainer authorization. No cloud writes in CI; use disposable local fixtures only.
+
+Phase 04.1 private CLI development is authorized. Doctor defaults offline; check remains advisory; live opt-in and configuration are controlled by an independent operator, restricted to registered disposable non-production probe targets. No run command, automatic grant, secret discovery or external distribution. Preserve existing security/compatibility gates.

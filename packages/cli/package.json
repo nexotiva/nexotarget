@@ -1,0 +1,18 @@
+{
+  "name": "@nexotiva/nexotarget-cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "nexotarget": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@nexotiva/nexotarget-core": "workspace:*",
+    "@nexotiva/nexotarget-schemas": "workspace:*",
+    "@nexotiva/nexotarget-sdk": "workspace:*"
+  }
+}

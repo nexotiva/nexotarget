@@ -14,7 +14,7 @@ As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation
 | Scorecard | Initial 6.4/10 snapshot on preceding main |
 | Phase 02 | JavaScript driver; live Neon and CodeQL evidence recorded; final integration pending |
 | Phase 03 | Functional PostgreSQL/Neon accepted; maintainer confirmed 0 open CodeQL alerts; final compatibility/integration pending |
-| Phase 04 | 04.1 authorized; Doctor-first CLI scope documented; implementation pending |
+| Phase 04 | 04.1 private CLI candidate implemented; CI/CodeQL and maintainer review pending |
 | Distribution | No package, release or production deployment authorized |
 
 ## Foundation and Phase 01.1
@@ -124,3 +124,7 @@ On 2026-12-26 the maintainer confirmed zero open CodeQL alerts following [CodeQL
 ### Phase 04.1 scope clarification
 
 The maintainer authorized CLI development and raised the omitted Doctor command. Restore the original MVP commands `init`, `doctor`, `check` and narrowly scoped later `run`; Doctor is a first-class offline-first diagnostic. See the [plan](docs/phase-04-plan.md). No technical changes, CI rerun or distribution in this documentation update.
+
+### Phase 04.1 — CLI candidate
+
+Implemented a private workspace-local TypeScript CLI candidate: Doctor-first offline diagnostics, exclusive non-secret init, advisory check through the SDK, synthetic demo, help/version and opt-in operator-controlled read-only live diagnostics. The CLI shares the existing descriptor-bound config reader with the reference worker (the existing security regressions are retained). No arbitrary execution, signing, cloud provisioning, new external dependency or workflow change. The 18 new CLI regression cases use offline synthetic ports; fresh routine CI and CodeQL are pending. Final compatibility and distribution remain gated. See [CLI preview](docs/getting-started/cli.md).

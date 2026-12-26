@@ -63,4 +63,6 @@
 
 - Clarify the authorized Phase 04.1 plan: restore Doctor-first onboarding, init/check and later narrow run scope; specify offline diagnostic and secret-redaction acceptance criteria. Documentation only; no CLI implementation or release.
 
+- Implement the Phase 04.1 private CLI candidate (Doctor, init, check, demo, help/version), offline default, opt-in read-only operator diagnostics, shared descriptor-bound config reader, 18 focused CLI regressions and English quickstart. Fresh CI/CodeQL pending; no new external dependency, schema change, workflow change or release.
+
 No released versions.

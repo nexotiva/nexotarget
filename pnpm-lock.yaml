@@ -27,6 +27,18 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.6(@types/node@24.19.5))
 
+  packages/cli:
+    dependencies:
+      '@nexotiva/nexotarget-core':
+        specifier: workspace:*
+        version: link:../core
+      '@nexotiva/nexotarget-schemas':
+        specifier: workspace:*
+        version: link:../schemas
+      '@nexotiva/nexotarget-sdk':
+        specifier: workspace:*
+        version: link:../sdk
+
   packages/core:
     dependencies:
       '@nexotiva/nexotarget-schemas':

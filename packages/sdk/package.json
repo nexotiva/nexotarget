@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./operator-config": {
+      "types": "./dist/operator-config.d.ts",
+      "import": "./dist/operator-config.js"
     }
   },
   "files": [
