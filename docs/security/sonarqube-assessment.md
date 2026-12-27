@@ -78,3 +78,8 @@ The SonarQube Quality Gate passed on f161768; the separate Codecov Patch failure
 ## Final dev validation — 2026-12-27
 
 [ca8c86f CI](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) passed 283 checks, all six compatibility jobs and 24/24 source inventory. [Codecov Patch](https://app.codecov.io/gh/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c) and [SonarQube Quality Gate](https://github.com/nexotiva/nexotarget/actions/runs/52079246335/job/161032000936) passed; [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52079246407) execution succeeded. Native coverage driver lines are 100%; the new Windows contract test uses a controlled injected executor on Linux, not a native Windows coverage measurement. Prior failed statuses are historical. See [complete evidence and limitations](../validation/evidence.md#codecov-patch-remediation-and-final-dev-validation). Main promotion authorized through the mandatory gate; main baseline, analyzer-integrity investigation and current service metrics remain separate. No badge, release or security certification claim beyond verified evidence.
+
+
+## Auditoria de alertas SonarCloud — 2026-12-27
+
+Os quatro alertas SonarCloud abertos na `main` foram reavaliados em conjunto com o alerta CodeQL da `dev`. O relatório individual, com regras, severidades, locais, fluxo de dados e limites de confiança, está em [phase-04-alert-audit.md](phase-04-alert-audit.md). As conclusões são técnicas e foram seguidas pelo tratamento individual como False positive no Code Scanning; a página agora mostra zero alertas abertos nos filtros main/dev. O padrão de checkout de `base.sha`, o allowlist de endpoints GitHub e a abertura `O_RDONLY` da configuração permanecem preservados.

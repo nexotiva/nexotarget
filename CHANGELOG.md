@@ -59,3 +59,13 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 ### Final coverage remediation validation
 - Make fixed Git platform selection testable, reject unsupported platforms and invalid repository roots; add three regression tests without changing workflow or dependency configuration.
 - [ca8c86f CI](https://github.com/nexotiva/nexotarget/actions/runs/52079246335): 283 passed, 6/6 environments; 24/24 measured sources (98.67% lines, 89.35% branches, 93.89% functions). [Codecov Patch](https://app.codecov.io/gh/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c) and [SonarQube Quality Gate](https://github.com/nexotiva/nexotarget/actions/runs/52079246335/job/161032000936) passed; [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52079246407) execution succeeded. Main promotion authorized via required gate; main scan and unresolved analyzer diagnostic remain separate.
+
+
+## Unreleased — segurança e Fase 04
+
+- Registrada a auditoria individual dos quatro alertas SonarCloud na `main` e do alerta CodeQL na `dev`.
+- Documentado o smoke test Linux do Codex Cloud na revisão `aa3a2ead`, incluindo a limitação de não ter havido teste manual Windows.
+- Preservados os workflows de checkout do SHA confiável da base, o allowlist da API GitHub e a leitura protegida da configuração do operador.
+- Five individually justified false-positive dispositions recorded; authenticated audit reported zero open alerts on main and dev.
+- Maintainer accepted Phase 04 on 2026-12-27, with Linux smoke and existing six-job compatibility evidence. PR #21 integrates documentation under the mandatory gate; no manual Windows smoke or fresh analyzer run is claimed.
+- Phase 05.5 verifiable release preparation is next. No release or publication; analyzer UTF-8 integrity remains open.

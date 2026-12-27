@@ -94,3 +94,8 @@ The 5.6 result is public as a repository workflow record, not a published offici
 CodeQL's required upload permission was moved from the workflow default to the analysis job. Bounded generated adversarial cases and the native coverage run are being validated in the same batch, plus REUSE metadata and official lint. The Scorecard Fuzzing detector may not recognize this custom deterministic test generator; do not imply a new score. No change to trusted-base checkout, branch rules, public Scorecard publication or other protections. Reassess after authorized integration and reviewed upstream scanner improvements; no redundant run against the unchanged main.
 
 Validated first remediation batch: [CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) passed 240 tests and native coverage, [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) succeeded with the job-scoped permission, and [REUSE](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) confirmed 3.3 metadata compliance. No post-remediation Scorecard score is asserted until the appropriate new assessment on an integrated revision. Existing trusted-base workflows are unchanged.
+
+
+## Auditoria complementar da Fase 04 — 2026-12-27
+
+Os workflows privilegiados foram inspecionados novamente após os alertas SonarCloud #7 e #8. Ambos fazem checkout somente de `github.event.pull_request.base.sha`, com credenciais persistentes desativadas, permissões de leitura e sem execução da cabeça do fork ou consumo de artefatos não confiáveis. A conclusão de falso positivo foi confirmada por inspeção direta, sem alterar o modelo de confiança. O inventário completo e os tratamentos formais estão em [phase-04-alert-audit.md](phase-04-alert-audit.md).
