@@ -16,11 +16,14 @@
   "packageManager": "pnpm@10.24.0",
   "scripts": {
     "build": "tsc -b",
-    "test": "vitest run tests/core.test.mjs tests/contracts.test.mjs tests/security.test.mjs",
+    "test": "vitest run tests/core.test.mjs tests/contracts.test.mjs tests/security.test.mjs tests/resolvers.test.mjs tests/cli.test.mjs tests/action.test.mjs tests/claude-hook.test.mjs tests/protected-run.test.mjs tests/dx.test.mjs",
     "check": "pnpm build && pnpm test",
     "schema": "pnpm build && node packages/schemas/dist/generate.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"packages/*/dist/index.js\" tests/coverage-runner.mjs",
-    "demo": "node examples/wrong-database.mjs"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"packages/*/dist/*.js\" tests/coverage-runner.mjs",
+    "demo": "node examples/wrong-database.mjs",
+    "test:postgres-fixtures": "bash scripts/test-postgres-fixtures.sh",
+    "cli": "node packages/cli/dist/bin.js",
+    "hook:serve": "node packages/cli/dist/claude-hook-bin.js"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

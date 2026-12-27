@@ -1,40 +1,33 @@
 # Project status
 
-As of 2026-12-26: Phase 00 approved; Phase 01 foundation, Phase 01.1 preparation and Phase 01.2 technical consolidation complete. Phase 02 remains a draft awaiting maintainer approval. The project is pre-alpha and advisory only.
+**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is the authoritative integration record. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 preparation is authorized. No release or package publication is authorized.
 
-| Area | Current status |
-|---|---|
-| Decision engine, contracts and JSON Schema | Implemented, synthetic fixtures only |
-| Compatibility | Six OS/Node jobs passed on validated revisions |
-| Latest remediation | 94 tests passed (80 product + 14 policy) |
-| Branch protections and integration gate | Active and verified |
-| DCO | Implemented and unit-tested; genuine contribution PR pending |
-| OpenSSF Passing | Award notice received; maintainer screenshot confirms status |
-| OpenSSF Baseline Level 1 | Submission and award reported by Work; live independent recheck unavailable |
-| Scorecard | Initial 6.4/10 snapshot on preceding main |
-| Phase 02 | Awaiting explicit approval |
-| Distribution | No package, release or production deployment authorized |
+## Current gates
 
-## Foundation and Phase 01.1
+| Gate | Evidence / status |
+| --- | --- |
+| Technical candidate | [9e900f5](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a); later changes are Markdown only |
+| Primary CI | 221 product + 15 governance tests, 236 total; frozen build, schemas, Action and disposable PostgreSQL/Git integration passed |
+| Full compatibility | 6/6 Linux/macOS/Windows × Node 24/26 jobs passed in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) |
+| CodeQL | [52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) succeeded; latest alert-view review pending |
+| Dependency audit | No known vulnerabilities reported in that run |
+| Final offline smoke | Maintainer confirmation pending; [instructions](docs/phase-04-plan.md#final-maintainer-smoke) |
+| Main integration | Authorized for validated pre-alpha source; see [PR #12](https://github.com/nexotiva/nexotarget/pull/12) for actual merge state and mandatory integration check; no bypass |
+| Distribution | Not authorized; namespace/trademark, release and provenance gates remain |
 
-The frozen dependency foundation passed [CI 51892118343](https://github.com/nexotiva/nexotarget/actions/runs/51892118343) across all six Node/OS jobs with 74 tests, schema consistency and dependency audit at `5bb424edcac0c32d153fde0bf1f681fc4bf8f544`. Vitest 5.1.2 replaced the vulnerable tinypool-based test runner. Phase 01.1 [CI 51894933313](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) and [CodeQL 51894933371](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) succeeded at `85ab8e301153487ca041283c1b2d18a61eac04f6`; 80 tests and native coverage of three compiled workspace index modules (100% lines/functions, 93.94% branches). These are revision-specific results.
+## Product and recognition
 
-## Phase 01.2
+| Area | Status |
+| --- | --- |
+| Phase 01 | Foundation, governance and integration gate implemented |
+| Phase 02 | PostgreSQL/Neon read-only resolver and Git context accepted for tested disposable scope |
+| Phase 03 | Typed protected executor; disposable PostgreSQL and Neon acceptance recorded |
+| Phase 04.1–04.3 | CLI, source Action and VS Code cooperative-hook scope accepted |
+| Phase 04.4–04.5 | Protected run handoff, developer experience and static badges implemented; consolidated automated gates passed |
+| Phase 05 | Preparation authorized; [work plan](docs/phase-05-plan.md); establish the integrated source baseline before technical changes |
+| OpenSSF Passing | Award confirmed by maintainer |
+| OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
+| OpenSSF Scorecard | Historical initial 6.4/10 on preceding main; no current score asserted |
+| DCO | Contribution workflow implemented; genuine external contribution test pending |
 
-The initial medium CodeQL finding was remediated by removing event-file reads, validating scalar PR metadata and restricting API requests to fixed HTTPS endpoints. [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) and [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) passed at `954f9edb870ce6734dc57999602e13fad065a51a` (80 product + 14 policy tests, frozen install, schema consistency, no known dependency vulnerabilities reported). The maintainer confirmed 0 open / 1 closed CodeQL alert on dev; private alert state was not independently verified. The earlier [six-job matrix](https://github.com/nexotiva/nexotarget/actions/runs/51960220282) passed at `875630ccb1149aed994f0b6cd11e05659579f91c`; product/runtime/dependency inputs were unchanged by the policy-script remediation. The initial [Scorecard snapshot](https://github.com/nexotiva/nexotarget/actions/runs/51960220453) scored 6.4/10 on preceding main `a6e49690beb66db7abcb7066b747e1c91b2fd6a7`, not on the current revision.
-
-The integration gate was validated in [run 51968616203](https://github.com/nexotiva/nexotarget/actions/runs/51968616203) and made mandatory on `main` with strict up-to-date enforcement and no bypass actors. [PR #7](https://github.com/nexotiva/nexotarget/pull/7) merged under these rules. Documentation PRs [#8](https://github.com/nexotiva/nexotarget/pull/8), [#9](https://github.com/nexotiva/nexotarget/pull/9) and [#10](https://github.com/nexotiva/nexotarget/pull/10) also passed the gate (runs 51971173559, 51971321354 and 51971769635). DCO has unit-test evidence but no live contribution PR validation yet.
-
-Both branch rulesets are active. Administrative private settings (MFA, default Read permission, secret scanning/push protection, external workflow approval, full-SHA requirement and other settings) are maintainer-confirmed unless independently exposed by the API. No private secret values were accessed. Dependabot PR #3 was closed without merge after the checkout update was integrated separately.
-
-## Recognition
-
-The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
-
-See [Passing evidence](docs/security/openssf-passing.md), [Baseline worksheet](docs/security/openssf-baseline.md) and [Scorecard assessment](docs/security/scorecard-assessment.md).
-
-## Remaining governance and product work
-
-Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
-
-See [completion record](docs/phase-01-completion.md), [roadmap](ROADMAP.md) and [Phase 02 specification](docs/phase-02-specification.md). No real database enforcement, independent security audit or production testing is claimed.
+The six-job matrix resolves the historical macOS queue gap. No repeat of the completed Neon lab, paid resources, public package or production claim. Full historical evidence, exact revisions and limitations are in [validation evidence](docs/validation/evidence.md). Future work is in [ROADMAP.md](ROADMAP.md).

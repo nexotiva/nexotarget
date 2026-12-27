@@ -1,0 +1,48 @@
+# CLI preview — Phase 04
+
+Workspace-local pre-alpha source preview, not a published npm package or a general execution tool. The final candidate passed the Node 24/26 Linux/macOS/Windows build and test matrix. Use the reviewed lockfile and supported runtime.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm cli --help
+pnpm cli doctor
+pnpm cli demo
+pnpm cli demo --format json
+pnpm cli --version
+```
+
+Doctor defaults to offline. With no configuration it reports missing prerequisites as WARN and skips live checks; this is not a successful target verification. It reports PASS/WARN/FAIL/SKIP per diagnostic, with stable identifiers and fixed English remediation messages. JSON output is one object with schemaVersion 1, kind doctor, checks, operationExecuted=false and exitCode. 0 means no failed required diagnostic (warnings may remain), 1 means a failed diagnostic, and 2 means malformed invocation/internal error. It does not inspect .env files, arbitrary directories or secret stores. Credentials are checked only for presence/valid scalar shape; no values, hosts or paths are printed. No automatic repair or mutation.
+
+```sh
+pnpm cli init
+pnpm cli doctor --config ./nexotarget.local.json
+pnpm cli doctor --config ./nexotarget.local.json --format json
+```
+
+Init explicitly creates an incomplete non-secret template at the ignored path nexotarget.local.json (or --config PATH). It never overwrites a file, creates trust or contacts a provider. Doctor reports the incomplete template as invalid until an independent operator supplies all required fields. Protect the file and every parent directory from untrusted writers (POSIX ownership/mode; Windows protected ACLs/non-reparse paths). The shared descriptor-bound reader is limited to 128 KiB; it does not replace OS isolation.
+
+## Independently prepared configuration
+
+The root object must contain exactly schemaVersion:1, principalId, policy, grant, actualHandle, registrations. Policy and Grant use the canonical [contracts](../architecture/contracts.md); policy revisionDigest is the SDK policyDigest of the policy without that digest field. The independent operator supplies the principal, policy, grant, grant validity, exact physical registrations and actual handle. The CLI will not generate an authorized grant, auto-enroll, accept evidence from a file or select the actual handle from request arguments. Use Phase 02 [registration examples](phase02-lab.md) for independently enrolled identity fields, absolute pinned CA path/digest and dedicated non-admin probe role `nexotarget_probe`. Each registration additionally declares passwordEnv (NEXOTARGET_..._PASSWORD) and for Neon apiKeyEnv (NEXOTARGET_..._API_KEY); never place their values in JSON. All registrations must map to unique entries in the trusted policy inventory. The config shape is not authentication: only a separate trusted operator/supervisor may supply it. Do not allow an agent to choose its configuration, actual route, policy, grant, secrets or process environment.
+
+```sh
+pnpm cli check --config ./nexotarget.local.json --environment staging --resource lab-db --operation read_metadata --format json
+```
+
+Check defaults to enforce-mode advisory verification and offline evidence unavailable. It cannot return ALLOW from configuration alone. Explicit observe mode preserves the existing SDK exit semantics (a valid observed DENY can return 0; errors return 2); consumers must inspect the decision and enforcement fields. Machine output is the existing Result v1; malformed command-line options return a fixed stderr usage error and exit 2. Only read_metadata and apply_reviewed_migration are modeled; other operation classes are rejected without a live probe. No SQL or execution argument is accepted.
+
+## Optional live advisory check (operator only)
+
+Use an independently enrolled **disposable** non-production target and restricted probe role. Set NEXOTARGET_OPERATOR_CONFIG to its absolute protected path and NEXOTARGET_DISPOSABLE_ONLY=YES in the separate operator environment, along with only the required credential variables. Do not supply --config for live mode. Disable neither TLS nor SCRAM. Do not use the completed Phase 03 writer lab or any production/shared data for fresh tests. Live mode uses the existing bounded read-only SDK resolver, never the protected writer. The CLI rejects production and unknown registered routes before connecting. Doctor skips the probe if its prerequisite diagnostics fail, including registered identity mismatch. Check may resolve an independently registered alternative development target to produce the existing advisory mismatch result. No execution is authorized by either command.
+
+```sh
+pnpm cli doctor --live --format json
+pnpm cli check --live --environment staging --resource lab-db --operation read_metadata --format json
+```
+
+No cloud credentials or live cloud calls are used by automated CLI tests; they use synthetic resolver ports. The existing PostgreSQL CI integration remains the real transport test. The completed Neon Phase 03 evidence is retained and is not reset or repeated. The separate [protected run command](protected-run.md) is now implemented as an operator-only one-shot handoff; it is not an advisory check or a general execution interface. No arbitrary shell/SQL, telemetry, hosted service, public CLI distribution or release is authorized.
+
+## Validation
+
+The final technical candidate passed the full six-job Node 24/26 Linux/macOS/Windows matrix. Earlier Windows offline Doctor/demo smoke was accepted; the final maintainer smoke remains tracked in [MVP acceptance](../phase-04-plan.md). See the [consolidated evidence](../validation/evidence.md) and [detailed historical record](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/getting-started/cli.md).

@@ -1,0 +1,36 @@
+{
+  "targets": [
+    {
+      "provider": "neon",
+      "handle": "lab-stage",
+      "host": "ep-replace-stage.us-east-2.aws.neon.tech",
+      "port": 5432,
+      "database": "neondb",
+      "role": "nexotarget_probe",
+      "databaseOid": "REPLACE",
+      "caFile": "/absolute/path/to/trusted-ca-bundle.pem",
+      "caSha256": "REPLACE",
+      "projectId": "replace-project",
+      "branchId": "br-replace-stage",
+      "endpointId": "ep-replace-stage",
+      "providerDatabaseId": "REPLACE",
+      "passwordEnv": "NEXOTARGET_STAGE_PASSWORD"
+    },
+    {
+      "provider": "neon",
+      "handle": "lab-other",
+      "host": "ep-replace-other.us-east-2.aws.neon.tech",
+      "port": 5432,
+      "database": "neondb",
+      "role": "nexotarget_probe",
+      "databaseOid": "REPLACE",
+      "caFile": "/absolute/path/to/trusted-ca-bundle.pem",
+      "caSha256": "REPLACE",
+      "projectId": "replace-project",
+      "branchId": "br-replace-other",
+      "endpointId": "ep-replace-other",
+      "providerDatabaseId": "REPLACE",
+      "passwordEnv": "NEXOTARGET_OTHER_PASSWORD"
+    }
+  ]
+}

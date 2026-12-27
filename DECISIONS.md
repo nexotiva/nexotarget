@@ -1,70 +1,31 @@
-# Approved foundation decisions
+# Architecture and engineering decisions
 
-| ID | Decision |
-|---|---|
-| D00-01 | Execution target verification, not a generic command firewall |
-| D00-02 | PostgreSQL and Neon first; Git context; Vercel later |
-| D00-03 | Independent operator authority, no agent-controlled trust |
-| D00-04 | Canonical identity and authenticated, fresh evidence; aliases insufficient |
-| D00-05 | Typed reviewed artifact, direct pinned session, no arbitrary commands |
-| D00-06 | Advisory decision and actual enforcement are separate |
-| D00-07 | TypeScript, Node 24/26, pnpm, Zod/JSON Schema, Vitest, Apache-2.0 and DCO |
-| D00-08 | Public organization repo and English docs; npm namespace pending |
-| D00-09 | Local-first, no default telemetry or mandatory hosted service |
-| D00-10 | Passing and Baseline first; higher recognition only on evidence |
+The decisions below summarize the current approved design. The original dated decision records remain available in the [immutable history](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/DECISIONS.md); evidence is tracked separately in [validation evidence](docs/validation/evidence.md).
 
-The founder approved the Phase 00 scope. The Phase 01 implementation uses an internal evaluator with a synthetic operator context. This does not satisfy the authentication or enforcement requirements. Approval workflows, runtime adapter evidence, real artifact verification and TOCTOU controls remain pending.
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| D00-01–06 | Target verification, independent operator authority, canonical identities, fresh evidence, advisory/protected separation | A name or agent-provided context cannot authorize a write |
+| D00-07–10 | Strict TypeScript, Node 24/26, pnpm, Zod, JSON Schema, Vitest, Apache-2.0, DCO, English docs, local-first | Reproducibility and openness without required hosted infrastructure |
+| D01-01–05 | Only dev/main upstream; frozen lockfile; one routine CI, full matrix at milestones | Avoid duplicate jobs while keeping integration evidence |
+| D01-06–10 | Passing/Baseline on real evidence, DCO, mandatory main integration gate | No score gaming, no bypass, no false certification |
+| D02-01–02 | Direct independently enrolled PostgreSQL/Neon identity, pinned TLS and restricted read-only probe; Git context only | Actual connection identity matters more than aliases |
+| D02-03 | Development-only macOS deferral | Historical exception expired; full matrix passed on final Phase 04 technical candidate |
+| D03-01 | Only typed create_empty_table in dedicated disposable sandbox; independently signed Ed25519 approval; same-transaction verification and unique ledger | Narrow authority, replay protection and auditable scoped execution |
+| D03-02 | Descriptor-bound bounded operator config reader, independent OS permissions | Reject unsafe files and avoid pathname substitution; not authentication |
+| D03 live | One-shot disposable Neon acceptance, separate restricted role and admin reconciliation | Preserve lab evidence; never repeat or reset completed run |
+| D04.1 | Doctor-first, offline default; init cannot create trust; canonical advisory check | Useful onboarding without credentials or mutation |
+| D04.2 | Trusted protected source-based Action, pinned build before secrets, enforce-mode advisory check | Fail closed on unavailable evidence without granting execution |
+| D04.3 | Native loopback HTTP hook, limited capability token, exact typed matching; ask/deny | Cooperative client boundary, not universal enforcement or shipped MCP |
+| D04.4 | Operator-only run supervisor; bounded envelope/config snapshot; fixed worker; selected credential environment | Preserve independent approval, no arbitrary code or routing |
+| D04.4 uncertainty | Distinguish NOT_SUBMITTED, worker RESULT and UNCONFIRMED; never retry unknown outcomes | Missing response cannot prove absence of mutation |
+| D04.5 | Static pre-alpha/adoption badges and integration guides | Accurate informational marks; dynamic result badge deferred to Phase 05 |
 
-## D01-01 — Upstream branches
+## Non-negotiable boundaries
 
-Approved by the founder: maintain `dev` and `main` only. Validate on `dev`, integrate via pull request into `main`. Keep README and applicable documentation current at each milestone. Existing retired feature branch is not used.
+No generic command or SQL execution, self-approval, fabricated evidence, production or shared resource testing, agent-visible writer secrets, privileged contributor workflows, automatic retries of uncertain writes, default telemetry, or paid resources without explicit authorization. Do not weaken branch protection, review or compatibility requirements to ship faster. All protected execution remains scoped to the approved typed artifact and independent operator environment.
 
-## D01-02 — Efficient CI
+See [trust boundaries](docs/security/trust-boundaries.md), [CI policy](docs/architecture/ci.md) and [release policy](docs/release-policy.md). New architectural or security decisions require a recorded ADR and maintainer approval.
 
-Founder direction: avoid unnecessary and duplicate Actions jobs. Routine upstream validation is triggered once on dev for relevant changes, with external PR validation targeting dev. Use a single Linux/Node 24 job by default; no duplicate main push or main PR suite. Preserve the full six-combination matrix for milestones and changes affecting runtime, dependencies or compatibility. Superseded runs in the same group are cancelled. Do not weaken security or merge gates.
+## D04 integration authorization — 2026-12-26
 
-## D01-03 — Reproducible dependency baseline
-
-Use the reviewed pnpm lockfile and frozen installs for every CI job. Keep generated request/result JSON Schema under version control and verify drift on the primary runner. Vitest 5.1.2 replaces the vulnerable earlier worker-pool dependency; CI run 51891740942 passed and reported no known vulnerabilities. The full matrix is required once for this dependency change, not for doc-only commits.
-
-## D01-04 — Foundation validation and recognition preparation
-
-The technical foundation passed the frozen-lockfile compatibility matrix in CI run 51892118343 at `5bb424edcac0c32d153fde0bf1f681fc4bf8f544`. Subsequent documentation-only updates may reuse this evidence after comparing the exact diff. Integrate the foundation through the authorized dev-to-main PR, not as a package or product release. Begin Phase 01.1 with a documented evidence inventory; repository administration and private founder-document revisions remain outstanding. No security certification or external approval is implied.
-
-## D01-05 — Compliance evidence without redundant jobs
-
-Retain Vitest for routine checks. For a coverage run use the same registered tests in the native Node test runner instead of Vitest on that job; no extra dependency or duplicate suite. CodeQL scans relevant dev changes on one standard Linux runner; do not duplicate scans on main merges. New public docs distinguish the advisory foundation from future production release. OpenSSF project 18723 is registered; only the maintainer may attest knowledge or edit authenticated assessment answers. Repository protection verified; status-check enforcement and DCO remain tracked.
-
-## Phase 01.1 validation evidence
-
-Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
-
-Reuse this evidence only for an unchanged executable/configuration tree after a documentation-only diff review. Do not treat CodeQL job success as evidence of no alerts.
-
-## D01-06 — Passing recognition milestone
-
-The maintainer received the OpenSSF Best Practices Passing award notification on 2026-12-26 for [project 18723](https://www.bestpractices.dev/en/projects/18723). The linked official badge reflects the live program status. Passing is based on the project's reported practices, not an independent security audit, product certification or production-readiness guarantee. Baseline, Scorecard and higher levels remain separate goals. Publish only the official linked badge; keep the advisory scope and release restrictions unchanged. Reassess criteria as the product evolves. Continue toward Baseline Level 1 and a point-in-time Scorecard assessment without redundant CI.
-
-## D01-07 — Integration evidence and contribution attestations
-
-Candidate implementation: separate read-only trusted-base workflows for main integration and dev contribution DCO. Main accepts only upstream dev; compare the proposed merge tree with dev, then match successful upstream dev CI against the exact non-documentation tree and CodeQL against its relevant inputs. Require the complete matrix for changes to dependency/runtime/CI inputs. Only regular non-executable Markdown at enumerated root paths or under docs is exempt; all other modifications require technical evidence. Do not execute PR head code with a privileged token. Require the integration-gate ruleset check only after verifying the actual PR check in GitHub. Require a current base/merge tree and review all workflow changes; status names alone do not establish trust. DCO applies to PRs into dev; direct maintainer commits remain subject to personal sign-off policy, not automated legal attestation. Never manufacture a trailer, rewrite history or sign on behalf of contributors. Do not enforce DCO as a required dev check while the authorized direct-dev workflow would be blocked. Dependabot version updates target dev; security updates may still target main and must be reviewed and applied on dev. No bypass or automatic release.
-
-## D01-08 — Minimize gate network inputs
-
-Phase 01.2 validation (2026-12-26): [CI run 51960220282](https://github.com/nexotiva/nexotarget/actions/runs/51960220282), attempt 2, passed all six OS/Node combinations at `875630ccb1149aed994f0b6cd11e05659579f91c`. Primary logs report 80 product tests and 10 policy tests passed, schema/lockfile consistency and no known dependency vulnerabilities. The initial macOS/24 job was cancelled before steps ran; the rerun succeeded. [CodeQL run 51960220280](https://github.com/nexotiva/nexotarget/actions/runs/51960220280) completed and uploaded SARIF at the same revision; the maintainer screenshot then showed one open medium finding on dev, #1, File data in outbound network request, scripts/pr-policy.mjs:135. This is not evidence of actual secret exfiltration. [Scorecard run 51960220453](https://github.com/nexotiva/nexotarget/actions/runs/51960220453) scored the preceding main revision 6.4/10.
-
-Remediation candidate: remove filesystem event reads; accept only the three event scalars (PR number, base SHA, head SHA) via workflow env, validate their format and repository/event, verify the current PR against the snapshot, restrict outbound GETs to explicit GitHub API paths with a fixed HTTPS repository origin and no redirects, and reject a changed DCO base. Four new regression cases cover input validation, stale PRs, API path restrictions and DCO base changes. No rule suppression or dismissal. Run routine CI and CodeQL on this revision; the preceding full matrix remains evidence for unchanged product/runtime/dependency inputs. Do not claim this finding is closed until the new alert view confirms remediation.
-
-Remediation validation (2026-12-26): [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) succeeded at `954f9edb870ce6734dc57999602e13fad065a51a` on Ubuntu/Node 24. The log confirms 80 product tests, 14 policy tests, frozen dependency install, schema consistency and no known dependency vulnerabilities. [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) succeeded and uploaded SARIF for that exact revision. The earlier six-platform matrix remains evidence for the unchanged product and dependency tree. The connector cannot access the private alert list; the maintainer subsequently confirmed 0 open and 1 closed on dev. No additional badge or release is claimed.
-
-On 2026-12-26, after remediation CI 51966253756 and CodeQL 51966253647 at `954f9edb870ce6734dc57999602e13fad065a51a`, the maintainer confirmed the dev alert view showed 0 open and 1 closed alert. Closure is maintainer-confirmed, not independently inspected through the connector; no alert dismissal was performed by the automation. The product/dependency/runtime inputs remain unchanged from the successful six-job matrix. Only allowlisted documentation changed after the remediation validation. Live PR check and required-rule enforcement were subsequently completed; see the Phase 01 completion record.
-
-## D01-09 — Baseline evidence discipline
-
-Use the applicable official criteria version. Mark controls only from repository/API evidence or explicitly attributed maintainer confirmations. Use N/A only when the criterion permits it and its condition is absent. Reassess release-conditioned controls before distribution. Treat the live official badge as authoritative, and distinguish Work-reported results from independently verified status.
-
-## D01-10 — Baseline status and official badge
-
-The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
-
-The existing Passing badge is preserved. This correction changes documentation only; no security rule, phase approval or release authorization is changed.
+After reviewing the completed six-job compatibility matrix and disclosing the remaining manual evidence, the maintainer expressly requested synchronization of the public default branch with the validated pre-alpha source. For this integration, preserve the mandatory GitHub integration gate and the exact validated technical tree. Record actual merge status in [PR #12](https://github.com/nexotiva/nexotarget/pull/12). This is not a claim that the final offline smoke or current alert review passed; both remain open for formal acceptance and alpha release readiness. No protection changes, paid resources, package publication or release authorized.

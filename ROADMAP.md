@@ -1,25 +1,31 @@
 # Roadmap
 
-Upstream development uses `dev`; `main` receives validated changes through mandatory integration checks. The foundation milestone is advisory, not a protected-execution alpha.
+Development uses `dev`; integration into `main` requires a validated pull request and maintainer authorization. Recognition is evidence-driven, not a substitute for useful features or independent security review.
 
 | Phase | Scope | Status |
-|---|---|---|
-| 00 | Foundation and scope | Approved; namespace/trademark clearance pending before distribution |
-| 01 | Governance, contracts, decision engine, reviewed lockfile and CI | Technical foundation complete |
-| 01.1 | Quickstart, API, release/security documentation, coverage, CodeQL and Passing | Complete |
-| 01.2 | Administrative review, integration gate, DCO, Baseline evidence and Scorecard | Technically complete; governance follow-ups remain |
-| 02 | PostgreSQL and Neon evidence resolvers; Git context only | Draft awaiting maintainer approval |
-| 03 | Isolated typed executor; same-session revalidation and disposable database demonstration | Planned |
-| 04 | CLI, GitHub Action, cooperative Claude Code hook and documentation | Planned |
-| 05 | External pilots, security review, approved alpha release and OpenSSF evidence | Planned |
+| --- | --- | --- |
+| 00 | Scope, trust boundaries, business rules | Approved |
+| 01 / 01.1 / 01.2 | Foundation, reproducibility, governance, security recognition | Implemented |
+| 02 | PostgreSQL/Neon evidence; Git context | Tested disposable scope accepted |
+| 03 | Isolated typed executor, approval and replay ledger | Tested disposable scope accepted |
+| 04 | CLI, Action, cooperative hook, protected handoff, docs and badges | Implemented; all six CI jobs passed; final maintainer review pending |
+| 05 | External pilots, recognition, release preparation, supply-chain evidence, alpha | Preparation authorized; [plan](docs/phase-05-plan.md); publication not authorized |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
-| 07 | Stable SDK candidate, community adapters and external approval | Planned |
+| 07 | Stable SDK candidate and community adapters | Planned |
 | 08 | Stable interfaces and independent security review | Planned |
 
-## Recognition and validation
+## Phase 04 exit
 
-Passing awarded 2026-12-26. Baseline Level 1 submission and award reported by the authenticated Work session; [live badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative. The independent follow-up could not retrieve the live Baseline status. Initial Scorecard: 6.4/10 on preceding main. See [current status](PROJECT_STATUS.md) and [recognition evidence](docs/security/recognition.md).
+The maintainer authorized integration of the validated pre-alpha source via [PR #12](https://github.com/nexotiva/nexotarget/pull/12) using the mandatory GitHub gate. Final offline maintainer smoke and current CodeQL alert review remain open for formal acceptance and release readiness; neither is claimed to have passed. See [status](PROJECT_STATUS.md), [MVP acceptance](docs/phase-04-plan.md) and [validation record](docs/validation/evidence.md).
 
-Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
+## Phase 05 — preparation authorized
 
-Do not delay the functional MVP merely to optimize scores. No future dates, production readiness or certification achievements are asserted.
+The maintainer considers Phase 04 ready to advance. Preparation is authorized. The mandatory GitHub integration check remains required, and the outstanding manual evidence remains required for formal acceptance and release readiness. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
+
+1. Verify the live recognition records, reassess Scorecard after integration, and add truthful CI/CodeQL indicators.
+2. Evaluate REUSE, complete coverage measurement and open-source quality analysis within free limits. Do not duplicate existing validation jobs.
+3. Review the current Silver and OSPS Baseline Level 2 requirements. Claims must reflect actual contributors, governance and adoption.
+4. Prepare namespace/trademark clearance, immutable release, SBOM, signed provenance and appropriate SLSA evidence; a dynamic preflight badge must bind to real results and freshness.
+5. Recruit external pilots and document practical feedback. Publish an alpha only after the separately authorized release gates pass.
+
+Independent community growth, external security review and stable interfaces take time. No guarantee of score, recognition, adoption or production readiness. See [recognition](docs/security/recognition.md) and [release policy](docs/release-policy.md).

@@ -8,13 +8,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./operator-config": {
+      "types": "./dist/operator-config.d.ts",
+      "import": "./dist/operator-config.js"
     }
   },
   "files": [
     "dist"
   ],
   "dependencies": {
+    "@nexotiva/nexotarget-core": "workspace:*",
     "@nexotiva/nexotarget-schemas": "workspace:*",
-    "@nexotiva/nexotarget-core": "workspace:*"
+    "postgres": "4.3.0"
   }
 }

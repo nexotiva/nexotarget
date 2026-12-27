@@ -19,10 +19,10 @@ export function fingerprint(entries, filter = () => true) {
   return entries.filter(filter).map(x=>[x.path,x.mode,x.type,x.sha]);
 }
 export function scanRelevant(x) {
-  return /^(packages\/|tests\/|scripts\/|examples\/|\.github\/workflows\/codeql\.yml$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|tsconfig.*\.json$)/.test(x.path);
+  return /^(packages\/|tests\/|scripts\/|examples\/|action\.yml$|\.github\/workflows\/codeql\.yml$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|tsconfig.*\.json$)/.test(x.path);
 }
 export function needsMatrix(base,head) {
-  const relevant=x=>/^(package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|packages\/[^/]+\/package\.json$|tsconfig.*\.json$|\.github\/workflows\/ci\.yml$)/.test(x.path);
+  const relevant=x=>/^(action\.yml$|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|packages\/[^/]+\/package\.json$|tsconfig.*\.json$|\.github\/workflows\/ci\.yml$)/.test(x.path);
   return !same(fingerprint(base,relevant),fingerprint(head,relevant));
 }
 export function allowedMainSource(pr, repo) {
@@ -48,10 +48,11 @@ export function hasDco(commit) {
 }
 const successJob=(jobs,name)=>jobs.find(j=>j.name===name&&j.status==='completed'&&j.conclusion==='success');
 const stepOK=(job,name)=>job?.steps?.some(s=>s.name===name&&s.conclusion==='success');
-export function validCI(jobs,full) {
+export function validCI(jobs,full,requireAction=false) {
   const primary=successJob(jobs,'validate (ubuntu-latest, 24)');
   if (!primary || !(stepOK(primary,'Build and run Vitest')||stepOK(primary,'Build and run coverage (same test cases, once)')) ||
       !stepOK(primary,'Validate PR policy helpers') || !stepOK(primary,'Verify generated schemas and lockfile') || !stepOK(primary,'Dependency audit')) return false;
+  if(requireAction&&!stepOK(primary,'Assert composite Action refusal and outputs'))return false;
   return !full || ['ubuntu-latest','macos-latest','windows-latest'].every(os=>[24,26].every(n=>{
     const j=successJob(jobs,'validate ('+os+', '+n+')');
     return !!j && (stepOK(j,'Build and run Vitest')||stepOK(j,'Build and run coverage (same test cases, once)'));
@@ -100,7 +101,7 @@ export async function mainGate(api,pr,repo) {
   const technical=x=>!plainDoc(x);
   const changed=!same(fingerprint(base,technical),fingerprint(head,technical));
   const evidence={ci:null,codeql:null};
-  if(changed) evidence.ci=await findEvidence(api,repo,'ci.yml',head,technical,j=>validCI(j,needsMatrix(base,head)));
+  if(changed) evidence.ci=await findEvidence(api,repo,'ci.yml',head,technical,j=>validCI(j,needsMatrix(base,head),head.some(x=>x.path==='action.yml')));
   if(!same(fingerprint(base,scanRelevant),fingerprint(head,scanRelevant)))
     evidence.codeql=await findEvidence(api,repo,'codeql.yml',head,scanRelevant,validScan);
   const end=await api('/pulls/'+pr.number);

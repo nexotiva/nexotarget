@@ -1,36 +1,29 @@
 # Changelog
 
-## Unreleased
-- Initial deterministic advisory decision model.
-- Strict request and context contracts, response codes and schema generation.
-- Synthetic decision and contract test suites.
-- Project governance, security boundaries and CI bootstrap.
-- Adopt dev-to-main upstream workflow; bootstrap reproducible dependency lockfile.
+All changes below are unreleased. There are no public package versions or tags.
 
-- Reduce redundant CI triggers and use a single routine runner; retain milestone compatibility validation.
-- Update Vitest to 5.1.2 to remove the vulnerable tinypool dependency; Linux bootstrap and final locked compatibility validation passed.
+## Unreleased — pre-alpha MVP
 
-- Commit reviewed dependency lockfile and generated request/result JSON Schemas; enforce frozen installs and schema consistency.
+### Added
+- Canonical advisory requests, results, reasons, JSON Schemas and deterministic evaluator.
+- PostgreSQL and Neon read-only identity resolution and contextual Git metadata.
+- Independent typed sandbox executor with Ed25519 approval, transaction-bound revalidation and replay ledger.
+- Doctor-first CLI: init, doctor, check, demo, help/version and operator-only protected run.
+- Source-based GitHub Action and scoped cooperative Claude Code HTTP hook.
+- Strict protected envelope and separate transport outcome, including unconfirmed handoff.
+- English integration guides, recovery procedure and official informational project/adoption SVGs.
+- Product-first README and a dedicated project story, with a reproducible offline example, clear integration paths and linked evidence.
+- DCO, main integration gate, reproducible CI, security reporting and OpenSSF evidence.
 
-- Validate the technical foundation: all six Node/OS CI jobs passed, with 74 tests, schema consistency and dependency audit confirmed on the primary runner.
-- Add Phase 01.1 recognition preparation and record remaining administrative controls.
+### Security and reliability
+- Restrict operator credentials, fixed execution routes, pinned TLS and descriptor-bound bounded configuration reads.
+- Keep advisory ALLOW distinct from execution permission; reject unsupported targets and operations.
+- Preserve independent approval, concurrent replay protection, and no automatic retry for uncertain outcomes.
+- Fail closed in the advisory Action and configured native Claude hook; no arbitrary SQL or shell.
 
-- Add quickstart, synthetic demonstration, complete interface/reason reference, release and security review policies.
-- Add deterministic malformed-input, identity, expiry and fail-closed tests; reuse cases for native coverage without a new dependency.
-- Configure SHA-pinned CodeQL advanced scanning for relevant dev changes.
-- Record verified branch protection and initial OpenSSF Passing criteria evidence.
+### Validation
+- Final technical candidate: 236 tests in primary CI, 221 product tests per runtime/OS job, six successful compatibility jobs, successful CodeQL execution, disposable PostgreSQL/Git integration and dependency audit without known findings.
+- Prior independent disposable Neon functional acceptance remains recorded; no repeat.
+- Maintainer authorized synchronization of the validated source through PR #12 under the mandatory integration gate. Final offline smoke and latest CodeQL alert review remain pending for formal acceptance and alpha readiness. Phase 05 preparation authorized and its recognition/distribution/adoption plan recorded. No release authorized.
 
-- Record Phase 01.1: 80 tests passed; measured module coverage and dependency audit verified; CodeQL SARIF uploaded; maintainer reported zero open alerts on dev.
-
-- Record OpenSSF Best Practices Passing award notification (2026-12-26, project 18723) and add the official linked badge. No software release or product security certification is implied.
-
-- Prepare read-only trusted-base integration and contribution DCO checks with deterministic unit tests, SHA-pinned checkout v7.0.1, tighter documentation-only filtering and broader CodeQL input coverage.
-- Add point-in-time Scorecard assessment, OSPS Baseline worksheet, Phase 01 completion criteria and Phase 02 specification. Validation and administrative enforcement are pending.
-
-- Record Phase 01.2 six-job CI success, 80 product and 10 policy tests, dependency audit, CodeQL upload and initial Scorecard 6.4/10 on preceding main.
-- Address medium CodeQL finding #1 by replacing event-file input with validated scalar metadata and exact API endpoint allowlist; add regression tests. Remediation CI (94 tests) and CodeQL SARIF upload passed; alert closure confirmed by the maintainer.
-- Validate the integration gate in run 51968616203, activate strict mandatory enforcement and merge PR #7 under the ruleset; PRs #8–#10 subsequently passed the gate.
-- Record the authenticated Work session's reported Baseline Level 1 submission and award (v2026.08.28); preserve Passing. Independent live Baseline recheck was unavailable.
-- Correct the Baseline badge to the official SVG endpoint `/projects/18723/baseline`, reconcile current status and historical evidence, remove malformed literal newline sequences and clarify outstanding governance tasks.
-
-No released versions.
+Detailed history and security remediation records: [immutable changelog](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/CHANGELOG.md) and [validation evidence](docs/validation/evidence.md).

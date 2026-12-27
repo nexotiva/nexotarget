@@ -1,0 +1,59 @@
+# Phase 05 — Recognition, distribution and adoption
+
+Status: preparation authorized by the maintainer on 2026-12-26; implementation and publication gates remain separate.
+
+## Objective
+
+Turn the validated pre-alpha source candidate into an installable, inspectable and useful alpha for external developers. Build recognition from verifiable engineering practices and real adoption, not badge counts. Keep the existing advisory/protected trust boundaries intact.
+
+## Entry and baseline
+
+The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15 governance), six compatibility jobs across Linux/macOS/Windows and Node 24/26, disposable integration tests, CodeQL execution and the dependency audit. See [validation evidence](validation/evidence.md). The maintainer considers the MVP ready to advance. The maintainer subsequently expressly requested main synchronization on 2026-12-26. These decisions authorize preparation and validated source integration, not a report of the pending offline smoke or current alert-view results.
+
+[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is authorized for source integration under the unchanged mandatory GitHub gate. Establish the integrated main baseline before changing the technical candidate or assessing the new default branch. Do not widen the pending integration PR to include Phase 05 runtime or workflow changes.
+
+| Existing recognition | Evidence at entry |
+| --- | --- |
+| OpenSSF Best Practices | Passing awarded and maintainer-confirmed |
+| OSPS Baseline | Level 1 award reported by authenticated session; independent live confirmation outstanding |
+| OpenSSF Scorecard | Historical 6.4/10 assessment of earlier main; current score unknown |
+| CI / CodeQL | Successful final candidate workflow runs; current alert review pending |
+| Project / adoption badges | Static informational SVGs already implemented |
+| Public package / alpha | Not published |
+
+## Workstreams and acceptance
+
+| Stage | Deliverables | Acceptance evidence |
+| --- | --- | --- |
+| 05.1 — Public evidence | Verify live recognition, assess integrated main with the existing Scorecard workflow, review findings and add truthful CI/CodeQL status links or badges | Exact revision and official assessment links; no stale score represented as current; no duplicate successful CI |
+| 05.2 — Licensing and distribution readiness | Evaluate REUSE, inventory licenses and notices, review package namespace/trademark and project metadata | Reproducible license checks; verified namespace/rights before publication; no unsupported compliance badge |
+| 05.3 — Coverage and quality | Measure coverage across actual runtime modules, identify untested security branches, add focused regressions; evaluate free Codecov/SonarQube alternatives only where useful | Defined coverage denominator, recorded baseline and change-specific results; meaningful tests rather than metric optimization |
+| 05.4 — Security and recognition maturity | Review current official Silver and OSPS Level 2 criteria, risk-based fuzzing, dependency and governance evidence, pilot onboarding | Criterion-by-criterion evidence and explicit gaps; actual independent review/contributors where required, no fabricated attestations |
+| 05.5 — Verifiable release | Plan and test packaging, SBOM, integrity and OIDC provenance, SLSA evidence and reproducible dry run; design an evidence-bound preflight result badge | Reviewed candidate and artifacts; verified provenance where supported; immutable references; no claim beyond demonstrated level |
+| 05.6 — External alpha and feedback | Safe offline onboarding and external pilots, release notes, support/security reporting and launch communication | Explicit release authorization, all release gates passed, published artifacts verified after publication, actual feedback distinguished from planned outreach |
+
+Workstreams 05.1–05.4 can inform one another. Start with the existing baseline and high-value improvements; do not delay a useful alpha solely for badges that depend on community maturity. Distribution still requires all applicable safety and release gates.
+
+## Evidence and badge discipline
+
+- Use official current criteria when implementing a recognition assessment; distinguish project-reported practices, workflow status, third-party assessment and cryptographic provenance.
+- A successful CodeQL workflow is not a zero-alert claim. A high coverage percentage does not certify correctness. An adoption badge is not a protection guarantee.
+- The static adoption badge already documents its limited meaning. A future dynamic preflight result badge must bind a real advisory outcome to a reviewed revision, defined scope and evidence freshness; missing, stale or unverifiable results must not appear as passing. Do not expose sensitive target identity or credentials.
+- Assess Scorecard on the public default branch after integration; reuse the existing pinned workflow if it still meets requirements. Record point-in-time results and actual remediation, not a target score as an achievement.
+- Preserve all historical validation links and update [recognition](security/recognition.md), [status](../PROJECT_STATUS.md), [README](../README.md), [roadmap](../ROADMAP.md) and [changelog](../CHANGELOG.md) as applicable.
+
+## Cost, trust and release gates
+
+Use only dev and main upstream, with reviewed integration PRs. Maintain free-tier-only operation and no new paid subscription or resource. Verify quotas, permissions and terms before connecting a third-party service; obtain explicit approval before account/organization enrollment or external publication. Reuse successful CI for the exact technical tree, batch coherent changes, run focused tests for technical changes and reserve the full matrix for milestones and relevant compatibility changes.
+
+Use synthetic and independently enrolled disposable resources. Do not reset or repeat the completed Neon lab, test production/customer infrastructure, provide agent-visible writer credentials, add automatic signing or retries of uncertain writes, or expand the executor into generic SQL or shell execution. No external pilot may imply production readiness. Phase 06 integrations remain separate.
+
+Before alpha publication, record namespace and trademark clearance, actual supported package surfaces, frozen build and install checks, relevant full compatibility, reviewed security findings, licensing and notices, artifact and SBOM verification, provenance, immutable tag, accurate release notes, and explicit maintainer release authorization. See [release policy](release-policy.md). No automatic publication or public release is authorized by this plan.
+
+## Definition of done
+
+A developer outside Nexotiva can understand the problem, evaluate an offline example, install a reviewed alpha, inspect the actual trust boundaries, reproduce relevant evidence, and report problems through a documented channel. Recognition claims, package status and adoption evidence are current and verifiable. A release is not a production-readiness claim.
+
+## First action
+
+Integrate the authorized source PR #12 through its mandatory check. Begin 05.1 on the integrated baseline using the existing recognition inventory and official current criteria. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release; do not repeat an already successful compatibility matrix.

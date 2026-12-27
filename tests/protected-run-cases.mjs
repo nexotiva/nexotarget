@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import {Readable} from 'node:stream';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {executionFixture} from './executor-fixtures.mjs';
+import {RunReport} from '@nexotiva/nexotarget-schemas';
+import {runProtected,formatRunReport} from '../packages/cli/dist/protected-run.js';
+import {runCli} from '../packages/cli/dist/index.js';
+const stream=x=>Readable.from([Buffer.from(JSON.stringify(x),'utf8')]);
+const noLaunch=async()=>assert.fail('Unexpected worker handoff');
+const target=(handle,port,id)=>({provider:'postgresql',handle,host:'127.0.0.1',port,database:'fixture_app',role:'nexotarget_executor',
+  databaseOid:'16384',caFile:join(tmpdir(),'fixture-'+handle+'.pem'),caSha256:id.repeat(64),authorityId:'fixture',endpointId:'ep-'+handle,systemIdentifier:'123'+port});
+const registrations=[target('stage',55431,'a'),target('other',55432,'b')];
+const v={schemaVersion:1,decision:'ALLOW',reasonCode:'POLICY_MATCH',expectedEnvironment:'staging',resolvedEnvironment:'staging',mode:'enforce',
+  protectionLevel:'verification',enforcement:false,executionPermitted:false,operationExecuted:false,exitCode:0};
+const committed={schemaVersion:1,protectionLevel:'protected_executor',enforcement:true,verification:v,outcome:'COMMITTED',
+  reasonCode:'COMMIT_CONFIRMED',executionPermitted:true,operationExecuted:true,exitCode:0};
+const blocked={...committed,verification:null,outcome:'BLOCKED',reasonCode:'INVALID_APPROVAL',executionPermitted:false,operationExecuted:false,exitCode:1};
+const uncertain={...committed,outcome:'INDETERMINATE',reasonCode:'COMMIT_UNCERTAIN',operationExecuted:null,exitCode:2};
+const reply=(r,patch={})=>({stdout:JSON.stringify(r),stderr:'',exitCode:r.exitCode,...patch});
+const noSubmit=(r,reason)=>{RunReport.parse(r);assert.equal(r.handoff,'NOT_SUBMITTED');assert.equal(r.reasonCode,reason);assert.equal(r.operationExecuted,false);assert.equal(r.exitCode,2);};
+const lost=r=>{RunReport.parse(r);assert.equal(r.handoff,'UNCONFIRMED');assert.equal(r.operationExecuted,null);assert.match(formatRunReport(r,false),/Do not retry/);};
+
+async function fixture(fn,patch=x=>x){
+  const dir=await mkdtemp(join(tmpdir(),'nx-run-'));
+  try{
+    const ef=executionFixture(registrations,async()=>undefined),{request,artifact,approval}=ef.operation();
+    const raw=patch({schemaVersion:1,principalId:ef.options.principalId,policy:ef.policy,actualHandle:'stage',approvalPublicKey:ef.options.approvalPublicKey,
+      registrations:registrations.map(t=>({...t,passwordEnv:t.handle==='stage'?'NEXOTARGET_STAGE_WRITER_PASSWORD':'NEXOTARGET_OTHER_WRITER_PASSWORD'}))});
+    const path=join(dir,'operator.json');
+    await writeFile(path,JSON.stringify(raw),{mode:0o600,flag:'wx'});
+    const env={NEXOTARGET_PHASE04_OPERATOR_CONFIG:path,NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PROTECTED_RUN:'YES',
+      NEXOTARGET_STAGE_WRITER_PASSWORD:'fixture-private-stage',NEXOTARGET_OTHER_WRITER_PASSWORD:'fixture-private-other',
+      NEXOTARGET_UNUSED_API_KEY:'fixture-unused',NODE_OPTIONS:'--require untrusted.cjs',NEXOTARGET_SIGNING_KEY:'fixture-signer'};
+    await fn({request,artifact,approval},env,raw);
+  }finally{await rm(dir,{recursive:true,force:true});}
+}
+export function registerProtectedRunCases(test){
+  test('Protected CLI requires explicit execute and separate operator opt-in; no input read',async()=>{
+    const o=await runCli(['run']);assert.equal(o.exitCode,2);
+    const child=spawnSync(process.execPath,[fileURLToPath(new URL('../packages/cli/dist/bin.js',import.meta.url)),'run','--execute','--format','json'],
+      {encoding:'utf8',env:process.platform==='win32'?{SystemRoot:process.env.SystemRoot??'C:\\Windows'}:{},input:'',timeout:10000,shell:false});
+    assert.equal(child.status,2,child.stderr);noSubmit(JSON.parse(child.stdout),'OPERATOR_OPT_IN_REQUIRED');
+  });
+  test('Run refuses absent opt-in, TLS override and relative operator config before reading',async()=>{
+    for(const env of [{},{NEXOTARGET_PROTECTED_RUN:'YES',NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE04_OPERATOR_CONFIG:'relative.json'},
+      {NEXOTARGET_PROTECTED_RUN:'YES',NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE04_OPERATOR_CONFIG:join(tmpdir(),'x.json'),NODE_TLS_REJECT_UNAUTHORIZED:'0'}])
+      noSubmit(await runProtected(env,stream({}),noLaunch),'OPERATOR_OPT_IN_REQUIRED');
+  });
+  test('Run accepts only exact typed envelope, bounded UTF-8 and no injected configuration',()=>fixture(async(e,env)=>{
+    for(const input of [{...e,operator:{}},{...e,request:{...e.request,actualHandle:'other'}},{...e,artifact:{...e.artifact,sql:'secret'}},
+      {...e,approval:{...e.approval,signature:'short'}},null])noSubmit(await runProtected(env,stream(input),noLaunch),'INVALID_ENVELOPE');
+    for(const input of [Buffer.alloc(65537,97),Buffer.from([0xff]),Buffer.from('{')])
+      noSubmit(await runProtected(env,Readable.from([input]),noLaunch),'INVALID_ENVELOPE');
+  }));
+  test('Run rejects unsupported operations, observe mode and production before handoff',()=>fixture(async(e,env)=>{
+    for(const patch of [{environment:'production'},{mode:'observe'},{operation:'read_metadata'}])
+      noSubmit(await runProtected(env,stream({...e,request:{...e.request,...patch}}),noLaunch),'UNSUPPORTED_REQUEST');
+  }));
+  test('Run rejects unsafe or incomplete operator configuration and missing writer secret',async()=>{
+    await fixture(async(e,env)=>noSubmit(await runProtected({...env,NEXOTARGET_STAGE_WRITER_PASSWORD:undefined},stream(e),noLaunch),'INVALID_OPERATOR_CONFIG'));
+    for(const patch of [x=>({...x,actualHandle:'unknown'}),x=>({...x,extra:true}),x=>({...x,approvalPublicKey:'not a key'}),
+      x=>({...x,registrations:x.registrations.map(t=>({...t,role:'postgres'}))}),x=>({...x,policy:{...x.policy,revisionDigest:'0'.repeat(64)}}),
+      x=>({...x,policy:{...x.policy,state:'untrusted'}})])
+      await fixture(async(e,env)=>noSubmit(await runProtected(env,stream(e),noLaunch),'INVALID_OPERATOR_CONFIG'),patch);
+  });
+  test('Supervisor sends one exact reviewed envelope and descriptor snapshot, only selected credentials',()=>fixture(async(e,env,raw)=>{
+    let calls=0;
+    const r=await runProtected(env,stream(e),async(payload,childEnv)=>{
+      calls++;assert.deepEqual(JSON.parse(payload),{operator:raw,envelope:e});
+      assert.equal(childEnv.NEXOTARGET_STAGE_WRITER_PASSWORD,'fixture-private-stage');
+      for(const key of ['NEXOTARGET_OTHER_WRITER_PASSWORD','NEXOTARGET_UNUSED_API_KEY','NODE_OPTIONS','NEXOTARGET_SIGNING_KEY','NEXOTARGET_PHASE04_OPERATOR_CONFIG'])
+        assert.equal(Object.hasOwn(childEnv,key),false);
+      return reply(committed);
+    });
+    assert.equal(calls,1);assert.equal(r.handoff,'RESULT');assert.equal(r.operationExecuted,true);assert.equal(r.exitCode,0);
+    assert.ok(!JSON.stringify(r).includes('fixture-private'));assert.ok(!JSON.stringify(r).includes('approvalPublicKey'));
+  }));
+  test('Supervisor preserves canonical refusal, failure and commit uncertainty without retries',()=>fixture(async(e,env)=>{
+    const failed={...blocked,outcome:'FAILED',reasonCode:'EXECUTION_FAILED',exitCode:2};
+    for(const result of [blocked,failed,uncertain]){
+      let calls=0;const r=await runProtected(env,stream(e),async()=>{calls++;return reply(result);});
+      assert.equal(calls,1);assert.equal(r.handoff,'RESULT');assert.deepEqual(r.execution,result);assert.equal(r.operationExecuted,result.operationExecuted);
+      if(result.operationExecuted===null)assert.match(formatRunReport(r,false),/Do not retry/);
+    }
+  }));
+  test('Supervisor never fabricates a denial or success after missing, malformed or inconsistent worker result',()=>fixture(async(e,env)=>{
+    for(const bad of [null,{stdout:'private malformed text',stderr:'',exitCode:0},reply(committed,{exitCode:1}),reply(committed,{stderr:'private stderr'}),
+      reply({...committed,verification:null}),reply({...committed,verification:{...v,resolvedEnvironment:'development'}}),reply(committed,{stdout:'x'.repeat(8193)})]){
+      let calls=0;const r=await runProtected(env,stream(e),async()=>{calls++;return bad;});
+      assert.equal(calls,1);lost(r);assert.ok(!JSON.stringify(r).includes('private'));
+    }
+    let calls=0;const r=await runProtected(env,stream(e),async()=>{calls++;throw Error('private worker failure');});assert.equal(calls,1);lost(r);
+  }));
+  test('Protected CLI rejects request-selected worker, config, SQL, live and duplicate flags',async()=>{
+    const runtime={env:{},nodeVersion:'24.0.0',ports:{},protectedRun:async()=>assert.fail('Unexpected run')};
+    for(const flags of [['--config','x'],['--sql','x'],['--worker','x'],['--live'],['--execute'],['--format','json','--format','human']]){
+      const result=await runCli(['run','--execute',...flags],runtime);assert.equal(result.exitCode,2);
+    }
+  });
+  test('RunReport rejects contradictory outer flags and retains distinct advisory contract',()=>{
+    assert.equal(RunReport.safeParse({schemaVersion:1,kind:'protected_run',handoff:'RESULT',reasonCode:'WORKER_RESULT',execution:committed,operationExecuted:false,exitCode:0}).success,false);
+    assert.equal(RunReport.safeParse(v).success,false);
+  });
+}

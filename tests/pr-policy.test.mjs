@@ -95,3 +95,12 @@ test('DCO fails closed when base changes',async()=>{
  const p={...pr,base:{...pr.base,ref:'dev'}};
  await assert.rejects(dcoGate(async()=>({...p,base:{...p.base,sha:c}}),p),/PR changed/);
 });
+
+test('Action metadata is scan/matrix relevant and requires its actual CI assertion',()=>{
+ assert.equal(plainDoc(item('action.yml')),false);
+ assert.ok(scanRelevant(item('action.yml')));assert.ok(needsMatrix([item('action.yml',a)],[item('action.yml',b)]));
+ assert.equal(validCI(jobs,false,true),false);
+ const withAction=[{...jobs[0],steps:[...jobs[0].steps,{name:'Assert composite Action refusal and outputs',conclusion:'success'}]}];
+ assert.equal(validCI(withAction,false,true),true);
+ assert.equal(validCI([{...withAction[0],steps:withAction[0].steps.map(s=>s.name==='Assert composite Action refusal and outputs'?{...s,conclusion:'skipped'}:s)}],false,true),false);
+});

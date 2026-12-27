@@ -1,9 +1,20 @@
 # Agent instructions
 
-This repository is the independent NexoTarget project. Use TypeScript strict, pnpm workspaces, Vitest and the canonical Zod contracts. Keep public documentation in English.
+NexoTarget is an independent open-source project. Use strict TypeScript, pnpm workspaces, Vitest and canonical Zod contracts. Public documentation is in English.
 
-Never modify operator policies, fabricate evidence, approve your own operations or connect to real resources during tests. Do not add arbitrary shell/SQL execution, privileged workflows, runtime telemetry, or use proprietary Nexotiva code. The current evaluator is advisory only, even for an ALLOW or mode=enforce. A valid schema is not authentication.
+## Boundaries
+- Never fabricate evidence, self-approve operations, select operator trust/actual routes from agent input, or connect to real resources during automated tests.
+- Advisory ALLOW (even enforce mode) is not execution permission. The protected worker supports only the existing typed reviewed sandbox DDL with independent Ed25519 approval, same-session validation and durable replay ledger.
+- Never expose writer or signer credentials, add generic shell/SQL execution, privileged contributor workflows, telemetry, proprietary Nexotiva code or automatic uncertain retries.
+- Keep the Action advisory and the hook cooperative ask/deny; no broad enforcement or shipped MCP claim.
+- Use only independently enrolled disposable targets and free-tier resources. Never repeat or reset the completed Neon lab. No paid resources without explicit approval.
 
-Use only `dev` for development and `main` for validated changes in the upstream repository. Always update README.md and the relevant documentation. Run pnpm check and pnpm schema. Record architectural changes in DECISIONS.md or an ADR, update PROJECT_STATUS.md and describe missing tests honestly. Do not publish packages, releases or merge into main without maintainer authorization.
+## Workflow
+- Upstream branches: dev and main only. Develop on dev; merge to main via mandatory integration gate after validation and explicit maintainer authorization. Do not bypass required checks. No publication without separate approval.
+- Batch coherent changes, update README when user-facing behavior changes, record decisions, current status, roadmap and changelog as applicable.
+- Use frozen install, pnpm check and pnpm schema for technical changes. Reuse relevant valid CI evidence for Markdown-only changes. Reserve full matrix for milestones, release/platform/dependency/runtime changes; do not rerun successful jobs unnecessarily.
+- Record actual tests, limitations and missing evidence honestly. See [CI policy](docs/architecture/ci.md) and [trust boundaries](docs/security/trust-boundaries.md).
 
-Avoid duplicate Actions runs. Batch related code and docs into a single dev commit. Prefer the existing CI results; reserve the complete matrix for milestone, runtime, platform or dependency changes. Never rerun successful jobs without a relevant reason. See docs/architecture/ci.md.
+## Current milestone
+
+Phase 04 development complete, six compatibility jobs and primary CI passed on the final technical candidate. The maintainer expressly authorized synchronizing the validated pre-alpha source via PR #12 under the mandatory integration gate. Latest maintainer offline smoke and alert review are pending and remain required for formal acceptance and alpha readiness; never claim these checks passed. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for current gates. Phase 05 preparation is authorized; see [plan](docs/phase-05-plan.md). Begin technical changes on the integrated baseline, without paid resources or release publication.

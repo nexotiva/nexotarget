@@ -1,6 +1,6 @@
 # Release policy
 
-No user release, npm package or tag has been published. The current main milestone is an internal advisory foundation. This policy does not claim that a release has occurred.
+No user release, npm package or tag has been published. The project is a pre-alpha source candidate; see [current status](../PROJECT_STATUS.md) for main integration and acceptance. Integration is not release authorization.
 
 - Use unique SemVer identifiers (MAJOR.MINOR.PATCH and pre-release identifiers such as 0.1.0-alpha.1). Never reuse a version or move a published tag.
 - Maintainers develop on dev and integrate validated changes to main by PR; only a separately authorized, validated main commit can be tagged v<version> and published.

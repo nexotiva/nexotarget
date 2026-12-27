@@ -1,59 +1,138 @@
+<div align="center">
+
 # NexoTarget
 
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
-[![OpenSSF Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
-
-**Verify before you execute.**
+### Verify before you execute.
 
 Execution target verification for developers, AI agents and automation.
 
-> **Pre-alpha:** only the decision model and contracts exist. No adapter, CLI, protected executor, package or release is available. Do not rely on this code to protect real infrastructure.
+[![NexoTarget pre-alpha](assets/badges/nexotarget-pre-alpha.svg)](PROJECT_STATUS.md)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
+[![OSPS Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
 
-NexoTarget compares operator-authorized intent with a resolved resource identity, trusted policy and evidence. Even an ALLOW from the current decision engine is advisory: it does not authorize execution.
+[Quickstart](#quickstart) · [How it works](#how-it-works) · [Integrations](#integrations) · [Our story](docs/STORY.md) · [Documentation](docs/README.md)
 
-The first planned demonstration is a reviewed PostgreSQL migration intended for staging with a connection pointing to production. A future isolated executor must reject the mismatch without writing to either database.
+An open-source project by [Nexotiva](https://nexotiva.com.br).
 
-## Foundation milestone
+</div>
 
-Phase 01 technical foundation validated on Linux, macOS and Windows with Node.js 24 and 26 using frozen dependencies. The [final CI run](https://github.com/nexotiva/nexotarget/actions/runs/51892118343) passed all six jobs, including the primary runner's 74-test suite, generated-schema check and dependency audit. This is an internal advisory foundation, not a product release or enforcement guarantee.
+---
 
-## Development
+## The right action. The wrong destination.
 
-Use Node.js 24 or 26 and pnpm 10.24.0. Dependencies are pinned in the reviewed pnpm lockfile. Use frozen installs; never bypass lockfile validation.
+An AI agent can generate a valid database migration. A developer can review it. A CI workflow can be ready to run it.
+
+But what if the connection points to the wrong database?
+
+NexoTarget helps answer a question that is easy to overlook:
+
+**Is the destination of this operation really the one we intended?**
+
+| Intended destination | Actual destination | Advisory decision |
+| :--- | :--- | :--- |
+| Staging | Matching staging | `ALLOW / POLICY_MATCH` |
+| Staging | Different enrolled destination | `DENY / TARGET_MISMATCH` |
+
+NexoTarget compares the intended operation with independently enrolled resource identity, trusted policy and fresh evidence. A database name or an environment label alone is not proof of identity.
+
+> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Final maintainer acceptance is tracked in the [project status](PROJECT_STATUS.md). No npm package or public release is available yet. Not intended for production.
+
+## Quickstart
+
+Try the synthetic offline demo. No database, API key, AI account or cloud service is required.
+
+**Prerequisites:** Git, Node.js 24 or 26 and pnpm 10.24.0.
 
 ```sh
+git clone https://github.com/nexotiva/nexotarget.git
+cd nexotarget
+git switch dev
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm check
-pnpm schema
+pnpm build
+pnpm --silent cli demo
 ```
 
-Development takes place on `dev`; validated changes enter `main` by pull request. Do not create feature branches in this repository.
+Expected output:
 
-Generated [request](packages/schemas/json-schema/request.schema.json) and [result](packages/schemas/json-schema/result.schema.json) schemas are available for tooling; they do not grant execution authority.
+```text
+NEXOTARGET — synthetic offline demonstration
+Matching staging: ALLOW / POLICY_MATCH
+Wrong destination: DENY / TARGET_MISMATCH
+No real resources or credentials used. No operation executed.
+```
 
-Start with the [quickstart and synthetic demo](docs/getting-started/quickstart.md), [API and reason codes](docs/architecture/api.md) and [release policy](docs/release-policy.md). To report bugs or request improvements, use [GitHub Issues](https://github.com/nexotiva/nexotarget/issues/new/choose); see SECURITY.md for private reports.
+Run `pnpm cli doctor` for read-only diagnostics, or `pnpm --silent cli demo --format json` for the machine-readable result. Use a reviewed immutable commit when evaluating or integrating the source.
 
-See [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md), [security boundaries](docs/security/trust-boundaries.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [open source recognition plan](docs/security/recognition.md).
+[Full quickstart →](docs/getting-started/quickstart.md)
 
-Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).
+## How it works
 
-### CI policy
+```mermaid
+flowchart TD
+    A["Intended operation"] --> D["Verify target"]
+    B["Actual resource identity"] --> D
+    C["Trusted policy and fresh evidence"] --> D
+    D --> E["Advisory decision and reason"]
+```
 
-Routine code changes run one Linux / Node 24 validation. The `dev` push is the single source of CI for upstream changes; PRs into `main` and pushes to `main` do not duplicate the same suite. External PRs into `dev` receive their own validation. Markdown-only changes do not trigger the suite. Full Node 24/26 and Linux/macOS/Windows coverage is required at milestones, runtime or dependency changes, and before the first foundation merge; request it with `[ci full]` in a trusted `dev` commit or the manual compatibility input when available. See [CI policy](docs/architecture/ci.md).
+The advisory decision is intentionally separate from execution. An `ALLOW` is **not** permission to execute.
 
+For one supported typed operation, an independent operator can use the separate protected worker. It requires a signed approval, verifies the enrolled destination within the transaction and prevents replay through a durable approval ledger. If the outcome is uncertain, it stops and requires independent reconciliation rather than retrying.
 
-Phase 01.1 [CI](https://github.com/nexotiva/nexotarget/actions/runs/51894933313) passed 80/80 shared tests on Ubuntu/Node 24, with frozen installation, schema consistency and no known vulnerabilities reported by the dependency audit. Native coverage of the three compiled workspace index modules was 100% lines, 100% functions and 93.94% branches. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/51894933371) completed and uploaded SARIF results; the maintainer reported zero open alerts on dev after reviewing the alert view. Both runs evaluated commit `85ab8e301153487ca041283c1b2d18a61eac04f6`. No full compatibility matrix was repeated for this test/documentation change.
+[Understand the trust boundaries →](docs/security/trust-boundaries.md)
 
-Security analysis: CodeQL is configured on relevant dev source changes and on demand. Run `pnpm demo` after the build for an offline synthetic example. To measure coverage use `pnpm build` then `pnpm test:coverage` instead of rerunning the same suite. OpenSSF Best Practices Passing awarded (maintainer received the award notice on 2026-12-26); see [project 18723](https://www.bestpractices.dev/en/projects/18723) for the live status. The badge recognizes reported practices and does not certify production readiness or the absence of vulnerabilities. See [criteria evidence](docs/security/openssf-passing.md).
+## Integrations
 
-## Phase 01.2 — Consolidation
+| Interface | What it does | Get started |
+| :--- | :--- | :--- |
+| **CLI and SDK** | Diagnose prerequisites and verify read-only PostgreSQL/Neon identities | [CLI guide](docs/getting-started/cli.md) · [API](docs/architecture/api.md) |
+| **GitHub Actions** | Advisory preflight for trusted, protected CI workflows | [Action guide](docs/getting-started/github-action.md) |
+| **Claude Code** | Cooperative native HTTP hook for scoped typed calls; ask or deny | [Hook guide](docs/getting-started/claude-code.md) |
+| **Protected run** | Execute one independently approved empty sandbox table operation through a separate trusted worker | [Operator guide](docs/getting-started/protected-run.md) |
 
-The initial medium CodeQL finding was remediated by removing event-file reads, validating scalar PR metadata and restricting API requests to fixed HTTPS endpoints. [CI 51966253756](https://github.com/nexotiva/nexotarget/actions/runs/51966253756) and [CodeQL 51966253647](https://github.com/nexotiva/nexotarget/actions/runs/51966253647) passed at `954f9edb870ce6734dc57999602e13fad065a51a` (80 product + 14 policy tests, frozen install, schema consistency, no known dependency vulnerabilities reported). The maintainer confirmed 0 open / 1 closed CodeQL alert on dev; private alert state was not independently verified. The earlier [six-job matrix](https://github.com/nexotiva/nexotarget/actions/runs/51960220282) passed at `875630ccb1149aed994f0b6cd11e05659579f91c`; product/runtime/dependency inputs were unchanged by the policy-script remediation. The initial [Scorecard snapshot](https://github.com/nexotiva/nexotarget/actions/runs/51960220453) scored 6.4/10 on preceding main `a6e49690beb66db7abcb7066b747e1c91b2fd6a7`, not on the current revision.
+**Available scope:** PostgreSQL, Neon and supplementary Git context. The Claude hook does not ship an external MCP adapter. General SQL execution, deployment execution, production enforcement and public package distribution are outside the current scope.
 
-The integration gate was validated in [run 51968616203](https://github.com/nexotiva/nexotarget/actions/runs/51968616203) and made mandatory on `main` with strict up-to-date enforcement and no bypass actors. [PR #7](https://github.com/nexotiva/nexotarget/pull/7) merged under these rules. Documentation PRs [#8](https://github.com/nexotiva/nexotarget/pull/8), [#9](https://github.com/nexotiva/nexotarget/pull/9) and [#10](https://github.com/nexotiva/nexotarget/pull/10) also passed the gate (runs 51971173559, 51971321354 and 51971769635). DCO has unit-test evidence but no live contribution PR validation yet.
+## Built with evidence
 
-## OpenSSF recognition
+| **236** | **6/6** | **Apache-2.0** |
+| :---: | :---: | :---: |
+| Automated tests passed in primary CI | Compatibility jobs passed | Open-source license |
 
-The authenticated Work session reported successful submission of all 24 Baseline Level 1 controls (v2026.08.28) and verification of the award on 2026-12-26. The maintainer's subsequent account screenshot confirms Passing, but does not show Baseline status. The follow-up reviewer could not retrieve project 18723's live Baseline page or SVG independently. The [official live Baseline badge](https://www.bestpractices.dev/projects/18723/baseline) is authoritative for current status; see [OpenSSF's embedding guide](https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system/). Do not represent a reported-practices badge as an independent security audit or a production-readiness guarantee.
+The final development candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, with 15 additional governance tests in the primary job. CodeQL execution, disposable PostgreSQL/Git integration and dependency audit also passed.
 
-See the [Baseline evidence worksheet](docs/security/openssf-baseline.md), [Scorecard assessment](docs/security/scorecard-assessment.md), [completion checklist](docs/phase-01-completion.md) and [Phase 02 specification](docs/phase-02-specification.md). Remaining: reconcile private founder documents outside the public repository; obtain explicit maintainer approval of Phase 02; exercise DCO on a genuine contribution PR when available; revisit release-conditioned controls and namespace/trademark checks before distribution. No release or Phase 02 implementation is authorized by this documentation change.
+- [Compatibility and CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685)
+- [CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52008256703)
+- [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
+
+These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
+
+## Why we built NexoTarget
+
+We believe that as software becomes more capable of taking action, verifying **where** that action will happen should become a first-class part of the developer experience.
+
+NexoTarget started within Nexotiva Open Source as an effort to turn that idea into something useful, inspectable and testable.
+
+Not a general-purpose firewall. Not another agent framework. A focused project built around the moment before an operation.
+
+[Read our story →](docs/STORY.md)
+
+## Explore and contribute
+
+| Learn | Participate |
+| :--- | :--- |
+| [Documentation index](docs/README.md) | [Contribution guide](CONTRIBUTING.md) |
+| [Architecture and contracts](docs/architecture/contracts.md) | [Report an issue or share an idea](https://github.com/nexotiva/nexotarget/issues/new/choose) |
+| [Current status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md) | [Governance](GOVERNANCE.md) |
+| [Decisions](DECISIONS.md) · [Changelog](CHANGELOG.md) | [Official adoption badges](docs/getting-started/badges.md) |
+
+Contributions, feedback and reproducible examples are welcome. Please report vulnerabilities privately through the [security policy](SECURITY.md). Development uses `dev`; validated changes enter `main` through the required integration gate. Use frozen dependencies and the [CI policy](docs/architecture/ci.md).
+
+---
+
+<div align="center">
+
+**Build with intent. Verify with evidence.**
+
+[Nexotiva](https://nexotiva.com.br) · [Our story](docs/STORY.md) · [Apache-2.0 License](LICENSE)
+
+</div>

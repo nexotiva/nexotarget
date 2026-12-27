@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="28" viewBox="0 0 184 28" role="img" aria-labelledby="title">
+  <title id="title">NexoTarget: Pre-alpha</title>
+  <defs><clipPath id="r"><rect width="184" height="28" rx="5"/></clipPath></defs>
+  <g clip-path="url(#r)"><rect width="184" height="28" fill="#152237"/><rect x="105" width="79" height="28" fill="#245cc8"/></g>
+  <g fill="none" stroke="#a9d7ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 8V5h5 M21 8V5h-5 M8 20v3h5 M21 20v3h-5"/><path d="m11 14 3 3 6-7"/>
+  </g>
+  <g fill="#fff" font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle">
+    <text x="64" y="18" font-weight="600">NexoTarget</text><text x="144.5" y="18">Pre-alpha</text>
+  </g>
+</svg>

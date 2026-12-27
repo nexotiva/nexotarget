@@ -1,0 +1,44 @@
+# Validation evidence
+
+Updated 2026-12-26. This record separates verified CI results from maintainer-reported evidence and pending checks. It is not a certification or an independent security audit.
+
+## Final Phase 04 technical tree
+
+- Technical commit: [9e900f50b1ab5feed913abbf58025ffa9850564a](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a).
+- [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685): completed successfully. 221 product tests in each of six Linux/macOS/Windows Node 24/26 jobs; primary Ubuntu/24 additionally passed 15 governance tests (236 total), frozen build, generated schemas and lockfile, disposable PostgreSQL/Git integration, actual Action refusal and dependency audit (no known vulnerabilities reported).
+- [macOS/24](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804286294) and [macOS/26](https://github.com/nexotiva/nexotarget/actions/runs/52008256685/job/160804285956): 9 test files and 221 tests passed each, after queue delay. Historical compatibility gap closed.
+- Protected CLI refused wrong target and forged signature; two workers raced one signed approval with exactly one commit; reference worker refused replay. Independent disposable fixture administrator checks confirmed one approved staging table and one ledger entry, alternate target unchanged. No live cloud writes.
+- [CodeQL 52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703): successful analysis on the same technical commit. Current alert-view review still pending; connector cannot retrieve private alert list. Prior clean reviews are not current alert evidence.
+- Later Markdown-only commits record the same unchanged technical evidence. Final maintainer offline smoke remains pending. See [acceptance checklist](../phase-04-plan.md).
+
+## Earlier milestones
+
+| Scope | Verified / reported outcome | Evidence |
+| --- | --- | --- |
+| Phase 01 foundation | 6/6 compatibility jobs; 74 tests in primary CI | [CI 51892118343](https://github.com/nexotiva/nexotarget/actions/runs/51892118343), [completion](../phase-01-completion.md) |
+| Phase 01.2 | Integration policy active; Passing confirmed; Baseline reported; initial Scorecard 6.4/10 on historical main | [recognition](../security/recognition.md), [Scorecard](../security/scorecard-assessment.md) |
+| Phase 02 | Read-only disposable PostgreSQL/Neon and Git evidence; historical macOS gap superseded | [specification](../phase-02-specification.md) |
+| Phase 03 | 178 tests; independent live disposable Neon acceptance and administrator reconciliation; maintainer confirmed zero open alerts for that revision | [CI 51998253002](https://github.com/nexotiva/nexotarget/actions/runs/51998253002), [CodeQL 51998252976](https://github.com/nexotiva/nexotarget/actions/runs/51998252976), [specification](../phase-03-specification.md) |
+| 04.1 | 196 tests; Windows offline Doctor/demo, maintainer clean review | [CI 52000397819](https://github.com/nexotiva/nexotarget/actions/runs/52000397819), [CodeQL 52000397811](https://github.com/nexotiva/nexotarget/actions/runs/52000397811) |
+| 04.2 | 210 tests; actual Action refusal and disposable verification, maintainer clean review | [CI 52002048993](https://github.com/nexotiva/nexotarget/actions/runs/52002048993), [CodeQL 52002049104](https://github.com/nexotiva/nexotarget/actions/runs/52002049104) |
+| 04.3 | 224 tests; loopback PostgreSQL; Windows VS Code native failure block and active UNTRUSTED_TOOL, maintainer clean review | [CI 52003200383](https://github.com/nexotiva/nexotarget/actions/runs/52003200383), [CodeQL 52003200452](https://github.com/nexotiva/nexotarget/actions/runs/52003200452) |
+
+Phase 04.3 smoke initially failed to load the hook; isolated workspace-local settings and reload corrected it. Terminal-client runtime and live external MCP adapter are not accepted. Phase 03 Neon lab is completed and must not be rerun/reset. No production claims.
+
+## Preserved full chronology
+
+The following immutable pre-cleanup snapshots retain every detailed decision, prior failure, remediation, acceptance record and link. They are historical evidence; their intermediate pending statements do not supersede the current status.
+
+- [README.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/README.md)
+- [PROJECT_STATUS.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/PROJECT_STATUS.md)
+- [ROADMAP.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/ROADMAP.md)
+- [DECISIONS.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/DECISIONS.md)
+- [CHANGELOG.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/CHANGELOG.md)
+- [AGENTS.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/AGENTS.md)
+- [docs/phase-04-plan.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/phase-04-plan.md)
+
+See also the phase specifications and security worksheets linked above; no evidence is deleted from Git history.
+
+## Source integration decision
+
+On 2026-12-26, after the final compatibility and CodeQL workflow evidence was verified and the missing manual evidence disclosed, the maintainer expressly requested synchronization of main. The exact technical tree must remain unchanged and the required integration gate must pass. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is the integration record. Final manual smoke and current CodeQL alert-view review remain unreported and must be recorded for formal acceptance and before alpha publication.

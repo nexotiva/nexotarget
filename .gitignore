@@ -9,3 +9,8 @@ coverage/
 *.log
 
 .vitest/
+
+# Operator-owned lab configuration (never commit credentials or CA keys).
+nexotarget.local.json
+*.local.pem
+*.local.key
