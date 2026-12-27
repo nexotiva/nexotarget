@@ -5,15 +5,15 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {coverageArguments,operationalSources,trackedSources,parseCoverage,buildSourceReport} from './coverage-report.mjs';
 
-export function listTrackedSources(root){
+export function listTrackedSources(root,platform=process.platform,execute=execFileSync){
   const args=['ls-files','-z','--',':(glob)packages/*/src/**/*.ts',...operationalSources];
   const options={cwd:root,encoding:'utf8',timeout:10000,shell:false};
   // Standard system installations only; fail closed rather than search PATH.
-  if(process.platform==='win32')return execFileSync('C:\\Program Files\\Git\\cmd\\git.exe',args,{
+  if(platform==='win32')return execute('C:\\Program Files\\Git\\cmd\\git.exe',args,{
     ...options,env:{SystemRoot:'C:\\Windows',PATH:'C:\\Program Files\\Git\\cmd;C:\\Windows\\System32',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'NUL',GIT_OPTIONAL_LOCKS:'0'}
   }).split('\0');
-  if(process.platform!=='linux'&&process.platform!=='darwin')throw Error('Unsupported coverage platform');
-  return execFileSync('/usr/bin/git',args,{
+  if(platform!=='linux'&&platform!=='darwin')throw Error('Unsupported coverage platform');
+  return execute('/usr/bin/git',args,{
     ...options,env:{PATH:'/usr/bin:/bin',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_OPTIONAL_LOCKS:'0'}
   }).split('\0');
 }

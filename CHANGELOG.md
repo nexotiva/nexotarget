@@ -50,3 +50,8 @@ Detailed history and security remediation records: [immutable changelog](https:/
 - Resolve Git through fixed absolute system locations with a controlled environment; preserve tracked-file inventory and reject stale, missing or incomplete reports.
 - Include coverage.mjs in the native LCOV; require 24 source records; add four driver, five governance and four credential-free reference-worker tests. No product dependencies or quality-setting changes.
 - Prior af4f64e: 267 primary checks and six compatibility jobs passed, Codecov and CodeQL execution passed; SonarQube audit reports 96% new coverage but one S4036 security issue. Focused local 13 tests passed; [final CI](https://github.com/nexotiva/nexotarget/actions/runs/52070299246) passed 280 checks and 6/6 environments. [SonarQube](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) Quality Gate PASSED; native coverage 98.55% lines, 88.85% branches, 93.89% functions across 24 sources. Codecov publication succeeded, separate patch status failed; analyzer UTF-8 review and main baseline remain open.
+
+
+### Codecov Patch diagnosis
+
+The f161768 Patch failure was traced to the two new Windows Git-inventory lines in scripts/coverage.mjs, which were not exercised by the Linux coverage job. The fix adds a controlled cross-platform contract test while preserving fixed executable paths, restricted Git configuration and real LCOV validation.

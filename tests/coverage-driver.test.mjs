@@ -70,3 +70,15 @@ test('Coverage driver never publishes a stale or incomplete report after a failu
     assert.equal(existsSync(join(root,out)),false);
   }
 }));
+
+test('Windows Git inventory uses the fixed executable contract without inherited PATH',()=>fixture(root=>{
+  let observed;
+  const files=listTrackedSources(root,'win32',(file,args,options)=>{
+    observed={file,args,options};
+    return execFileSync('/usr/bin/git',args,{...options,env:{SystemRoot:'C:\\Windows',PATH:'/usr/bin:/bin',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_OPTIONAL_LOCKS:'0'}});
+  });
+  assert.equal(observed.file,'C:\\Program Files\\Git\\cmd\\git.exe');
+  assert.equal(observed.options.env.GIT_CONFIG_GLOBAL,'NUL');
+  assert.equal(observed.options.shell,false);
+  assert.deepEqual(files.filter(Boolean).sort(),[...fixtureFiles].sort());
+}));

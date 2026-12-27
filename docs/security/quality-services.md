@@ -81,3 +81,8 @@ Before push, 13 focused tests passed locally under Node 22.16.0: four driver tes
 ## Third scan and external publication status
 
 [SonarQube Quality Gate](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) PASSED on f161768. [Codecov upload](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537139) succeeded but the separate [patch status](https://app.codecov.io/gh/nexotiva/nexotarget/commit/f1617681b63677f9aaa758284529830d9d69daf6) reports failure. The service percentages and patch cause were not independently retrieved. See [assessment](sonarqube-assessment.md) for analyzer limitations and remaining main baseline work.
+
+
+## Codecov Patch root cause and remediation
+
+For commit f161768, Codecov compared against af4f64e and measured an 85.37% Patch. The uncovered Patch lines were scripts/coverage.mjs:13–14, the Windows fixed-Git branch. The primary coverage job runs on Linux, so those lines were not executed. The remediation tests the branch contract with an injected test executor while retaining the production absolute paths, shell: false, restricted PATH, disabled global/system Git configuration and real LCOV validation. This does not alter Codecov status thresholds or exclude files.

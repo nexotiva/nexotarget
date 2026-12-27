@@ -39,3 +39,10 @@ Phase 05.3 coverage correction: authenticated audit isolated the failed Sonar wa
 Phase 05.3 CI efficiency correction: isolate Ubuntu/24 coverage from the five optional-at-dispatch compatibility jobs. Preserve the required full compatibility gate for CI changes and applicable milestones. The previous 266-check result is valid for its revision; new workflow validation pending.
 
 Phase 05.3 security correction: resolve the single reported S4036 in the coverage driver without altering the gate; include the driver in actual LCOV, add targeted driver/governance/reference regressions and require the 24-source inventory. Previous New Code coverage 96.0% and overall 86.5% are historical maintainer-audited results. [Third scan](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) passed Quality Gate; [CI](https://github.com/nexotiva/nexotarget/actions/runs/52070299246) passed 280 checks and 6/6 compatibility jobs. Review Codecov patch failure, analyzer integrity and latest dashboard metrics; establish main baseline after authorized integration.
+
+
+## Quality gates
+
+- [ ] Revalidate Codecov Patch after the cross-platform coverage-driver test.
+- [x] Preserve SonarQube Quality Gate and the fixed Git executable security remediation.
+- [ ] Establish the trusted SonarQube baseline on main separately; do not change New Code settings to close the Patch issue.
