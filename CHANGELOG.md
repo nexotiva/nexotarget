@@ -2,6 +2,12 @@
 
 All changes below are unreleased. There are no public package versions or tags.
 
+## Unreleased — first-publication bootstrap
+
+- Documented the controlled bootstrap for the still-unpublished `@nexotiva` packages. The workflow accepts `NPM_BOOTSTRAP_TOKEN` only through the protected `npm-release` environment when explicitly dispatched with `bootstrap=true`; no credential or package was created.
+- Corrected the administrative record: `Prevent self-review` is disabled because `einelucas` is the only maintainer; administrative bypass remains disabled.
+- Updated the release workflow's npm CLI to 11.21.0 so the eventual OIDC path can manage the explicit `alpha` dist-tag, while retaining `id-token: write`, artifact hash verification and provenance.
+
 ## Unreleased — pre-alpha MVP
 
 ### Added
