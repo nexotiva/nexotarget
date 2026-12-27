@@ -7,7 +7,10 @@ import {object} from './config.js';
 export const HOOK_PORT=47821;
 export const HOOK_PATH='/pre-tool-use';
 const MAX_BODY=32768,MAX_REQUESTS=32;
-const exact=(v:Record<string,unknown>,keys:string[])=>Object.keys(v).sort().join(',')===[...keys].sort().join(',');
+const exact=(v:Record<string,unknown>,keys:string[])=>{
+  const actual=Object.keys(v);
+  return actual.length===keys.length&&actual.every(key=>keys.includes(key));
+};
 export type HookResponse={hookSpecificOutput:{hookEventName:'PreToolUse';permissionDecision:'ask'|'deny';permissionDecisionReason:string}};
 const response=(decision:'ask'|'deny',reason:string):HookResponse=>({hookSpecificOutput:{
   hookEventName:'PreToolUse',permissionDecision:decision,permissionDecisionReason:reason}});

@@ -37,11 +37,15 @@ export function hasDco(commit) {
   if(typeof author?.name!=='string'||!author.name.trim()||typeof author.email!=='string'||!author.email.trim()) return false;
   const message=commit?.commit?.message;
   if(typeof message!=='string') return false;
-  const paragraphs=message.trimEnd().split(/\r?\n\s*\r?\n/);
-  if(paragraphs.length<2) return false;
-  const block=paragraphs.at(-1);
-  if(!block || !block.split(/\r?\n/).every(l=>/^[A-Za-z0-9-]+:\s+\S.*$/.test(l))) return false;
-  return block.split(/\r?\n/).some(l=>{
+  // Scan the final contiguous trailer block using line boundaries rather than
+  // an unbounded whitespace/backtracking expression. Require an actual body.
+  const lines=message.trimEnd().split(/\r?\n/);
+  let separator=lines.length-1;
+  while(separator>=0&&lines[separator].trim()!=='')separator--;
+  if(separator<1||!lines.slice(0,separator).some(line=>line.trim()!==''))return false;
+  const block=lines.slice(separator+1);
+  if(!block.length||!block.every(l=>/^[A-Za-z0-9-]+:\s+\S.*$/.test(l)))return false;
+  return block.some(l=>{
     const m=/^Signed-off-by:\s+([^<>]+)\s+<([^<>\s]+)>\s*$/.exec(l);
     return !!m && m[1].trim()===author.name.trim() && m[2].toLowerCase()===author.email.toLowerCase();
   });

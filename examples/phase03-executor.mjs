@@ -14,7 +14,9 @@ async function readEnvelope(){
     }
   }finally{clearTimeout(deadline);}
   const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='approval,artifact,request')throw Error('Invalid input');
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid input');
+  const keys=Object.keys(value);
+  if(keys.length!==3||!keys.every(key=>['approval','artifact','request'].includes(key)))throw Error('Invalid input');
   return value;
 }
 async function main(){

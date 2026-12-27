@@ -157,4 +157,12 @@ export function registerResolverCases(test){
     assert.equal((await checkResolved({...request,host:'attacker'},ctx,r,'stage')).reasonCode,'INVALID_REQUEST');
     assert.equal((await checkResolved(request,{...ctx,grant:{...ctx.grant,principalId:'wrong'}},r,'stage')).reasonCode,'SCOPE_MISMATCH');assert.equal(calls,0);
   });
+  test('Registry requires exact own enumerable keys independently of insertion order',async()=>{
+    const reordered=Object.fromEntries(Object.entries(pg).reverse());
+    assert.equal((await create([reordered]).resolve('stage')).state,'verified');
+    const {host,...rest}=pg;
+    assert.throws(()=>create([{...rest,unexpectedHost:host}]));
+    assert.throws(()=>create([Object.assign(Object.create({host}),rest)]));
+    assert.throws(()=>create([{...pg,'host,port':'fixture'}]));
+  });
 }

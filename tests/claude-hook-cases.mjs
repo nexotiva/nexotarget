@@ -115,4 +115,10 @@ export function registerHookCases(test){
     });
   });
   test('Invalid local token fails before starting a listener',async()=>{await assert.rejects(startHookServer({token:'short',live:false,port:0}));});
+  test('Hook refuses joined-key collisions and inherited request fields',async()=>{
+    const input=Object.assign(Object.create({environment:'staging',resource:'db'}),{'environment,resource':'fixture'});
+    denied(await evaluateHook({...event,tool_input:input},true,noCall),'INVALID_REQUEST');
+    const other=Object.assign(Object.create({environment:'staging',resource:'db',artifactDigest:'b'.repeat(64)}),{'artifactDigest,environment':'fixture',resource:'db'});
+    denied(await evaluateHook({...event,tool_name:'mcp__nexotarget_lab__apply_reviewed_migration',tool_input:other},true,noCall),'INVALID_REQUEST');
+  });
 }

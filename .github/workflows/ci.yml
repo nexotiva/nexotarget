@@ -51,7 +51,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(((github.event_name == 'workflow_dispatch' && inputs.compatibility) || (github.event_name == 'push' && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[ci full]'))) && '[{"os":"ubuntu-latest","node":24},{"os":"ubuntu-latest","node":26},{"os":"macos-latest","node":24},{"os":"macos-latest","node":26},{"os":"windows-latest","node":24},{"os":"windows-latest","node":26}]' || '[{"os":"ubuntu-latest","node":24}]') }}
+        # Keep the primary job independent of the compatibility matrix.
+        include:
+          - os: ubuntu-latest
+            node: 24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +78,19 @@ jobs:
           pnpm test:coverage
       - name: Validate PR policy helpers
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
-        run: node --test tests/pr-policy.test.mjs
+        shell: bash
+        env:
+          COVERAGE_OUTCOME: ${{ steps.coverage.outcome }}
+        run: |
+          if [[ "$COVERAGE_OUTCOME" == success ]]; then
+            # The native coverage invocation runs all actual governance test files once.
+            # Require validated source records; do not repeat successful test suites.
+            grep -Fx 'SF:scripts/pr-policy.mjs' coverage/lcov.info
+            grep -Fx 'SF:scripts/coverage-report.mjs' coverage/lcov.info
+            grep -Fx 'SF:scripts/coverage.mjs' coverage/lcov.info
+          else
+            node --test tests/pr-policy.test.mjs tests/coverage-report.test.mjs tests/coverage-driver.test.mjs
+          fi
       - name: Verify generated schemas and lockfile
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         shell: bash
@@ -144,6 +159,40 @@ jobs:
           retention-days: 3
           overwrite: true
 
+  # Compatibility runs in parallel; publishers depend only on the primary job.
+  # Keep these five check names unchanged for the trusted main integration gate.
+  compatibility:
+    name: validate (${{ matrix.os }}, ${{ matrix.node }})
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.compatibility) || (github.event_name == 'push' && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[ci full]')) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 26
+          - os: windows-latest
+            node: 24
+          - os: windows-latest
+            node: 26
+          - os: macos-latest
+            node: 24
+          - os: macos-latest
+            node: 26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.24.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build and run Vitest
+        run: pnpm check
+
   publish-coverage:
     name: Publish source coverage to Codecov (non-gating)
     needs: validate
@@ -196,3 +245,63 @@ jobs:
         run: |
           echo '::warning::Codecov publication failed. Local coverage and compatibility evidence remain separate; inspect this job before retrying.'
           echo 'Codecov publication failed; no external badge claim.' >> "$GITHUB_STEP_SUMMARY"
+
+  analyze-sonarqube:
+    name: SonarQube Cloud OSS analysis (non-gating)
+    needs: validate
+    if: ${{ needs.validate.result == 'success' && github.repository == 'nexotiva/nexotarget' && github.event.repository.private == false && ((github.event_name == 'push' && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[ci coverage]')) || (github.event_name == 'workflow_dispatch' && inputs.coverage && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'))) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nexotarget-lcov-${{ github.sha }}
+          path: coverage
+          digest-mismatch: error
+      - name: Verify report is present and nonempty
+        shell: bash
+        run: test -s coverage/lcov.info
+      # Install the frozen workspace for TypeScript resolution, before the scanner
+      # receives its credential. No lifecycle scripts, build or duplicate tests.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.24.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Analyze trusted revision and validated source LCOV
+        id: sonar
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_REGION: us
+        with:
+          scannerVersion: 8.5.0.16571
+          skipSignatureVerification: false
+          args: >-
+            -Dsonar.organization=nexotiva
+            -Dsonar.projectKey=nexotiva_nexotarget
+            -Dsonar.sources=.
+            -Dsonar.tests=tests
+            -Dsonar.test.inclusions=tests/**
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=240
+      - name: Record SonarQube analysis result
+        if: ${{ steps.sonar.outcome == 'success' }}
+        shell: bash
+        run: echo 'SonarQube scan and Quality Gate succeeded; inspect exact revision and overall issues before claiming badges.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Record SonarQube analysis or Quality Gate failure
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          echo '::warning::SonarQube scan or Quality Gate did not succeed. Review the scanner logs and project dashboard. Local integration checks remain mandatory.'
+          echo 'SonarQube analysis or Quality Gate failed; no passing badge claim.' >> "$GITHUB_STEP_SUMMARY"

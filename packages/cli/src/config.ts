@@ -8,7 +8,10 @@ type SecretNames={passwordEnv:string;apiKeyEnv?:string};
 export type CliConfig={context:OperatorContext;registrations:RegisteredTarget[];actualHandle:string;names:Map<string,SecretNames>};
 export type Env=Readonly<Record<string,string|undefined>>;
 export const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
-const exact=(x:Record<string,unknown>,keys:string[])=>Object.keys(x).sort().join(',')===[...keys].sort().join(',');
+const exact=(x:Record<string,unknown>,keys:string[])=>{
+  const actual=Object.keys(x);
+  return actual.length===keys.length&&actual.every(key=>keys.includes(key));
+};
 const invalid=()=>Error('Invalid operator configuration');
 const id=(x:unknown):x is string=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(x);
 const envName=(x:unknown,kind:'PASSWORD'|'API_KEY'):x is string=>typeof x==='string'&&x.length<=128&&

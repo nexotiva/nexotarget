@@ -31,3 +31,20 @@ PR #12 merged under the mandatory GitHub integration check; the maintainer autho
 Independent community growth, external security review and stable interfaces take time. No guarantee of score, recognition, adoption or production readiness. See [recognition](docs/security/recognition.md) and [release policy](docs/release-policy.md).
 
 Codecov onboarding and the free plan are maintainer-confirmed. The [OIDC upload candidate](docs/security/quality-services.md) is activated on dev after PR #15 merged. The full matrix and isolated publisher passed in CI 52054220532, with Codecov returning a successful patch status for the exact dev commit. The maintainer confirmed 90.61% Codecov coverage on dev. PR #16 merged under the mandatory gate. [Main publication](https://github.com/nexotiva/nexotarget/actions/runs/52056894259) passed with Codecov patch success. The dynamic official badge is linked in README; the main service percentage remains unverified independently. SonarQube Cloud evaluation and statement-coverage evidence remain separate work.
+
+SonarQube for OSS administrative migration is complete according to the maintainer. The targeted hardening passed all six local compatibility jobs and CodeQL. The first CI-based scan uploaded successfully but the Quality Gate failed; review the authenticated issue list, failed conditions and analyzer diagnostic before further remediation. Preserve the Sonar way gate and review the actual new issue inventory before claiming ratings or badges. [Assessment](docs/security/sonarqube-assessment.md).
+
+Phase 05.3 coverage correction: authenticated audit isolated the failed Sonar way condition to New Code coverage (66.67%). Extend the verified native LCOV inventory to the two operational sources reported missing plus the report validator, without changing quality settings or repeating tests. Recheck analyzer integrity and establish the main baseline after validated integration. [Assessment](docs/security/sonarqube-assessment.md).
+
+Phase 05.3 CI efficiency correction: isolate Ubuntu/24 coverage from the five optional-at-dispatch compatibility jobs. Preserve the required full compatibility gate for CI changes and applicable milestones. The previous 266-check result is valid for its revision; new workflow validation pending.
+
+Phase 05.3 security correction: resolve the single reported S4036 in the coverage driver without altering the gate; include the driver in actual LCOV, add targeted driver/governance/reference regressions and require the 24-source inventory. Previous New Code coverage 96.0% and overall 86.5% are historical maintainer-audited results. [Third scan](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) passed Quality Gate; [CI](https://github.com/nexotiva/nexotarget/actions/runs/52070299246) passed 280 checks and 6/6 compatibility jobs. Review Codecov patch failure, analyzer integrity and latest dashboard metrics; establish main baseline after authorized integration.
+
+
+## Quality gates
+
+- [x] Revalidate Codecov Patch: [success on ca8c86f](https://app.codecov.io/gh/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c); [283 tests and 6/6 jobs](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) passed.
+- [x] Preserve SonarQube Quality Gate and the fixed Git executable security remediation.
+- [ ] Establish the trusted SonarQube baseline on main separately; do not change New Code settings to close the Patch issue.
+
+Phase 05.3–05.4: validated ca8c86f preserves the security remediation and both quality-service approvals. Promotion authorized; reuse the validated technical tree through the mandatory integration gate. Next: establish main SonarQube baseline, verify badge and current dashboard metrics, review outstanding analyzer/alert/acceptance evidence, then continue the Phase 05 recognition and release-readiness plan. No release authorization.
