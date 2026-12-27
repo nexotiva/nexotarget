@@ -1,6 +1,6 @@
 # Phase 05 — Recognition, distribution and adoption
 
-Status: preparation authorized by the maintainer on 2026-12-26; implementation and publication gates remain separate.
+Status: implementation authorized; 05.1 in progress. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
 
 ## Objective
 
@@ -10,7 +10,7 @@ Turn the validated pre-alpha source candidate into an installable, inspectable a
 
 The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15 governance), six compatibility jobs across Linux/macOS/Windows and Node 24/26, disposable integration tests, CodeQL execution and the dependency audit. See [validation evidence](validation/evidence.md). The maintainer considers the MVP ready to advance. The maintainer subsequently expressly requested main synchronization on 2026-12-26. These decisions authorize preparation and validated source integration, not a report of the pending offline smoke or current alert-view results.
 
-[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is authorized for source integration under the unchanged mandatory GitHub gate. Establish the integrated main baseline before changing the technical candidate or assessing the new default branch. Do not widen the pending integration PR to include Phase 05 runtime or workflow changes.
+[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged under the unchanged mandatory GitHub gate. Both branches started Phase 05 at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Subsequent 05.1 documentation changes do not change the validated technical fingerprint.
 
 | Existing recognition | Evidence at entry |
 | --- | --- |
@@ -54,6 +54,13 @@ Before alpha publication, record namespace and trademark clearance, actual suppo
 
 A developer outside Nexotiva can understand the problem, evaluate an offline example, install a reviewed alpha, inspect the actual trust boundaries, reproduce relevant evidence, and report problems through a documented channel. Recognition claims, package status and adoption evidence are current and verifiable. A release is not a production-readiness claim.
 
-## First action
+## 05.1 execution status
 
-Integrate the authorized source PR #12 through its mandatory check. Begin 05.1 on the integrated baseline using the existing recognition inventory and official current criteria. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release; do not repeat an already successful compatibility matrix.
+- [x] Verify the integrated baseline and the completed CI and CodeQL workflows.
+- [x] Add official GitHub workflow indicators for dev, with scope and limitations.
+- [x] Review official Scorecard publication requirements and current Baseline version; preserve historical award evidence.
+- [ ] Independently reconfirm live Passing / Baseline project record (public endpoint inaccessible in the current review).
+- [ ] Dispatch the existing pinned Scorecard snapshot once on main; record the actual assessed revision and complete check results. The connector does not provide workflow dispatch.
+- [ ] Review the assessment and choose meaningful improvements. Evaluate official public Scorecard badge publication separately; do not display a fabricated score or grant new permissions just to obtain a badge.
+
+See the [assessment procedure](security/scorecard-assessment.md) and [recognition inventory](security/recognition.md). Do not repeat an already successful compatibility matrix. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release.

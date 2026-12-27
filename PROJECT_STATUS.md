@@ -1,6 +1,6 @@
 # Project status
 
-**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is the authoritative integration record. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 preparation is authorized. No release or package publication is authorized.
+**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged successfully; both branches were synchronized at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 implementation is authorized; 05.1 is in progress. No release or package publication is authorized.
 
 ## Current gates
 
@@ -12,7 +12,7 @@
 | CodeQL | [52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) succeeded; latest alert-view review pending |
 | Dependency audit | No known vulnerabilities reported in that run |
 | Final offline smoke | Maintainer confirmation pending; [instructions](docs/phase-04-plan.md#final-maintainer-smoke) |
-| Main integration | Authorized for validated pre-alpha source; see [PR #12](https://github.com/nexotiva/nexotarget/pull/12) for actual merge state and mandatory integration check; no bypass |
+| Main integration | Complete — [PR #12](https://github.com/nexotiva/nexotarget/pull/12), [mandatory integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52047409519), merge `bc57e3b`; no bypass |
 | Distribution | Not authorized; namespace/trademark, release and provenance gates remain |
 
 ## Product and recognition
@@ -24,10 +24,10 @@
 | Phase 03 | Typed protected executor; disposable PostgreSQL and Neon acceptance recorded |
 | Phase 04.1–04.3 | CLI, source Action and VS Code cooperative-hook scope accepted |
 | Phase 04.4–04.5 | Protected run handoff, developer experience and static badges implemented; consolidated automated gates passed |
-| Phase 05 | Preparation authorized; [work plan](docs/phase-05-plan.md); establish the integrated source baseline before technical changes |
+| Phase 05 | In progress — 05.1 public evidence and recognition; [work plan](docs/phase-05-plan.md) and [assessment procedure](docs/security/scorecard-assessment.md) |
 | OpenSSF Passing | Award confirmed by maintainer |
 | OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
-| OpenSSF Scorecard | Historical initial 6.4/10 on preceding main; no current score asserted |
+| OpenSSF Scorecard | Historical 6.4/10 on preceding main; post-integration assessment awaiting manual dispatch |
 | DCO | Contribution workflow implemented; genuine external contribution test pending |
 
 The six-job matrix resolves the historical macOS queue gap. No repeat of the completed Neon lab, paid resources, public package or production claim. Full historical evidence, exact revisions and limitations are in [validation evidence](docs/validation/evidence.md). Future work is in [ROADMAP.md](ROADMAP.md).

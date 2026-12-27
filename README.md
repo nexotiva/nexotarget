@@ -94,6 +94,11 @@ For one supported typed operation, an independent operator can use the separate 
 
 ## Built with evidence
 
+[![CI workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml?query=branch%3Adev)
+[![CodeQL workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml?query=branch%3Adev)
+
+These live workflow indicators refer to the latest relevant push runs on `dev`; they are not a security certification or a claim of zero open alerts. The integrated source evidence is linked below.
+
 | **236** | **6/6** | **Apache-2.0** |
 | :---: | :---: | :---: |
 | Automated tests passed in primary CI | Compatibility jobs passed | Open-source license |
