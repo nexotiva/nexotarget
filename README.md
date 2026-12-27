@@ -28,7 +28,7 @@ The four public alpha packages were published from the authorized `main` candida
 - [Core](https://www.npmjs.com/package/@nexotiva/nexotarget-core)
 - [Schemas](https://www.npmjs.com/package/@nexotiva/nexotarget-schemas)
 
-The release workflow is now OIDC-only through npm Trusted Publishing and the protected `npm-release` environment. The alpha remains an early, non-production release. Registry cleanup of the earlier `0.0.0-stage` placeholder and the accidental `latest` pointer is documented in the release policy.
+The release workflow is now OIDC-only and prepared for npm Trusted Publishing through the protected `npm-release` environment. The four Trusted Publisher entries still require maintainer configuration. The alpha remains an early, non-production release. Registry cleanup of the earlier `0.0.0-stage` placeholder and the accidental `latest` pointer is documented in the release policy.
 
 ---
 
