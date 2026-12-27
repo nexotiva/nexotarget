@@ -103,5 +103,5 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Published `@nexotiva/nexotarget-schemas`, `@nexotiva/nexotarget-core`, `@nexotiva/nexotarget-sdk` and `@nexotiva/nexotarget-cli` at `0.1.0-alpha.1` with the `alpha` dist-tag.
 - Confirmed public npm integrity metadata and Sigstore/SLSA provenance for each package.
 - Removed the temporary GitHub environment secret and revoked the bootstrap npm credential after publication.
-- Replaced the temporary token path in the release workflow with OIDC-only npm Trusted Publishing and a propagation-aware post-publication verifier.
+- Replaced the temporary token path with an OIDC-only release workflow and a propagation-aware verifier; npm Trusted Publisher entries remain an administrative prerequisite.
 - Administrative follow-up: remove the accidental `latest` pointers and decide whether the earlier `0.0.0-stage` placeholders meet npm's unpublish policy. No version is reused.
