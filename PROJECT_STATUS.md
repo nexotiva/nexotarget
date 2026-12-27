@@ -116,6 +116,6 @@ The four proposed packages remain unpublished: `@nexotiva/nexotarget-schemas`, `
 
 The authorized first publication completed on `main` through [release workflow run 52172169880](https://github.com/nexotiva/nexotarget/actions/runs/52172169880). The four packages are publicly present at `0.1.0-alpha.1`, with `alpha` tags, npm integrity metadata and Sigstore/SLSA provenance. The publish job succeeded; the original verify job failed only because it queried the npm registry before metadata propagation completed.
 
-The temporary GitHub environment secret and npm bootstrap credential were removed after publication. The release workflow is now OIDC-only and its verifier polls for propagation before checking integrity, provenance and tags. The repository remains on the existing branch and protection model; no tag or GitHub Release was created.
+The temporary GitHub environment secret and npm bootstrap credential were removed after publication. The release workflow is now OIDC-only and its verifier polls for propagation before checking integrity, provenance and tags. The four npm Trusted Publisher entries remain to be configured by the maintainer. The repository remains on the existing branch and protection model; no tag or GitHub Release was created.
 
 Registry cleanup remains explicit: the four packages still expose an earlier `0.0.0-stage` placeholder and `latest` currently points to `0.1.0-alpha.1` alongside `alpha`. Removing those public registry states requires an authenticated npm maintainer action with 2FA and is not performed automatically.
