@@ -1,6 +1,6 @@
 # Phase 05 — Recognition, distribution and adoption
 
-Status: implementation authorized; 05.1 assessment recorded, 05.2–05.4 hardening candidate in progress. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
+Status: implementation authorized; 05.1 assessment recorded and first 05.2–05.4 hardening batch passed all three automated workflows on dev. Remaining coverage, maturity, distribution and adoption work is tracked below. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
 
 ## Objective
 
@@ -71,5 +71,25 @@ See the [assessment procedure](security/scorecard-assessment.md) and [recognitio
 - Implemented REUSE 3.3-compatible first-party metadata and retained Apache-2.0/NOTICE; added official FSFE lint using a version/digest-pinned image, isolated read-only, with no registry credentials. [Licensing](security/licensing.md). No compliance or public badge claim before the actual result.
 - Narrowed CodeQL security-events write scope to its analysis job; the upload remains enabled. Trusted integration and DCO workflows are unchanged.
 - Added four seeded, dependency-free property/mutation test groups (736 generated inputs) covering malformed requests, valid-shaped identity/scope/time mismatches, malformed protected envelopes/UTF-8 and contradictory worker replies. Shared Vitest/Node registrars preserve existing tests. [Adversarial testing](security/adversarial-testing.md).
-- Run one primary native coverage CI with the existing marker, CodeQL and the official lint job. Measure the actual denominator and retain missing/unexecuted entrypoints as gaps. No product/runtime or lockfile change and no duplicate full matrix for this batch. Await actual results before acceptance; integrate only through the required check after review.
+- Run one primary native coverage CI with the existing marker, CodeQL and the official lint job. Measure the actual denominator and retain missing/unexecuted entrypoints as gaps. No product/runtime or lockfile change and no duplicate full matrix for this batch. Actual evidence: CI 52048805507 passed 240 tests, CodeQL 52048805538 completed successfully, and REUSE 52048805590 passed 128/128 covered files. Integrate only through the required check after review.
 - Open: namespace/trademark and artifact-distribution review, complete coverage gap remediation, current CodeQL alert review, independent maintainers/pilots, Silver/Baseline evidence and official published badges. No new account, production resource, package or release authorized.
+
+## Verified hardening results and remaining priorities
+
+| Item | Evidence / next gate |
+| --- | --- |
+| REUSE 3.3 | [Official lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) passed on `7d3186f91c7dc3c8ffb21295bade199121f31e51`: 128/128 covered files have license and copyright metadata; no missing/invalid licenses. Public API registration and release dependency notices remain separate. |
+| Adversarial tests | [Primary CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) passed 225 product + 15 governance tests; all four new groups passed (736 inputs). |
+| Coverage | 84.90% lines, 87.00% branches, 83.33% functions of 17 reported compiled modules. Prioritize native ports, Git context, executor, worker/CLI entrypoints and a complete statement denominator. [Coverage details](security/adversarial-testing.md). |
+| Least privilege | [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) passed with job-scoped security-events write. Current alert-view review remains outstanding; do not infer zero alerts. |
+| Supply chain | Frozen lockfile, schema consistency and disposable integration preserved; dependency audit reported no known vulnerabilities. No package publication. |
+
+### Recognition readiness review (not an award submission)
+
+[Silver criteria](https://www.bestpractices.dev/en/criteria/1?details=true) require more than passing tests. Current evidence supports contribution policy, DCO design, public roadmap, architecture, quickstart, issue tracker, vulnerability reporting, dependency inventory and monitoring, and reproducible regression testing practices. Remaining high-priority evidence includes actual access continuity within the required period, documented and enforced coding standards, at least 80% **statement** coverage over an appropriate full denominator, a fixed-bug/regression evidence inventory, reproducible build evidence, installation and release signing. A line percentage on a partial denominator is not the statement criterion. No unsupported N/A or compliance assertion.
+
+[OSPS Baseline v2026.08.28](https://baseline.openssf.org/versions/2026-08-28.html#level-2) Level 2 is intended for projects with multiple maintainers and recurring users. Current read-only workflow defaults, lockfile/standard package tooling, build instructions, contribution requirements, mandatory main check and private disclosure policy are relevant evidence. Review administrative settings and actual member/access list, demonstrate legal attestations for contributions (including maintainer commits), confirm release-conditioned unique version, signed assets and change records, document dependency selection and review actual release interfaces and security assessment. Establish real independent maintainers/users and public vulnerability disclosure records where applicable. The sole maintainer remains responsible for actual access and continuity; [governance](../GOVERNANCE.md) describes the roles and the unimplemented succession plan. No Silver or Level 2 badge claimed.
+
+### Next technical priorities
+
+Use actual coverage gaps to select regressions and decide how to measure complete source statement coverage without hiding unexecuted files or running equivalent suites twice. No changes to runtime behavior are needed solely for the Scorecard metric. Preserve the protected trust model and retain the existing integration tests. Review package namespace/trademark and the first offline pack/install dry run before any distribution; no new accounts or publication without authorization.

@@ -7,13 +7,13 @@ Maintainers must understand the principles below before making security-sensitiv
 |---|---|
 | Simplicity | A small deterministic core; no arbitrary command interpreter |
 | Default deny | Refuse unknown identities, evidence or operation categories |
-| Complete mediation | Future executor must check every protected operation and prevent alternative credential paths; not implemented yet |
+| Complete mediation | The separate protected worker checks the supported typed operation in its trusted operator context; no universal mediation or protection from alternate credential paths |
 | Open design | Public design, security depends on protected authority and credentials, not obscurity |
 | Separation of privilege | Operator grant and independently resolved identity are separate conditions; no agent self-approval |
-| Least privilege | Read-only metadata access and isolated executor credentials when implemented |
+| Least privilege | Read-only probe access and distinct restricted executor credentials; independently controlled operator |
 | Minimize shared mechanisms | No mandatory shared service or global writable policy; isolate tenants and temporary state |
 | Usability | Clear reasons, deterministic behavior, secure setup guidance |
-| Small attack surface | No generic shell, network or mutation API in foundation |
+| Small attack surface | No generic shell or mutation API; bounded resolver and one supported reviewed sandbox operation |
 | Allowlisted inputs | Strict bounded contracts and recognized operation types |
 
 ## Common failure modes
@@ -21,13 +21,13 @@ Maintainers must understand the principles below before making security-sensitiv
 |---|---|
 | SQL and command injection | No arbitrary SQL/shell; use typed actions and parameterized SQL for values; reviewed artifact and bound session |
 | Broken authentication or authorization | Separate authenticated operator context, scope, policy and target; never trust an agent assertion |
-| TOCTOU and replay | Revalidate in the same controlled session; bind exact artifact and invalidate stale grants; future work |
-| SSRF and unsafe redirects | Restrict provider endpoints and redirects; reject private/unapproved addresses where appropriate; future resolver work |
+| TOCTOU and replay | Revalidate within the same protected transaction, bind exact artifact and enforce the durable replay ledger; unknown commit outcome requires reconciliation |
+| SSRF and unsafe redirects | Fixed provider API origin and operator-enrolled database endpoint; pinned TLS and no request-selected destinations |
 | Secret leakage | No credentials in requests or logs; sanitized errors, secret scanning and push protection |
 | Prototype pollution and unsafe object access | Strict object schemas, allowlisted fields, no unsafe merge of untrusted objects; test malformed inputs |
-| Resource exhaustion | Input limits and future network/time limits; avoid unbounded caller-controlled work |
+| Resource exhaustion | Strict contract bounds, protected envelope/worker byte and time limits, bounded hook requests; avoid unbounded caller-controlled work |
 | Supply-chain compromise | Frozen lockfile, review changes and audit dependencies, SHA-pinned actions, read-only CI |
-| Weak cryptography | Use platform-reviewed crypto and TLS, no custom primitive; compare synthetic digest strings only in current core |
+| Weak cryptography | Use platform-reviewed Ed25519, SHA-256 and TLS; no custom primitive or caller-controlled signing authority |
 | Cross-site scripting | Not a web app now; if UI is added, escape output and apply browser security controls |
 | Unsafe memory and native dependencies | TypeScript runs in a managed runtime; review native dependencies and use maintained runtime versions |
 

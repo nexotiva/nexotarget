@@ -7,7 +7,7 @@ Recognition describes the project's evidence and practices, not certification of
 | [OpenSSF Best Practices Passing](https://www.bestpractices.dev/en/projects/18723) | Award received 2026-12-26 and maintainer-confirmed |
 | [OSPS Baseline Level 1](https://www.bestpractices.dev/projects/18723/baseline) | Authenticated session reported award under v2026.08.28; live badge authoritative; independent recheck unavailable |
 | [OpenSSF Scorecard](https://scorecard.dev/) | [5.6/10](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) on integrated main bc57e3b; previous 6.4/10 on a6e4969; [detailed review](scorecard-assessment.md) |
-| [REUSE](https://reuse.software/) | 3.3-compatible candidate metadata and isolated official lint on dev; actual compliance validation pending |
+| [REUSE](https://reuse.software/) | [Official lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) passed for 128/128 covered files at `7d3186f`; REUSE 3.3 compliance for that assessed tree, no public REUSE API badge yet |
 | [SLSA](https://slsa.dev/) | Planned provenance evidence; no released artifacts |
 | CI / CodeQL | Final candidate matrix passed and CodeQL execution succeeded; official dev workflow badges added; current maintainer alert review tracked separately |
 

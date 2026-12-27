@@ -1,16 +1,18 @@
 # Project status
 
-**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged successfully; both branches were synchronized at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 implementation is authorized; 05.1 is in progress. No release or package publication is authorized.
+**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged successfully; both branches were synchronized at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 implementation is in progress; the initial hardening batch has passed CI, CodeQL execution and official REUSE lint on dev. No release or package publication is authorized.
 
 ## Current gates
 
 | Gate | Evidence / status |
 | --- | --- |
-| Phase 05 technical candidate | REUSE metadata and isolated lint, CodeQL job permissions and 4 deterministic adversarial test groups (736 generated inputs); CI coverage, CodeQL and REUSE evidence pending |
+| Phase 05 technical candidate | [7d3186f](https://github.com/nexotiva/nexotarget/commit/7d3186f91c7dc3c8ffb21295bade199121f31e51) — 225 product + 15 governance tests, official REUSE 3.3 lint 128/128, CodeQL execution passed; no product source or lockfile changes |
 | Technical candidate | [9e900f5](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a); Phase 04 integrated evidence; the subsequent Phase 05 technical candidate is tracked separately |
-| Primary CI | 221 product + 15 governance tests, 236 total; frozen build, schemas, Action and disposable PostgreSQL/Git integration passed |
+| Primary CI | [52048805507](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) on Phase 05 candidate: 240 tests, frozen build, schemas, Action and disposable PostgreSQL/Git integration passed |
+| Native coverage | 84.90% lines / 87.00% branches / 83.33% functions across 17 reported compiled modules; 3 modules unreported; [scope and gaps](docs/security/adversarial-testing.md) |
+| REUSE | [52048805590](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) official REUSE 3.3 lint passed on 128/128 covered files; public badge registration remains separate |
 | Full compatibility | 6/6 Linux/macOS/Windows × Node 24/26 jobs passed in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) |
-| CodeQL | [52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) succeeded; latest alert-view review pending |
+| CodeQL | [52048805538](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) succeeded with job-scoped write permissions; latest alert-view review pending |
 | Dependency audit | No known vulnerabilities reported in that run |
 | Final offline smoke | Maintainer confirmation pending; [instructions](docs/phase-04-plan.md#final-maintainer-smoke) |
 | Main integration | Complete — [PR #12](https://github.com/nexotiva/nexotarget/pull/12), [mandatory integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52047409519), merge `bc57e3b`; no bypass |
@@ -25,7 +27,7 @@
 | Phase 03 | Typed protected executor; disposable PostgreSQL and Neon acceptance recorded |
 | Phase 04.1–04.3 | CLI, source Action and VS Code cooperative-hook scope accepted |
 | Phase 04.4–04.5 | Protected run handoff, developer experience and static badges implemented; consolidated automated gates passed |
-| Phase 05 | 05.1 assessment recorded; 05.2–05.4 consolidated hardening candidate on dev, validation pending; [plan](docs/phase-05-plan.md) |
+| Phase 05 | 05.1 assessment recorded; 05.2 official lint passed; 05.3 native coverage baseline and 05.4 initial hardening passed automated checks; public recognition/coverage and governance gaps remain; [plan](docs/phase-05-plan.md) |
 | OpenSSF Passing | Award confirmed by maintainer |
 | OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
 | OpenSSF Scorecard | [5.6/10](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) on integrated main `bc57e3b` (2026-12-27 UTC); CI-Tests 10 and Branch-Protection 4 improved; Dangerous-Workflow 0 includes a confirmed detector false-positive pattern; [analysis](docs/security/scorecard-assessment.md) |
