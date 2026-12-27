@@ -38,3 +38,7 @@ The following immutable pre-cleanup snapshots retain every detailed decision, pr
 - [docs/phase-04-plan.md](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/phase-04-plan.md)
 
 See also the phase specifications and security worksheets linked above; no evidence is deleted from Git history.
+
+## Source integration decision
+
+On 2026-12-26, after the final compatibility and CodeQL workflow evidence was verified and the missing manual evidence disclosed, the maintainer expressly requested synchronization of main. The exact technical tree must remain unchanged and the required integration gate must pass. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is the integration record. Final manual smoke and current CodeQL alert-view review remain unreported and must be recorded for formal acceptance and before alpha publication.

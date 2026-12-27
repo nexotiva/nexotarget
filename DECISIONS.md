@@ -25,3 +25,7 @@ The decisions below summarize the current approved design. The original dated de
 No generic command or SQL execution, self-approval, fabricated evidence, production or shared resource testing, agent-visible writer secrets, privileged contributor workflows, automatic retries of uncertain writes, default telemetry, or paid resources without explicit authorization. Do not weaken branch protection, review or compatibility requirements to ship faster. All protected execution remains scoped to the approved typed artifact and independent operator environment.
 
 See [trust boundaries](docs/security/trust-boundaries.md), [CI policy](docs/architecture/ci.md) and [release policy](docs/release-policy.md). New architectural or security decisions require a recorded ADR and maintainer approval.
+
+## D04 integration authorization — 2026-12-26
+
+After reviewing the completed six-job compatibility matrix and disclosing the remaining manual evidence, the maintainer expressly requested synchronization of the public default branch with the validated pre-alpha source. For this integration, preserve the mandatory GitHub integration gate and the exact validated technical tree. Record actual merge status in [PR #12](https://github.com/nexotiva/nexotarget/pull/12). This is not a claim that the final offline smoke or current alert review passed; both remain open for formal acceptance and alpha release readiness. No protection changes, paid resources, package publication or release authorized.

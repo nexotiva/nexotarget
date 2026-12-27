@@ -22,7 +22,7 @@ Make NexoTarget useful to developers, automation and cooperative coding agents w
 
 Use [CLI guide](getting-started/cli.md), [protected run](getting-started/protected-run.md), [Action](getting-started/github-action.md), and [Claude Code](getting-started/claude-code.md). No production, generic SQL, arbitrary commands, signer in requester/worker or live external MCP adapter.
 
-## MVP exit criteria
+## MVP exit criteria and source integration
 
 - [x] Implementation complete and frozen checkout validated.
 - [x] Primary automated tests, disposable PostgreSQL/Git integration and dependency audit passed.
@@ -30,8 +30,10 @@ Use [CLI guide](getting-started/cli.md), [protected run](getting-started/protect
 - [x] CodeQL execution succeeded.
 - [ ] Maintainer reviewed latest alert view and confirmed or remediated findings.
 - [ ] Maintainer final offline smoke recorded.
-- [x] Maintainer requested main integration.
-- [ ] Validated dev-to-main PR merged under mandatory integration gate.
+- [x] Maintainer explicitly authorized synchronization of the validated pre-alpha source on 2026-12-26, after disclosure of the remaining manual evidence.
+- Source integration status: [PR #12](https://github.com/nexotiva/nexotarget/pull/12) records the actual merge and mandatory integration check.
+
+For this source-only integration, the maintainer's direction permits merging the unchanged, automatically validated technical tree under the existing GitHub rules. This does not record either manual test as passed or close formal acceptance. Both manual items remain required before alpha release; no branch-rule change, bypass or publication is authorized.
 
 The [validation record](validation/evidence.md) contains the exact commit, CI links and accepted prior smoke tests. Do not repeat approved Neon or Claude tests without a relevant change. External pilots, namespace/trademark, provenance, release and publication require separate Phase 05 authorization.
 

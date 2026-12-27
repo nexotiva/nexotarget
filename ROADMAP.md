@@ -16,11 +16,11 @@ Development uses `dev`; integration into `main` requires a validated pull reques
 
 ## Phase 04 exit
 
-Record final maintainer offline smoke and current CodeQL alert review, then integrate using the mandatory GitHub gate. See [status](PROJECT_STATUS.md), [MVP acceptance](docs/phase-04-plan.md) and [validation record](docs/validation/evidence.md).
+The maintainer authorized integration of the validated pre-alpha source via [PR #12](https://github.com/nexotiva/nexotarget/pull/12) using the mandatory GitHub gate. Final offline maintainer smoke and current CodeQL alert review remain open for formal acceptance and release readiness; neither is claimed to have passed. See [status](PROJECT_STATUS.md), [MVP acceptance](docs/phase-04-plan.md) and [validation record](docs/validation/evidence.md).
 
 ## Phase 05 — preparation authorized
 
-The maintainer considers Phase 04 ready to advance. Preparation is authorized, while the existing Phase 04 evidence and integration gates remain mandatory. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
+The maintainer considers Phase 04 ready to advance. Preparation is authorized. The mandatory GitHub integration check remains required, and the outstanding manual evidence remains required for formal acceptance and release readiness. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
 
 1. Verify the live recognition records, reassess Scorecard after integration, and add truthful CI/CodeQL indicators.
 2. Evaluate REUSE, complete coverage measurement and open-source quality analysis within free limits. Do not duplicate existing validation jobs.

@@ -8,9 +8,9 @@ Turn the validated pre-alpha source candidate into an installable, inspectable a
 
 ## Entry and baseline
 
-The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15 governance), six compatibility jobs across Linux/macOS/Windows and Node 24/26, disposable integration tests, CodeQL execution and the dependency audit. See [validation evidence](validation/evidence.md). The maintainer considers the MVP ready to advance. This is authorization to prepare the next phase, not a report of the pending offline smoke or current alert-view results.
+The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15 governance), six compatibility jobs across Linux/macOS/Windows and Node 24/26, disposable integration tests, CodeQL execution and the dependency audit. See [validation evidence](validation/evidence.md). The maintainer considers the MVP ready to advance. The maintainer subsequently expressly requested main synchronization on 2026-12-26. These decisions authorize preparation and validated source integration, not a report of the pending offline smoke or current alert-view results.
 
-[Phase 04 acceptance](phase-04-plan.md) and [PR #12](https://github.com/nexotiva/nexotarget/pull/12) retain their existing mandatory gates. Start planning and read-only assessment now; establish the integrated main baseline before changing the technical candidate or assessing the new default branch. Do not widen the pending integration PR to include Phase 05 runtime or workflow changes.
+[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is authorized for source integration under the unchanged mandatory GitHub gate. Establish the integrated main baseline before changing the technical candidate or assessing the new default branch. Do not widen the pending integration PR to include Phase 05 runtime or workflow changes.
 
 | Existing recognition | Evidence at entry |
 | --- | --- |
@@ -56,4 +56,4 @@ A developer outside Nexotiva can understand the problem, evaluate an offline exa
 
 ## First action
 
-Close the two outstanding Phase 04 evidence items and integrate PR #12 through its mandatory check. While those items are pending, prepare the recognition inventory and review current official requirements without changing runtime code or launching another full matrix. Then begin 05.1 on the integrated baseline.
+Integrate the authorized source PR #12 through its mandatory check. Begin 05.1 on the integrated baseline using the existing recognition inventory and official current criteria. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release; do not repeat an already successful compatibility matrix.
