@@ -78,7 +78,7 @@ See the [assessment procedure](security/scorecard-assessment.md) and [recognitio
 
 | Item | Evidence / next gate |
 | --- | --- |
-| REUSE 3.3 | [Official lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) passed on `7d3186f91c7dc3c8ffb21295bade199121f31e51`: 128/128 covered files have license and copyright metadata; no missing/invalid licenses. Public API registration and release dependency notices remain separate. |
+| REUSE 3.3 | [Official lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) passed on `7d3186f91c7dc3c8ffb21295bade199121f31e51`: 128/128 covered files have license and copyright metadata; no missing/invalid licenses. Integrated in [PR #13](https://github.com/nexotiva/nexotarget/pull/13); official public REUSE badge supplied by maintainer and linked in README. External live status has not been independently retrieved; release dependency notices remain separate. |
 | Adversarial tests | [Primary CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) passed 225 product + 15 governance tests; all four new groups passed (736 inputs). |
 | Coverage | 84.90% lines, 87.00% branches, 83.33% functions of 17 reported compiled modules. Prioritize native ports, Git context, executor, worker/CLI entrypoints and a complete statement denominator. [Coverage details](security/adversarial-testing.md). |
 | Least privilege | [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) passed with job-scoped security-events write. Current alert-view review remains outstanding; do not infer zero alerts. |

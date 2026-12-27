@@ -9,6 +9,7 @@ Execution target verification for developers, AI agents and automation.
 [![NexoTarget pre-alpha](assets/badges/nexotarget-pre-alpha.svg)](PROJECT_STATUS.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
 [![OSPS Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
+[![REUSE status](https://api.reuse.software/badge/github.com/nexotiva/nexotarget)](https://api.reuse.software/info/github.com/nexotiva/nexotarget)
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Integrations](#integrations) · [Our story](docs/STORY.md) · [Documentation](docs/README.md)
 
@@ -104,7 +105,7 @@ These live workflow indicators refer to the latest relevant push runs on `dev`; 
 | :---: | :---: | :---: |
 | Tests passed in latest primary CI | Phase 04 compatibility jobs passed | Open-source license |
 
-The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, plus 15 governance tests in primary CI. The first Phase 05 hardening candidate on dev passed 225 product tests (including four groups of 736 generated inputs in total) plus 15 governance tests, disposable integration, CodeQL execution and dependency audit. Official REUSE 3.3 lint passed for 128/128 covered files. Native coverage of 17 reported compiled modules was 84.90% lines, 87.00% branches and 83.33% functions; three entrypoint/generator files were unreported. See the scoped evidence; no full-project statement coverage or public REUSE API badge is claimed.
+The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, plus 15 governance tests in primary CI. The first Phase 05 hardening candidate (integrated through [PR #13](https://github.com/nexotiva/nexotarget/pull/13)) passed 225 product tests (including four groups of 736 generated inputs in total) plus 15 governance tests, disposable integration, CodeQL execution and dependency audit. Official REUSE 3.3 lint passed for 128/128 covered files. Native coverage of 17 reported compiled modules was 84.90% lines, 87.00% branches and 83.33% functions; three entrypoint/generator files were unreported. See the scoped evidence; no full-project statement coverage is claimed. The public REUSE badge above uses the maintainer-supplied official endpoint; its live result is authoritative and is separate from the recorded lint.
 
 - [Phase 04 compatibility evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) · [Phase 05 primary coverage CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507)
 - [Phase 05 CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) · [Official REUSE lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590)
