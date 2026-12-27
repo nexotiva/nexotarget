@@ -83,3 +83,7 @@ test('Windows Git inventory uses the fixed executable contract without inherited
   assert.equal(observed.options.shell,false);
   assert.deepEqual(files.filter(Boolean).sort(),[...fixtureFiles].sort());
 }));
+
+test('Coverage inventory fails closed on unsupported platforms',()=>fixture(root=>{
+  assert.throws(()=>listTrackedSources(root,'freebsd'),/Unsupported coverage platform/);
+}));
