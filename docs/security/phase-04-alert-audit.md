@@ -17,11 +17,11 @@ Isso não equivale a uma declaração de zero vulnerabilidades. Significa apenas
 
 | ID | Analisador / regra | Severidade | Local | Classificação | Situação |
 | --- | --- | ---: | --- | --- | --- |
-| [#9](https://github.com/nexotiva/nexotarget/security/code-scanning/9) | SonarCloud `jssecurity:S8476` | High | `scripts/pr-policy.mjs:169` | Falso positivo técnico: não há cliente/browser controlável nem URL arbitrária | Aberto no Code Scanning; justificativa registrada |
-| [#6](https://github.com/nexotiva/nexotarget/security/code-scanning/6) | SonarCloud `jssecurity:S7044` | Medium | `scripts/pr-policy.mjs:169` | Falso positivo técnico: caminho limitado por allowlist exata e origem fixa | Aberto no Code Scanning; justificativa registrada |
-| [#8](https://github.com/nexotiva/nexotarget/security/code-scanning/8) | SonarCloud `githubactions:S7631` | High | `.github/workflows/pr-policy.yml:20` | Falso positivo técnico: checkout do SHA confiável da base, não da cabeça do fork | Aberto no Code Scanning; justificativa registrada |
-| [#7](https://github.com/nexotiva/nexotarget/security/code-scanning/7) | SonarCloud `githubactions:S7631` | High | `.github/workflows/dco.yml:19` | Falso positivo técnico: checkout do SHA confiável da base, não da cabeça do fork | Aberto no Code Scanning; justificativa registrada |
-| [#4](https://github.com/nexotiva/nexotarget/security/code-scanning/4) | CodeQL `js/insecure-temporary-file` (CWE-377/CWE-378) | High | `packages/sdk/src/operator-config.ts:34` | Falso positivo técnico: abertura somente leitura de arquivo existente; não há criação em diretório temporário | Aberto no Code Scanning; justificativa registrada |
+| [#9](https://github.com/nexotiva/nexotarget/security/code-scanning/9) | SonarCloud `jssecurity:S8476` | High | `scripts/pr-policy.mjs:169` | Falso positivo técnico: não há cliente/browser controlável nem URL arbitrária | Tratado como False positive no Code Scanning |
+| [#6](https://github.com/nexotiva/nexotarget/security/code-scanning/6) | SonarCloud `jssecurity:S7044` | Medium | `scripts/pr-policy.mjs:169` | Falso positivo técnico: caminho limitado por allowlist exata e origem fixa | Tratado como False positive no Code Scanning |
+| [#8](https://github.com/nexotiva/nexotarget/security/code-scanning/8) | SonarCloud `githubactions:S7631` | High | `.github/workflows/pr-policy.yml:20` | Falso positivo técnico: checkout do SHA confiável da base, não da cabeça do fork | Tratado como False positive no Code Scanning |
+| [#7](https://github.com/nexotiva/nexotarget/security/code-scanning/7) | SonarCloud `githubactions:S7631` | High | `.github/workflows/dco.yml:19` | Falso positivo técnico: checkout do SHA confiável da base, não da cabeça do fork | Tratado como False positive no Code Scanning |
+| [#4](https://github.com/nexotiva/nexotarget/security/code-scanning/4) | CodeQL `js/insecure-temporary-file` (CWE-377/CWE-378) | High | `packages/sdk/src/operator-config.ts:34` | Falso positivo técnico: abertura somente leitura de arquivo existente; não há criação em diretório temporário | Tratado como False positive no Code Scanning |
 
 ## Evidências técnicas
 
@@ -94,10 +94,10 @@ O diagnóstico recorrente `Failed to deserialize Protobuf message: Protocol mess
 
 ## Pendências para encerramento formal
 
-1. Tratar individualmente os cinco alertas no serviço de origem, com as justificativas acima e links das evidências.
-2. Reexecutar somente as verificações necessárias após o tratamento: Code Scanning/CodeQL, SonarQube Quality Gate, Codecov Project/Patch, REUSE e auditoria de dependências.
+1. Registrar os cinco tratamentos individuais como False positive, concluídos em 2026-12-27, com as justificativas acima.
+2. Reexecutar somente as verificações necessárias após o tratamento: CodeQL, SonarQube Quality Gate, Codecov Project/Patch, REUSE e auditoria de dependências.
 3. Confirmar que o gate obrigatório de integração continua ativo e aprovado.
 4. Obter o aceite formal do mantenedor para a Fase 04.
 5. Não integrar nova alteração à `main` nesta auditoria sem esse aceite.
 
-Enquanto essas pendências não forem concluídas, a Fase 04 permanece tecnicamente preparada, mas formalmente aberta.
+Os alertas estão tratados no Code Scanning, mas a Fase 04 permanece formalmente aberta até a validação dos gates necessários e o aceite formal do mantenedor.
