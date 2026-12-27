@@ -92,12 +92,10 @@ Não houve teste manual Windows nessa evidência. A aceitação formal do smoke 
 
 O diagnóstico recorrente `Failed to deserialize Protobuf message: Protocol message had invalid UTF-8` permanece documentado como problema separado do inventário acima. As execuções anteriores reportaram continuidade do processamento e arquivos JavaScript/TypeScript processados, mas não há evidência independente suficiente nesta auditoria para afirmar que o erro é inofensivo em todos os analisadores ou que a análise é completa em qualquer revisão futura. Não houve alteração aleatória do scanner, exclusões ou flexibilização de regras.
 
-## Pendências para encerramento formal
+## Formal acceptance and evidence reuse — 2026-12-27
 
-1. Manter registrados os cinco tratamentos individuais como False positive, concluídos em 2026-12-27, com as justificativas acima.
-2. Reexecutar somente as verificações necessárias após o tratamento: CodeQL, SonarQube Quality Gate, Codecov Project/Patch, REUSE e auditoria de dependências.
-3. Confirmar que o gate obrigatório de integração continua ativo e aprovado.
-4. Obter o aceite formal do mantenedor para a Fase 04.
-5. Não integrar nova alteração à `main` nesta auditoria sem esse aceite.
+On 2026-12-27 the maintainer authorized final Phase 04 acceptance and integration of the audit documentation through PR #21. The Linux Codex Cloud smoke at `aa3a2ead` is accepted together with the existing six-job Linux/macOS/Windows compatibility evidence; no manual Windows smoke is claimed. The authenticated Work audit reported zero open Code Scanning alerts in both branch filters after five individually justified false-positive dispositions. This is not an independent security certification or a zero-vulnerability claim.
 
-Os alertas estão tratados no Code Scanning, mas a Fase 04 permanece formalmente aberta até a validação dos gates necessários e o aceite formal do mantenedor.
+The GitHub comparison from `ca8c86f` to `4062acaf` contains only Markdown documentation and the pre-alpha badge SVG; runtime source, tests, scripts, workflows, dependency manifests and lockfile are unchanged. The original 283-check, 6/6 compatibility, CodeQL, Codecov Patch and SonarQube Quality Gate results remain applicable to their unchanged technical scope. CI run [52117908015](https://github.com/nexotiva/nexotarget/actions/runs/52117908015) independently reports success for `aa3a2ead`. Official REUSE 3.3 lint remains historical; the existing `REUSE.toml` annotation covers `docs/**`, root documentation and `assets/**`. No fresh REUSE lint, dependency audit, CodeQL scan, coverage run or live service metric is claimed for this Markdown-only acceptance revision. The prior gate on `4062acaf` passed ([integration gate 52124625979](https://github.com/nexotiva/nexotarget/actions/runs/52124625979/job/161177202637)); the updated PR must pass its own mandatory gate before integration. No duplicate full matrix is needed for this documentation-only change.
+
+The recurring SonarQube Protobuf UTF-8 diagnostic remains an unresolved analysis-integrity limitation; do not assume complete analysis merely from scanner success. Before any Alpha publication, verify current analyzer scope, service status, relevant release-candidate security/compatibility checks and licensing, package namespace, artifact integrity, SBOM and provenance under the release policy. Phase 05.5 release preparation is the next workstream; no npm publication, tag or release is authorized by this acceptance.

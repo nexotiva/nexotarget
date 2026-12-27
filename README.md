@@ -38,7 +38,7 @@ NexoTarget helps answer a question that is easy to overlook:
 
 NexoTarget compares the intended operation with independently enrolled resource identity, trusted policy and fresh evidence. A database name or an environment label alone is not proof of identity.
 
-> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Final maintainer acceptance is tracked in the [project status](PROJECT_STATUS.md). No npm package or public release is available yet. Not intended for production.
+> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Phase 04 maintainer acceptance is recorded in the [project status](PROJECT_STATUS.md); verifiable Alpha release preparation is next. No npm package or public release is available yet. Not intended for production.
 
 ## Quickstart
 
@@ -114,7 +114,7 @@ The validated Phase 05 revision [`ca8c86f`](https://github.com/nexotiva/nexotarg
 
 The Codecov Patch correction preserves the fixed system Git executable paths, restricted environment and validated LCOV. Official REUSE 3.3 lint previously passed on the first Phase 05 candidate; the live REUSE and OpenSSF badges reflect their respective program records. See [validation history](docs/validation/evidence.md), [recognition](docs/security/recognition.md), [coverage scope](docs/security/quality-services.md) and [Scorecard assessment](docs/security/scorecard-assessment.md).
 
-Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The main-branch SonarQube Quality Gate is now confirmed as passed on the validated merge revision. The recurring internal UTF-8 diagnostic remains documented as a separate analyzer issue; it did not prevent the complete 58/58 JavaScript/TypeScript analysis. CodeQL alert review and final maintainer acceptance remain separate governance activities.
+Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The main-branch SonarQube Quality Gate is now confirmed as passed on the validated merge revision. The recurring internal UTF-8 diagnostic remains documented as a separate analyzer issue; the scanner reported 58/58 JavaScript/TypeScript files processed, but analysis integrity remains under review. The [Phase 04 alert audit](docs/security/phase-04-alert-audit.md) records five individually justified false-positive dispositions and zero open alerts reported in the two branch filters; this is not a zero-vulnerability claim. The Linux smoke and existing cross-platform evidence have been accepted by the maintainer.
 
 ## Why we built NexoTarget
 
