@@ -130,7 +130,7 @@ Results are revision-specific, not whole-repository statement coverage, a securi
 
 ### Public Alpha release preparation
 
-The proposed `v0.1.0-alpha.1` is still unpublished. The release dry-run validates real npm shims through a non-shell Windows command path, uses an isolated temporary npm configuration, and exercises the four package tarballs outside the workspace. Native Windows/macOS installation evidence is accepted only from the release-candidate compatibility jobs; local simulation is labeled separately. Publication requires a reviewer-protected `npm-release` environment and a separately authorized exact `main` commit.
+The proposed `v0.1.0-alpha.1` is still unpublished. The release dry-run validates real npm shims through a non-shell Windows command path, uses an isolated temporary npm configuration, and exercises the four package tarballs outside the workspace. Native Windows/macOS installation evidence is accepted only from the release-candidate compatibility jobs; local simulation is labeled separately. Publication requires a reviewer-protected `npm-release` environment and a separately authorized exact `main` commit. Because npm cannot create Trusted Publisher entries before a package exists, the workflow has a disabled-by-default temporary bootstrap mode documented in the [release policy](docs/release-policy.md); no token has been created, and the final state must be OIDC-only.
 
 We believe that as software becomes more capable of taking action, verifying **where** that action will happen should become a first-class part of the developer experience.
 
