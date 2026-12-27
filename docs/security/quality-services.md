@@ -1,6 +1,6 @@
 # Coverage and quality service onboarding
 
-The project uses only free resources. The public repository has a local native source-mapped LCOV producer; [coverage evidence](adversarial-testing.md) explains its scope. Codecov enrollment was confirmed by the maintainer (free plan and GitHub App scoped to nexotiva/nexotarget). The upload workflow is activated on dev following integration of the second coverage/isolation batch. CI validation, first submission and measured service results remain pending. SonarQube Cloud enrollment is separate.
+The project uses only free resources. The public repository has a local native source-mapped LCOV producer; [coverage evidence](adversarial-testing.md) explains its scope. Codecov enrollment was confirmed by the maintainer (free plan and GitHub App scoped to nexotiva/nexotarget). The upload workflow is activated on dev following integration of the second coverage/isolation batch. CI validation and first OIDC submission passed; the Codecov patch status succeeded. Service-measured coverage and the main baseline remain pending. SonarQube Cloud enrollment is separate.
 
 ## Codecov
 
@@ -24,7 +24,7 @@ Official references: [plans](https://docs.sonarsource.com/sonarqube-cloud/admini
 
 The full matrix, current CodeQL alert review, exact revision matching and mandatory main integration gate remain independent. Native line coverage does not establish the OpenSSF Silver statement-coverage requirement; a reviewed source statement coverage measurement and independent governance evidence are still needed. No package release is authorized by service enrollment.
 
-## Codecov implementation candidate — active on dev
+## Codecov implementation — validated on dev
 
 The reviewed additive CI configuration is available in [prepared commit 0d693c2](https://github.com/nexotiva/nexotarget/commit/0d693c29225b6ea8ca5f0df807b40240bada4451) (parent 172f0d8; no branch created or updated to this technical commit). It changes only the CI workflow. The additive workflow was rechecked and applied unchanged to the integrated baseline after PR #15.
 
@@ -34,3 +34,8 @@ The reviewed additive CI configuration is available in [prepared commit 0d693c2]
 - Enable only trusted dev coverage-marker pushes or explicit coverage-enabled manual dispatch on dev/main of the public repository. Initial main report, if needed after integration, is a single coverage-enabled primary run, not another compatibility matrix. Do not claim a Codecov badge until the actual service report is verified.
 
 The isolated macOS/24 retry completed successfully and the full six-job matrix passed. [PR #15](https://github.com/nexotiva/nexotarget/pull/15) merged at `d1a9488` under the mandatory check, reusing CI 52051357646 and CodeQL 52051357701. The reviewed upload workflow is now activated on dev. Because the existing integration policy requires a full matrix for changes to CI, run that matrix once with native source coverage in the primary job and the isolated publication job, not a separate duplicate coverage suite. The previous LCOV was not retained as an artifact. The first publication is tied to this new revision. No external submission or verified badge is asserted until actual results are reviewed.
+
+## First verified submission
+
+[CI 52054220532](https://github.com/nexotiva/nexotarget/actions/runs/52054220532) passed all six compatibility jobs and 253 primary registered checks/tests (236 shared, 2 coverage-specific, 15 governance). Native source coverage: 20/20 tracked modules, 98.32% lines (1348/1371), 88.67% branches (892/1006), 91.76% functions (167/182). The isolated publisher verified the same-run LCOV artifact and completed OIDC upload successfully; Codecov returned `codecov/patch: success` for [the exact dev commit](https://app.codecov.io/gh/nexotiva/nexotarget/commit/917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e). The previous native branch denominator was 1005; the actual current result has 1006 branches and is recorded without adjustment. The external dashboard/API and its measured percentage could not be retrieved independently. No external percentage or default-branch badge claim.
+[Publisher job](https://github.com/nexotiva/nexotarget/actions/runs/52054220532/job/160955633603) verified the official uploader signature and successfully queued processing. GitHub reported the successful Codecov status for revision `917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e`. The saved source-only LCOV artifact ID is 17952789348 (three-day retention). No raw process coverage or secrets were uploaded as reports. Once the CI configuration is integrated, use a single explicitly coverage-enabled main run if the default branch lacks a report; do not rerun the full matrix. Verify the dashboard's project/branch/commit, file inventory and percentage before adding the badge.
