@@ -109,6 +109,7 @@ The final development candidate passed 221 product tests on each Node 24/26 and 
 - [CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52008256703)
 - [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
 - [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
+- [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
 
 These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
 

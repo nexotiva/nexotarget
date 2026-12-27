@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {executionFixture} from './executor-fixtures.mjs';
+import {mutationSeeds,seeded,asciiId,hexDigest,illegalId,boundedInt} from './adversarial-inputs.mjs';
 import {RunReport} from '@nexotiva/nexotarget-schemas';
 import {runProtected,formatRunReport} from '../packages/cli/dist/protected-run.js';
 import {runCli} from '../packages/cli/dist/index.js';
@@ -105,4 +106,61 @@ export function registerProtectedRunCases(test){
     assert.equal(RunReport.safeParse({schemaVersion:1,kind:'protected_run',handoff:'RESULT',reasonCode:'WORKER_RESULT',execution:committed,operationExecuted:false,exitCode:0}).success,false);
     assert.equal(RunReport.safeParse(v).success,false);
   });
+
+  test('Seeded malformed protected envelopes never reach configuration or a worker',()=>fixture(async(e,env)=>{
+    const variants=[
+      (x,n)=>({...x,[asciiId(n,'requester-')]:{worker:'untrusted'}}),
+      (x,n)=>({...x,request:{...x.request,resource:illegalId(n)}}),
+      (x,n)=>({...x,request:{...x.request,artifactDigest:hexDigest(n)+'g'}}),
+      (x,n)=>({...x,artifact:{...x.artifact,table:'nx_'+illegalId(n)}}),
+      (x,n)=>({...x,artifact:{...x.artifact,sql:asciiId(n)}}),
+      (x,n)=>({...x,approval:{...x.approval,signature:asciiId(n)}}),
+      (x,n)=>({...x,approval:{...x.approval,payload:{...x.approval.payload,approvalId:asciiId(n)}}}),
+      (x,n)=>({...x,request:{...x.request,schemaVersion:2+boundedInt(n,100)}})
+    ];
+    let calls=0;
+    const launch=async()=>{calls++;return null;};
+    for(const seed of mutationSeeds){
+      const next=seeded(seed);
+      for(let i=0;i<64;i++){
+        const label='seed='+seed.toString(16)+' case='+i;
+        const bad=variants[i%variants.length](e,next);
+        const result=await runProtected(env,stream(bad),launch);
+        assert.equal(result.handoff,'NOT_SUBMITTED',label);
+        noSubmit(result,'INVALID_ENVELOPE');
+        assert.equal(calls,0,label);
+      }
+      // Invalid UTF-8 with a guaranteed forbidden leading byte, regardless of
+      // the generated tail. No arbitrary network or filesystem operation.
+      for(let i=0;i<16;i++){
+        const bytes=Buffer.from([0xff,...Array.from({length:1+boundedInt(next,32)},()=>boundedInt(next,256))]);
+        noSubmit(await runProtected(env,Readable.from([bytes]),launch),'INVALID_ENVELOPE');
+      }
+      assert.equal(calls,0);
+    }
+  }));
+  test('Seeded contradictory worker replies remain unconfirmed without a retry',()=>fixture(async(e,env)=>{
+    const variants=[
+      (x,n)=>reply(x,{stderr:'private-'+asciiId(n)}),
+      (x,n)=>reply(x,{exitCode:1+boundedInt(n,10)}),
+      (x,n)=>reply({...x,[asciiId(n,'extra-')]:true}),
+      (x,n)=>reply({...x,verification:{...v,expectedEnvironment:'development'}}),
+      (x,n)=>reply({...x,verification:{...v,resolvedEnvironment:'production'}}),
+      (x,n)=>reply({...x,operationExecuted:false}),
+      (x,n)=>reply({...x,verification:{...v,reasonCode:'TARGET_MISMATCH'}}),
+      (x,n)=>({stdout:'{'+asciiId(n),stderr:'',exitCode:0})
+    ];
+    for(const seed of mutationSeeds){
+      const next=seeded(seed);
+      for(let i=0;i<32;i++){
+        const bad=variants[i%variants.length](committed,next);
+        let calls=0;const result=await runProtected(env,stream(e),async()=>{calls++;return bad;});
+        const label='seed='+seed.toString(16)+' case='+i;
+        assert.equal(calls,1,label);
+        assert.equal(result.handoff,'UNCONFIRMED',label);
+        lost(result);
+        assert.equal(JSON.stringify(result).includes('private-'),false,label);
+      }
+    }
+  }));
 }

@@ -88,3 +88,7 @@ The snapshot prints a summary only, not file-level findings. The two false-posit
 4. Packaging and signed releases: unscored until real distribution evidence exists; prepare in 05.5. Preserve 10/10 dependency pinning, license, policy and known-vulnerability results; no assertion of absolute security.
 
 The 5.6 result is public as a repository workflow record, not a published official API score. No new third-party enrollment, paid resources, workflow edits, repeated scans or release is necessary for recording this assessment. Phase 05.1 independent live award verification and official badge publication assessment remain open; the licensing/coverage work can proceed without waiting for a scanner fix.
+
+## First Phase 05 remediation candidate
+
+CodeQL's required upload permission was moved from the workflow default to the analysis job. Bounded generated adversarial cases and the native coverage run are being validated in the same batch, plus REUSE metadata and official lint. The Scorecard Fuzzing detector may not recognize this custom deterministic test generator; do not imply a new score. No change to trusted-base checkout, branch rules, public Scorecard publication or other protections. Reassess after authorized integration and reviewed upstream scanner improvements; no redundant run against the unchanged main.

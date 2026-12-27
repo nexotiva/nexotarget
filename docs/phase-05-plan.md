@@ -1,6 +1,6 @@
 # Phase 05 — Recognition, distribution and adoption
 
-Status: implementation authorized; 05.1 in progress. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
+Status: implementation authorized; 05.1 assessment recorded, 05.2–05.4 hardening candidate in progress. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
 
 ## Objective
 
@@ -65,3 +65,11 @@ A developer outside Nexotiva can understand the problem, evaluate an offline exa
 - [ ] Evaluate official public Scorecard badge publication separately; do not display a fabricated score or grant new permissions just to obtain a badge. Reassess only after material changes or a reviewed scanner update.
 
 See the [assessment procedure](security/scorecard-assessment.md) and [recognition inventory](security/recognition.md). Do not repeat an already successful compatibility matrix. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release.
+
+## 05.2–05.4 first consolidated technical batch
+
+- Implemented REUSE 3.3-compatible first-party metadata and retained Apache-2.0/NOTICE; added official FSFE lint using a version/digest-pinned image, isolated read-only, with no registry credentials. [Licensing](security/licensing.md). No compliance or public badge claim before the actual result.
+- Narrowed CodeQL security-events write scope to its analysis job; the upload remains enabled. Trusted integration and DCO workflows are unchanged.
+- Added four seeded, dependency-free property/mutation test groups (736 generated inputs) covering malformed requests, valid-shaped identity/scope/time mismatches, malformed protected envelopes/UTF-8 and contradictory worker replies. Shared Vitest/Node registrars preserve existing tests. [Adversarial testing](security/adversarial-testing.md).
+- Run one primary native coverage CI with the existing marker, CodeQL and the official lint job. Measure the actual denominator and retain missing/unexecuted entrypoints as gaps. No product/runtime or lockfile change and no duplicate full matrix for this batch. Await actual results before acceptance; integrate only through the required check after review.
+- Open: namespace/trademark and artifact-distribution review, complete coverage gap remediation, current CodeQL alert review, independent maintainers/pilots, Silver/Baseline evidence and official published badges. No new account, production resource, package or release authorized.

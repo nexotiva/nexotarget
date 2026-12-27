@@ -6,7 +6,8 @@
 
 | Gate | Evidence / status |
 | --- | --- |
-| Technical candidate | [9e900f5](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a); later changes are Markdown only |
+| Phase 05 technical candidate | REUSE metadata and isolated lint, CodeQL job permissions and 4 deterministic adversarial test groups (736 generated inputs); CI coverage, CodeQL and REUSE evidence pending |
+| Technical candidate | [9e900f5](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a); Phase 04 integrated evidence; the subsequent Phase 05 technical candidate is tracked separately |
 | Primary CI | 221 product + 15 governance tests, 236 total; frozen build, schemas, Action and disposable PostgreSQL/Git integration passed |
 | Full compatibility | 6/6 Linux/macOS/Windows × Node 24/26 jobs passed in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) |
 | CodeQL | [52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) succeeded; latest alert-view review pending |
@@ -24,7 +25,7 @@
 | Phase 03 | Typed protected executor; disposable PostgreSQL and Neon acceptance recorded |
 | Phase 04.1–04.3 | CLI, source Action and VS Code cooperative-hook scope accepted |
 | Phase 04.4–04.5 | Protected run handoff, developer experience and static badges implemented; consolidated automated gates passed |
-| Phase 05 | In progress — 05.1 public evidence and recognition; [work plan](docs/phase-05-plan.md) and [assessment procedure](docs/security/scorecard-assessment.md) |
+| Phase 05 | 05.1 assessment recorded; 05.2–05.4 consolidated hardening candidate on dev, validation pending; [plan](docs/phase-05-plan.md) |
 | OpenSSF Passing | Award confirmed by maintainer |
 | OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
 | OpenSSF Scorecard | [5.6/10](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) on integrated main `bc57e3b` (2026-12-27 UTC); CI-Tests 10 and Branch-Protection 4 improved; Dangerous-Workflow 0 includes a confirmed detector false-positive pattern; [analysis](docs/security/scorecard-assessment.md) |

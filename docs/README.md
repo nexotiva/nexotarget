@@ -11,7 +11,7 @@
 ## Architecture and security
 - [API and reasons](architecture/api.md), [contracts](architecture/contracts.md), [resolvers](architecture/resolvers.md), [CI](architecture/ci.md).
 - [Trust boundaries](security/trust-boundaries.md), [secure development](security/secure-development.md), [security policy](../SECURITY.md).
-- [Recognition](security/recognition.md), [release policy](release-policy.md).
+- [Recognition](security/recognition.md), [licensing](security/licensing.md), [adversarial testing](security/adversarial-testing.md), [release policy](release-policy.md).
 
 ## Project and evidence
 - [Our story](STORY.md) — origin, motivation, milestones and open-source vision.

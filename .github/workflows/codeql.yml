@@ -16,13 +16,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  security-events: write
 concurrency:
   group: codeql-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   analyze:
     name: Analyze JavaScript and TypeScript
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
