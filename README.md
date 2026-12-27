@@ -112,7 +112,7 @@ The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 an
 - [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
 - [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
 - [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
-- The second Phase 05 candidate on dev passed primary CI (236 shared product tests + 2 coverage-specific schema/integration checks + 15 governance tests). Native source-mapped coverage: 98.32% lines, 88.76% branches, 91.76% functions across all 20 tracked package TypeScript modules. All six Linux, Windows and macOS compatibility jobs passed, as did CodeQL. The isolated retry of macOS/24 passed without repeating the five successful jobs. [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52051357646) · [coverage scope](docs/security/adversarial-testing.md). The native source metric is not statement coverage and is not directly comparable to the historical compiled-only report.
+- The second Phase 05 candidate (integrated through [PR #15](https://github.com/nexotiva/nexotarget/pull/15)) passed primary CI (236 shared product tests + 2 coverage-specific schema/integration checks + 15 governance tests). Native source-mapped coverage: 98.32% lines, 88.76% branches, 91.76% functions across all 20 tracked package TypeScript modules. All six Linux, Windows and macOS compatibility jobs passed, as did CodeQL. The isolated retry of macOS/24 passed without repeating the five successful jobs. [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52051357646) · [coverage scope](docs/security/adversarial-testing.md). The native source metric is not statement coverage and is not directly comparable to the historical compiled-only report.
 
 These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
 
@@ -146,3 +146,5 @@ Contributions, feedback and reproducible examples are welcome. Please report vul
 [Nexotiva](https://nexotiva.com.br) · [Our story](docs/STORY.md) · [Apache-2.0 License](LICENSE)
 
 </div>
+
+Codecov received its first report via OIDC and returned a successful patch status on dev. [View the exact report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e) · [Publication evidence](https://github.com/nexotiva/nexotarget/actions/runs/52054220532) · [Coverage service scope](docs/security/quality-services.md). The service percentage and default-branch badge are not yet independently verified.
