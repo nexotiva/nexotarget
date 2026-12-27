@@ -19,6 +19,12 @@ An open-source project by [Nexotiva](https://nexotiva.com.br).
 
 </div>
 
+### Final Phase 05.5 validation
+
+The final technical candidate is `8e086bb6f896c203f8c0a14063f8f7643f461639`. [CI 52136775542](https://github.com/nexotiva/nexotarget/actions/runs/52136775542) passed the complete six-job Linux/macOS/Windows × Node 24/26 matrix, and [CodeQL 52136775540](https://github.com/nexotiva/nexotarget/actions/runs/52136775540) passed. The current Codecov Patch check reports **92.36% of diff hit against the automatic 91.29% target**; the earlier 95.45% result belongs to a previous revision. The mandatory [integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52136777532) passed after being rerun once the matching CI run had completed. No package, tag, release or provenance statement has been published.
+
+The maintainer-confirmed GitHub `npm-release` environment requires `einelucas`, permits only `main`, permits no tags, has no secrets and blocks administrative bypass. The npm organization `@nexotiva` is Free with public packages enabled and US$0 monthly cost; organization-wide mandatory 2FA and per-package Trusted Publisher entries remain administrative prerequisites for publication. The recurring SonarQube invalid-UTF-8 diagnostic remains documented as an analyzer-integrity limitation; it is not treated as proof of complete analysis.
+
 ---
 
 ## The right action. The wrong destination.

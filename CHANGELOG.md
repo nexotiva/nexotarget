@@ -84,3 +84,10 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Isolated temporary npm configuration and operator environment variables during tarball installation and installed-package smoke tests.
 - Added the release dry-run to the deliberate release-candidate compatibility path, preserving the existing six-job matrix and avoiding routine duplicate execution.
 - Kept `v0.1.0-alpha.1` unpublished; no package, tag, release, permanent npm token or Trusted Publisher claim was created by this batch.
+
+## Unreleased — Phase 05.5 final closure
+
+- Confirmed CI run 52136775542 on `8e086bb` passed the complete six-job native tarball installation matrix and confirmed CodeQL run 52136775540 passed.
+- Confirmed the current Codecov Patch is 92.36% against the automatic 91.29% target; the prior 95.45% value is historical.
+- Reran only the failed integration-gate job after its initial timing race with CI completion; the gate then passed.
+- Reconciled the documented npm-release environment, Free npm organization state, direct/transitive license review and unpublished-package boundary. No npm mutation was performed.
