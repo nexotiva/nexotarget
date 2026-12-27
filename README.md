@@ -10,6 +10,7 @@ Execution target verification for developers, AI agents and automation.
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
 [![OSPS Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
 [![REUSE status](https://api.reuse.software/badge/github.com/nexotiva/nexotarget)](https://api.reuse.software/info/github.com/nexotiva/nexotarget)
+[![Codecov](https://codecov.io/gh/nexotiva/nexotarget/branch/main/graph/badge.svg)](https://app.codecov.io/gh/nexotiva/nexotarget)
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Integrations](#integrations) · [Our story](docs/STORY.md) · [Documentation](docs/README.md)
 
@@ -147,4 +148,4 @@ Contributions, feedback and reproducible examples are welcome. Please report vul
 
 </div>
 
-Codecov received its first report via OIDC and returned a successful patch status on dev. [View the exact report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e) · [Publication evidence](https://github.com/nexotiva/nexotarget/actions/runs/52054220532) · [Coverage service scope](docs/security/quality-services.md). The service percentage and default-branch badge are not yet independently verified.
+Codecov received its first report via OIDC and returned a successful patch status on dev. [View the exact report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e) · [Publication evidence](https://github.com/nexotiva/nexotarget/actions/runs/52054220532) · [Coverage service scope](docs/security/quality-services.md). The maintainer-confirmed Codecov dashboard shows **90.61%** for that dev commit. The native Node line metric remains 98.32%; the measures differ. The validated workflow merged through [PR #16](https://github.com/nexotiva/nexotarget/pull/16); the [main report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/92cc765e56339c10fea7a87fe9cf68020884bba9) was subsequently published successfully in [CI 52056894259](https://github.com/nexotiva/nexotarget/actions/runs/52056894259). Its dynamic Codecov badge is linked above; the service determines the displayed percentage.
