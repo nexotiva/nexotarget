@@ -53,3 +53,7 @@ Phase 05.3–05.4: validated ca8c86f preserves the security remediation and both
 ## Fase 04 — fechamento de segurança
 
 A investigação dos cinco alertas conhecidos foi registrada em [docs/security/phase-04-alert-audit.md](docs/security/phase-04-alert-audit.md). All five known alerts were individually dispositioned as false positives; the authenticated audit reported zero open alerts in the two branch filters. The maintainer accepted the Linux smoke and existing compatibility evidence on 2026-12-27. The next milestone is Phase 05.5 — verifiable release preparation, followed by 05.6 external Alpha only after separate authorization and applicable release gates. No manual Windows smoke is claimed; the analyzer diagnostic remains open.
+
+## Phase 05.5–05.6 candidate status
+
+The verifiable-release dry run is complete for the proposed `v0.1.0-alpha.1`: package tarballs, clean-install smoke, SBOM and integrity hashes passed locally. Release workflow and public-alpha documentation are prepared, but publication, immutable tag, GitHub Release and external announcement remain pending explicit maintainer authorization. The candidate is `GO COM RESSALVAS` for independent review, not a production-readiness declaration.

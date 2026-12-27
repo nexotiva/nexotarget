@@ -10,6 +10,8 @@
 | Enumerated Markdown-only change | Reuse exact technical-tree evidence; no redundant CI |
 | dev-to-main PR | Mandatory integration gate; do not repeat the same technical suite |
 
+Release candidates use the separate manual `release-candidate.yml` workflow. It builds and inspects tarballs, generates a CycloneDX SBOM and SHA-256 manifest, and uploads them as a short-retention artifact. Its compatibility matrix is independent from routine CI. The publish job is disabled unless a maintainer explicitly supplies the workflow input, enters the protected `npm-release` environment and has configured npm Trusted Publishing; it alone receives `id-token: write`. No release workflow was dispatched during this preparation.
+
 Use frozen dependencies, pinned actions, minimum permissions and standard hosted runners. No paid larger runners, real cloud writes, secrets in logs or privileged contributor code. Superseded runs are cancelled by existing concurrency policy.
 
 ## Commands and primary CI

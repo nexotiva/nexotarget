@@ -1,14 +1,26 @@
 {
   "name": "@nexotiva/nexotarget-cli",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "license": "Apache-2.0",
+  "description": "NexoTarget CLI for offline target verification and advisory diagnostics.",
+  "homepage": "https://github.com/nexotiva/nexotarget#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexotiva/nexotarget.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "nexotarget": "./dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.js.map",
+    "NOTICE"
   ],
   "dependencies": {
     "@nexotiva/nexotarget-core": "workspace:*",

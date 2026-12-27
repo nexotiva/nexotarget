@@ -1,6 +1,15 @@
-# CLI preview — Phase 04
+# CLI preview — Public Alpha candidate
 
-Workspace-local pre-alpha source preview, not a published npm package or a general execution tool. The final candidate passed the Node 24/26 Linux/macOS/Windows build and test matrix. Use the reviewed lockfile and supported runtime.
+The `v0.1.0-alpha.1` package candidate is prepared but not published. It is not a general execution tool. The source candidate passed the Node 24/26 Linux/macOS/Windows build and test matrix. Use the reviewed lockfile and supported runtime until publication is explicitly authorized.
+
+The proposed CLI installation after publication is:
+
+```sh
+npm install --global @nexotiva/nexotarget-cli@0.1.0-alpha.1
+nexotarget --help
+```
+
+Do not run that command before the package is publicly available; the current reproducible path is the workspace-local quickstart below.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts

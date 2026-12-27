@@ -20,6 +20,7 @@
     "check": "pnpm build && pnpm test",
     "schema": "pnpm build && node packages/schemas/dist/generate.js",
     "test:coverage": "node scripts/coverage.mjs",
+    "release:dry-run": "node scripts/release-dry-run.mjs",
     "demo": "node examples/wrong-database.mjs",
     "test:postgres-fixtures": "bash scripts/test-postgres-fixtures.sh",
     "cli": "node packages/cli/dist/bin.js",

@@ -1,9 +1,18 @@
 {
   "name": "@nexotiva/nexotarget-sdk",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "license": "Apache-2.0",
+  "description": "NexoTarget SDK for target verification and protected-run contracts.",
+  "homepage": "https://github.com/nexotiva/nexotarget#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexotiva/nexotarget.git",
+    "directory": "packages/sdk"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -15,7 +24,10 @@
     }
   },
   "files": [
-    "dist"
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.js.map",
+    "NOTICE"
   ],
   "dependencies": {
     "@nexotiva/nexotarget-core": "workspace:*",

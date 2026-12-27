@@ -65,6 +65,12 @@ The f161768 Codecov Patch failure is understood: the Patch was 85.37% because th
 
 [ca8c86f](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) passed all automated gates, including Codecov Patch and SonarQube. The maintainer authorized the main integration. See [revision-specific evidence](docs/validation/evidence.md#codecov-patch-remediation-and-final-dev-validation). Main baseline, analyzer integrity and formal release acceptance remain open.
 
+## Phase 05.5–05.6 release candidate — 2026-12-27
+
+The proposed `v0.1.0-alpha.1` public alpha candidate is prepared on `dev` but not published. Four scoped packages (`@nexotiva/nexotarget-cli`, `sdk`, `core` and `schemas`) now have public manifests, release metadata, README/NOTICE files and an explicit dry-run command. Local `pnpm release:dry-run` passed: four tarballs were inspected, a clean install outside the monorepo exercised CLI help/version/doctor/demo and protected-execution refusal, and CycloneDX SBOM plus SHA-256 hashes were generated. No credentials, npm publication, tag or GitHub Release was created.
+
+The manual release workflow is protected by an `npm-release` environment and grants OIDC only to the publication job. It is prepared for npm Trusted Publishing with `--provenance`, but no provenance or SLSA level is claimed before a real authorized publication. The npm registry reports all four intended package names as currently unpublished; namespace ownership and any trademark clearance remain administrative checks. The recurring SonarQube invalid-UTF-8 diagnostic and final main quality-service baseline remain documented limitations. See [release notes](docs/releases/v0.1.0-alpha.1.md) and [release policy](docs/release-policy.md).
+
 
 ## Fase 04 — auditoria de segurança (2026-12-27)
 

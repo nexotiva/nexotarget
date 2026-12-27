@@ -38,9 +38,13 @@ NexoTarget helps answer a question that is easy to overlook:
 
 NexoTarget compares the intended operation with independently enrolled resource identity, trusted policy and fresh evidence. A database name or an environment label alone is not proof of identity.
 
-> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Phase 04 maintainer acceptance is recorded in the [project status](PROJECT_STATUS.md); verifiable Alpha release preparation is next. No npm package or public release is available yet. Not intended for production.
+> **Public alpha candidate, not yet published.** The source candidate passed automated validation across Linux, macOS and Windows. The proposed `v0.1.0-alpha.1` packages were validated by a clean-install dry run, but no npm package, tag or public release is available until the maintainer authorizes publication. Not intended for production.
 
 ## Quickstart
+
+### Public package candidate
+
+The first public package set is prepared but not published. The proposed packages are `@nexotiva/nexotarget-cli`, `@nexotiva/nexotarget-sdk`, `@nexotiva/nexotarget-core` and `@nexotiva/nexotarget-schemas`, all at `0.1.0-alpha.1`. See the [release candidate notes](docs/releases/v0.1.0-alpha.1.md) for the exact scope and publication gates. Until publication is authorized, use the source quickstart below.
 
 Try the synthetic offline demo. No database, API key, AI account or cloud service is required.
 

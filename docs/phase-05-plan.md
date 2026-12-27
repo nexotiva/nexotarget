@@ -34,6 +34,12 @@ The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15
 
 Workstreams 05.1–05.4 can inform one another. Start with the existing baseline and high-value improvements; do not delay a useful alpha solely for badges that depend on community maturity. Distribution still requires all applicable safety and release gates.
 
+## 05.5–05.6 execution update — 2026-12-27
+
+The `v0.1.0-alpha.1` candidate is prepared for independent audit. Four public package manifests now have explicit metadata and file allowlists; `pnpm release:dry-run` passed tarball inspection, clean installation outside the workspace, CLI smoke, protected-execution refusal, CycloneDX SBOM generation and SHA-256 integrity output. A manual release workflow is prepared with a protected `npm-release` environment and OIDC limited to the publication job. It will not publish automatically and was not dispatched with publication during this activity.
+
+The candidate is `GO COM RESSALVAS`: the package namespace is currently unpublished but ownership/trademark clearance is still administrative, npm Trusted Publishing configuration is not verified, no provenance/SLSA level is claimed before a real authorized publication, and the recurring SonarQube UTF-8 diagnostic plus final main baseline remain open limitations. Public alpha preparation is complete for review; publication and announcement are not authorized by this plan.
+
 ## Evidence and badge discipline
 
 - Use official current criteria when implementing a recognition assessment; distinguish project-reported practices, workflow status, third-party assessment and cryptographic provenance.

@@ -69,3 +69,11 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Five individually justified false-positive dispositions recorded; authenticated audit reported zero open alerts on main and dev.
 - Maintainer accepted Phase 04 on 2026-12-27, with Linux smoke and existing six-job compatibility evidence. PR #21 integrates documentation under the mandatory gate; no manual Windows smoke or fresh analyzer run is claimed.
 - Phase 05.5 verifiable release preparation is next. No release or publication; analyzer UTF-8 integrity remains open.
+
+## Unreleased — Phase 05 Public Alpha candidate
+
+- Prepared the proposed `v0.1.0-alpha.1` public package manifests for the CLI, SDK, core and schemas without publishing them.
+- Added explicit package metadata, public README/NOTICE files and package allowlists that exclude workspace and laboratory artifacts.
+- Added a reproducible `pnpm release:dry-run` covering tarball inspection, clean installation, CLI smoke, protected-execution refusal, CycloneDX SBOM and SHA-256 hashes.
+- Added a manual, protected release workflow designed for npm Trusted Publishing/OIDC; publication remains disabled during this preparation.
+- Recorded release scope, support limitations, SonarQube analyzer limitation, namespace check and authorization gates in the candidate notes and release policy.
