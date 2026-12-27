@@ -101,9 +101,9 @@ For one supported typed operation, an independent operator can use the separate 
 
 These live workflow indicators refer to the latest relevant push runs on `dev`; they are not a security certification or a claim of zero open alerts. The integrated source evidence is linked below.
 
-| **240** | **6/6** | **Apache-2.0** |
+| **253** | **6/6** | **Apache-2.0** |
 | :---: | :---: | :---: |
-| Tests passed in latest primary CI | Phase 04 compatibility jobs passed | Open-source license |
+| Tests passed in latest primary CI | Latest compatibility jobs passed | Open-source license |
 
 The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, plus 15 governance tests in primary CI. The first Phase 05 hardening candidate (integrated through [PR #13](https://github.com/nexotiva/nexotarget/pull/13)) passed 225 product tests (including four groups of 736 generated inputs in total) plus 15 governance tests, disposable integration, CodeQL execution and dependency audit. Official REUSE 3.3 lint passed for 128/128 covered files. Native coverage of 17 reported compiled modules was 84.90% lines, 87.00% branches and 83.33% functions; three entrypoint/generator files were unreported. See the scoped evidence; no full-project statement coverage is claimed. The public REUSE badge above uses the maintainer-supplied official endpoint; its live result is authoritative and is separate from the recorded lint.
 
@@ -112,7 +112,7 @@ The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 an
 - [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
 - [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
 - [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
-- The second Phase 05 candidate on dev passed primary CI (236 shared product tests + 2 coverage-specific schema/integration checks + 15 governance tests). Native source-mapped coverage: 98.32% lines, 88.76% branches, 91.76% functions across all 20 tracked package TypeScript modules. Linux/Windows and CodeQL passed; macOS results pending at this review. [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52051357646) · [coverage scope](docs/security/adversarial-testing.md). The native source metric is not statement coverage and is not directly comparable to the historical compiled-only report.
+- The second Phase 05 candidate on dev passed primary CI (236 shared product tests + 2 coverage-specific schema/integration checks + 15 governance tests). Native source-mapped coverage: 98.32% lines, 88.76% branches, 91.76% functions across all 20 tracked package TypeScript modules. All six Linux, Windows and macOS compatibility jobs passed, as did CodeQL. The isolated retry of macOS/24 passed without repeating the five successful jobs. [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52051357646) · [coverage scope](docs/security/adversarial-testing.md). The native source metric is not statement coverage and is not directly comparable to the historical compiled-only report.
 
 These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
 
