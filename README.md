@@ -11,6 +11,7 @@ Execution target verification for developers, AI agents and automation.
 [![OSPS Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
 [![REUSE status](https://api.reuse.software/badge/github.com/nexotiva/nexotarget)](https://api.reuse.software/info/github.com/nexotiva/nexotarget)
 [![Codecov](https://codecov.io/gh/nexotiva/nexotarget/branch/main/graph/badge.svg)](https://app.codecov.io/gh/nexotiva/nexotarget)
+[![SonarQube Quality Gate](https://sonarqube.us/api/project_badges/measure?project=nexotiva_nexotarget&metric=alert_status)](https://sonarqube.us/dashboard?id=nexotiva_nexotarget&branch=main)
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Integrations](#integrations) · [Our story](docs/STORY.md) · [Documentation](docs/README.md)
 
@@ -96,6 +97,7 @@ For one supported typed operation, an independent operator can use the separate 
 
 ## Built with evidence
 
+[![CI workflow on main](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml?query=branch%3Amain)
 [![CI workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml?query=branch%3Adev)
 [![CodeQL workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml?query=branch%3Adev)
 [![REUSE lint workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml?query=branch%3Adev)
@@ -112,7 +114,7 @@ The validated Phase 05 revision [`ca8c86f`](https://github.com/nexotiva/nexotarg
 
 The Codecov Patch correction preserves the fixed system Git executable paths, restricted environment and validated LCOV. Official REUSE 3.3 lint previously passed on the first Phase 05 candidate; the live REUSE and OpenSSF badges reflect their respective program records. See [validation history](docs/validation/evidence.md), [recognition](docs/security/recognition.md), [coverage scope](docs/security/quality-services.md) and [Scorecard assessment](docs/security/scorecard-assessment.md).
 
-Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The SonarQube main-branch baseline and review of its recurring internal UTF-8 diagnostic remain open, as do final maintainer acceptance and CodeQL alert review. No current main SonarQube badge is claimed.
+Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The main-branch SonarQube Quality Gate is now confirmed as passed on the validated merge revision. The recurring internal UTF-8 diagnostic remains documented as a separate analyzer issue; it did not prevent the complete 58/58 JavaScript/TypeScript analysis. CodeQL alert review and final maintainer acceptance remain separate governance activities.
 
 ## Why we built NexoTarget
 
