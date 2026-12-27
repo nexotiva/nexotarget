@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relative,resolve} from 'node:path';
 
 export const operationalSources=Object.freeze([
-  'scripts/pr-policy.mjs','examples/phase03-executor.mjs','scripts/coverage-report.mjs'
+  'scripts/pr-policy.mjs','examples/phase03-executor.mjs','scripts/coverage-report.mjs','scripts/coverage.mjs'
 ]);
 export const coverageArguments=raw=>[
   '--enable-source-maps','--test','--experimental-test-coverage',
@@ -13,7 +13,7 @@ export const coverageArguments=raw=>[
   ...operationalSources.map(path=>'--test-coverage-include='+path),
   '--test-reporter=spec','--test-reporter-destination=stdout',
   '--test-reporter=lcov','--test-reporter-destination='+raw,
-  'tests/coverage-runner.mjs','tests/pr-policy.test.mjs','tests/coverage-report.test.mjs'
+  'tests/coverage-runner.mjs','tests/pr-policy.test.mjs','tests/coverage-report.test.mjs','tests/coverage-driver.test.mjs'
 ];
 
 export function trackedSources(paths){

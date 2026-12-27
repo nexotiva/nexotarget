@@ -201,7 +201,10 @@ export function registerProtectedRunCases(test){
   // Exercise the actual reference binary, with a separate minimal environment.
   const referenceBin=fileURLToPath(new URL('../examples/phase03-executor.mjs',import.meta.url));
   const referenceMinimal=()=>process.platform==='win32'?{SystemRoot:process.env.SystemRoot??'C:\\Windows'}:{};
-  const referenceEnv=env=>({...referenceMinimal(),NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE03_OPERATOR_CONFIG:env.NEXOTARGET_PHASE04_OPERATOR_CONFIG});
+  // Only this credential-free reference fixture may use the native test runner's
+  // coverage directory. The supported privileged worker isolation is unchanged.
+  const referenceEnv=env=>({...referenceMinimal(),NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE03_OPERATOR_CONFIG:env.NEXOTARGET_PHASE04_OPERATOR_CONFIG,
+    ...(process.env.NODE_V8_COVERAGE?{NODE_V8_COVERAGE:process.env.NODE_V8_COVERAGE}:{})});
   const runReference=(input,env)=>spawnSync(process.execPath,['--enable-source-maps',referenceBin],{shell:false,encoding:'utf8',input,env,timeout:10000,maxBuffer:65536});
   const rejectReference=(input,env)=>{
     const child=runReference(input,env);
@@ -233,4 +236,26 @@ export function registerProtectedRunCases(test){
       assert.equal(result.outcome,'BLOCKED');assert.equal(result.reasonCode,reason);assert.equal(result.operationExecuted,false);assert.equal(result.executionPermitted,false);
     }
   }));
+  test('Reference executor rejects oversized input before authorization',()=>fixture(async(e,env)=>{
+    rejectReference(' '.repeat(65537),referenceEnv(env));
+  }));
+  test('Reference executor refuses malformed registries and unknown actual handle',async()=>{
+    for(const patch of [
+      raw=>({...raw,registrations:null}),
+      raw=>({...raw,registrations:Array.from({length:1001},()=>({}))}),
+      raw=>({...raw,actualHandle:'missing'})
+    ])await fixture(async(e,env)=>rejectReference(JSON.stringify(e),referenceEnv(env)),patch);
+  });
+  test('Reference executor rejects invalid credential environment names',async()=>{
+    for(const patch of [
+      target=>({...target,passwordEnv:'UNTRUSTED_PASSWORD'}),
+      target=>({...target,provider:'neon',apiKeyEnv:'UNTRUSTED_API_KEY'})
+    ])await fixture(async(e,env)=>rejectReference(JSON.stringify(e),referenceEnv(env)),raw=>({...raw,registrations:[patch(raw.registrations[0]),...raw.registrations.slice(1)]}));
+  });
+  test('Reference executor remains blocked with an optional API credential mapping but no actual credential',()=>fixture(async(e,env)=>{
+    const child=runReference(JSON.stringify(e),referenceEnv(env));
+    assert.ifError(child.error);assert.equal(child.status,1,child.stderr);assert.equal(child.stderr,'');
+    const result=ExecutionResult.parse(JSON.parse(child.stdout));
+    assert.equal(result.outcome,'BLOCKED');assert.equal(result.reasonCode,'TARGET_UNVERIFIED');assert.equal(result.operationExecuted,false);
+  },raw=>({...raw,registrations:raw.registrations.map(target=>({...target,apiKeyEnv:'NEXOTARGET_FIXTURE_API_KEY'}))})));
 }

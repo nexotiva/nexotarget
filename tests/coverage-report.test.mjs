@@ -22,7 +22,7 @@ test('Coverage inventory keeps all package sources and requires each tracked ope
 test('Native invocation includes each operational file and runs product, governance and report tests once',()=>{
   const args=coverageArguments('coverage/native.lcov');
   for(const file of operationalSources)assert.ok(args.includes('--test-coverage-include='+file));
-  for(const file of ['tests/coverage-runner.mjs','tests/pr-policy.test.mjs','tests/coverage-report.test.mjs'])
+  for(const file of ['tests/coverage-runner.mjs','tests/pr-policy.test.mjs','tests/coverage-report.test.mjs','tests/coverage-driver.test.mjs'])
     assert.equal(args.filter(x=>x===file).length,1);
   assert.ok(args.includes('--test-reporter-destination=coverage/native.lcov'));
   assert.ok(args.includes('--experimental-test-coverage'));

@@ -37,3 +37,5 @@ SonarQube for OSS administrative migration is complete according to the maintain
 Phase 05.3 coverage correction: authenticated audit isolated the failed Sonar way condition to New Code coverage (66.67%). Extend the verified native LCOV inventory to the two operational sources reported missing plus the report validator, without changing quality settings or repeating tests. Recheck analyzer integrity and establish the main baseline after validated integration. [Assessment](docs/security/sonarqube-assessment.md).
 
 Phase 05.3 CI efficiency correction: isolate Ubuntu/24 coverage from the five optional-at-dispatch compatibility jobs. Preserve the required full compatibility gate for CI changes and applicable milestones. The previous 266-check result is valid for its revision; new workflow validation pending.
+
+Phase 05.3 security correction: resolve the single reported S4036 in the coverage driver without altering the gate; include the driver in actual LCOV, add targeted driver/governance/reference regressions and require the 24-source inventory. Previous New Code coverage 96.0% and overall 86.5% are maintainer-audited; next CI and service result pending.

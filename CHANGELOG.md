@@ -45,3 +45,8 @@ Detailed history and security remediation records: [immutable changelog](https:/
 
 ### CI execution independence
 - Separate primary Ubuntu/24 validation from the five additional compatibility jobs. Codecov and SonarQube can publish after the primary succeeds even while macOS is queued. Preserve exact check names and the trusted mandatory six-job integration gate; add a regression for incomplete/failed full compatibility evidence. Prior primary CI passed 266 checks; four environments and CodeQL passed, macOS cancellations prevented publication. No product code, dependency, quality gate or branch-rule change.
+
+### Coverage driver security and regression validation
+- Resolve Git through fixed absolute system locations with a controlled environment; preserve tracked-file inventory and reject stale, missing or incomplete reports.
+- Include coverage.mjs in the native LCOV; require 24 source records; add four driver, five governance and four credential-free reference-worker tests. No product dependencies or quality-setting changes.
+- Prior af4f64e: 267 primary checks and six compatibility jobs passed, Codecov and CodeQL execution passed; SonarQube audit reports 96% new coverage but one S4036 security issue. Focused local 13 tests passed; full candidate validation pending.
