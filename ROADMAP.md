@@ -48,3 +48,8 @@ Phase 05.3 security correction: resolve the single reported S4036 in the coverag
 - [ ] Establish the trusted SonarQube baseline on main separately; do not change New Code settings to close the Patch issue.
 
 Phase 05.3–05.4: validated ca8c86f preserves the security remediation and both quality-service approvals. Promotion authorized; reuse the validated technical tree through the mandatory integration gate. Next: establish main SonarQube baseline, verify badge and current dashboard metrics, review outstanding analyzer/alert/acceptance evidence, then continue the Phase 05 recognition and release-readiness plan. No release authorization.
+
+
+## Fase 04 — fechamento de segurança
+
+A investigação dos cinco alertas conhecidos foi registrada em [docs/security/phase-04-alert-audit.md](docs/security/phase-04-alert-audit.md). O próximo marco é o tratamento formal individual no Code Scanning/SonarCloud e CodeQL, seguido pelas verificações necessárias e pelo aceite do mantenedor. A ausência de teste manual Windows no smoke final permanece uma limitação documentada; não deve ser convertida em resultado inexistente.
