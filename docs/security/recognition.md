@@ -48,3 +48,5 @@ The maintainer dispatched coverage-enabled CI on main at `92cc765e56339c10fea7a8
 SonarQube for OSS enrollment confirmed by the maintainer on 2026-12-27: free public-project plan, US region, organization nexotiva, project nexotiva_nexotarget, GitHub App scoped to this repository only. Automatic analysis disabled; repository SONAR_TOKEN updated, previous token revoked, new token expires 2027-01-25. Administrative report is maintainer-supplied, not independently authenticated in this session. Old Free organization and its scan history were removed during the authorized migration; the 30 reported findings are historical and not current OSS scan results.
 
 The first CI-based scanner and Quality Gate are pending. No current security/reliability/maintainability rating or passing badge claimed. See [assessment](sonarqube-assessment.md) and [quality-service setup](quality-services.md).
+
+First OSS analysis submitted successfully on dev, but Quality Gate failed. See [assessment and exact evidence](sonarqube-assessment.md). No current ratings or passing badge asserted.
