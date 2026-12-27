@@ -9,7 +9,7 @@ Revisão integrada preservada: `main@4e28586109d7278facd7266f37c7cbbd820f8b90`
 
 A consulta autenticada ao Code Scanning encontrou cinco alertas abertos nos filtros solicitados: quatro SonarCloud na `main` e um CodeQL na `dev`. Não foram encontrados alertas adicionais nesses filtros.
 
-A inspeção do código, do histórico e dos fluxos de execução não confirmou exploração prática em nenhum dos cinco casos. Os cinco são classificados abaixo como falsos positivos técnicos do analisador, com tratamento formal ainda pendente no serviço correspondente. Nenhum alerta foi descartado nesta revisão e nenhuma regra, severidade, Quality Gate ou proteção de branch foi alterada.
+A inspeção do código, do histórico e dos fluxos de execução não confirmou exploração prática em nenhum dos cinco casos. Os cinco foram classificados como falsos positivos técnicos do analisador e tratados individualmente no Code Scanning como “False positive”, com justificativa técnica específica. Nenhuma regra, severidade, Quality Gate ou proteção de branch foi alterada.
 
 Isso não equivale a uma declaração de zero vulnerabilidades. Significa apenas que os cinco alertas conhecidos foram individualmente investigados e não correspondem, no código revisado, às condições perigosas descritas pelas regras.
 
@@ -94,7 +94,7 @@ O diagnóstico recorrente `Failed to deserialize Protobuf message: Protocol mess
 
 ## Pendências para encerramento formal
 
-1. Registrar os cinco tratamentos individuais como False positive, concluídos em 2026-12-27, com as justificativas acima.
+1. Manter registrados os cinco tratamentos individuais como False positive, concluídos em 2026-12-27, com as justificativas acima.
 2. Reexecutar somente as verificações necessárias após o tratamento: CodeQL, SonarQube Quality Gate, Codecov Project/Patch, REUSE e auditoria de dependências.
 3. Confirmar que o gate obrigatório de integração continua ativo e aprovado.
 4. Obter o aceite formal do mantenedor para a Fase 04.
