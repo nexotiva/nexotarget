@@ -44,7 +44,7 @@ function smokeResult(args){
 
 test('Windows shims use cmd.exe without shell interpolation and reject metacharacters',()=>{
   const command=windowsShimCommand('C:\\Program Files\\nodejs\\npm.cmd',['install','package with spaces.tgz'],'win32');
-  assert.equal(command.file,'cmd.exe');
+  assert.equal(command.file,'C:\\Windows\\System32\\cmd.exe');
   assert.deepEqual(command.args.slice(0,3),['/d','/s','/c']);
   assert.match(command.args[3],/npm\.cmd/);
   assert.match(command.args[3],/"package with spaces\.tgz"/);
@@ -66,7 +66,7 @@ test('Release smoke environment excludes inherited operator credentials',()=>{
 
 function fakeSmokeSpawn(file,args){
   if(args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk')))return {status:0,stdout:''};
-  if(file==='cmd.exe'){
+  if(file.toLowerCase().endsWith('cmd.exe')){
     const match=args.at(-1)?.match(/--help|--version|doctor|demo/);
     return smokeResult([match?.[0]??'protected']);
   }

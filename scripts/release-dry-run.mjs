@@ -10,6 +10,7 @@ export const PACKAGE_NAMES=Object.freeze(['schemas','core','sdk','cli']);
 export const PACKAGE_NPM_NAMES=Object.freeze({schemas:'@nexotiva/nexotarget-schemas',core:'@nexotiva/nexotarget-core',sdk:'@nexotiva/nexotarget-sdk',cli:'@nexotiva/nexotarget-cli'});
 export const REQUIRED_ENTRIES=Object.freeze(['package/package.json','package/README.md','package/LICENSE','package/NOTICE']);
 const NODE_RANGE='^24.0.0 || ^26.0.0';
+const WINDOWS_CMD='C:\\Windows\\System32\\cmd.exe';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 
 export function createIsolatedEnvironment({cwd,platform=process.platform,source=process.env}={}){
@@ -20,7 +21,7 @@ export function createIsolatedEnvironment({cwd,platform=process.platform,source=
   // user's npmrc, token, or arbitrary npm configuration into the smoke test.
   if(source.NPM_CONFIG_CACHE)env.NPM_CONFIG_CACHE=source.NPM_CONFIG_CACHE;
   if(source.npm_config_cache)env.npm_config_cache=source.npm_config_cache;
-  if(platform==='win32')Object.assign(env,{SystemRoot:source.SystemRoot??'C:\\Windows',USERPROFILE:cwd,ComSpec:source.ComSpec??'C:\\Windows\\System32\\cmd.exe'});
+  if(platform==='win32')Object.assign(env,{SystemRoot:'C:\\Windows',USERPROFILE:cwd});
   return env;
 }
 
@@ -32,10 +33,10 @@ function safeWindowsArgument(value){
 
 export function windowsShimCommand(file,args,platform=process.platform){
   if(platform!=='win32')return {file,args,options:{shell:false}};
-  const lower=file.toLowerCase();
-  const shim=lower.endsWith('.cmd')?file:/^(?:npm|pnpm)$/.test(lower)?`${file}.cmd`:null;
+  const lower=file.toLowerCase().replaceAll('\\','/');
+  const shim=lower==='npm'||lower.endsWith('/npm.cmd')?'npm.cmd':lower==='pnpm'||lower.endsWith('/pnpm.cmd')?'pnpm.cmd':lower.endsWith('/nexotarget.cmd')?'.\\node_modules\\.bin\\nexotarget.cmd':null;
   if(!shim)return {file,args,options:{shell:false}};
-  return {file:process.env.ComSpec??'cmd.exe',args:['/d','/s','/c',[shim,...args].map(safeWindowsArgument).join(' ')],options:{shell:false}};
+  return {file:WINDOWS_CMD,args:['/d','/s','/c',[shim,...args].map(safeWindowsArgument).join(' ')],options:{shell:false}};
 }
 
 export function validateManifest(name,manifest){
