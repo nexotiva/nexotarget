@@ -1,20 +1,47 @@
+<div align="center">
+
 # NexoTarget
 
-[![NexoTarget pre-alpha](assets/badges/nexotarget-pre-alpha.svg)](docs/getting-started/quickstart.md)
+### Verify before you execute.
+
+Execution target verification for developers, AI agents and automation.
+
+[![NexoTarget pre-alpha](assets/badges/nexotarget-pre-alpha.svg)](PROJECT_STATUS.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18723/badge)](https://www.bestpractices.dev/projects/18723)
 [![OSPS Baseline](https://www.bestpractices.dev/projects/18723/baseline)](https://www.bestpractices.dev/projects/18723)
 
-**Verify before you execute.**
+[Quickstart](#quickstart) · [How it works](#how-it-works) · [Integrations](#integrations) · [Our story](docs/STORY.md) · [Documentation](docs/README.md)
 
-Execution target verification for developers, AI agents and automation. NexoTarget compares the intended destination of an operation with independently enrolled resource identity, trusted policy and fresh evidence before an operation is performed.
+An open-source project by [Nexotiva](https://nexotiva.com.br).
 
-A familiar example: a reviewed database migration is intended for staging, but the configured connection resolves to a different database. NexoTarget can refuse the mismatch. Its separate protected executor supports one independently approved typed sandbox operation; advisory checks alone never authorize or perform a write.
+</div>
 
-> **Pre-alpha source preview.** The final development candidate has passed CI on Linux, macOS and Windows with Node.js 24 and 26. See [current acceptance status](PROJECT_STATUS.md). No public package, release, production-readiness or universal protection claim.
+---
 
-## Get started in minutes
+## The right action. The wrong destination.
 
-Install Git, Node.js 24 or 26 and pnpm 10.24.0. No database, API key, cloud account or paid service is required for the offline demo.
+An AI agent can generate a valid database migration. A developer can review it. A CI workflow can be ready to run it.
+
+But what if the connection points to the wrong database?
+
+NexoTarget helps answer a question that is easy to overlook:
+
+**Is the destination of this operation really the one we intended?**
+
+| Intended destination | Actual destination | Advisory decision |
+| :--- | :--- | :--- |
+| Staging | Matching staging | `ALLOW / POLICY_MATCH` |
+| Staging | Different enrolled destination | `DENY / TARGET_MISMATCH` |
+
+NexoTarget compares the intended operation with independently enrolled resource identity, trusted policy and fresh evidence. A database name or an environment label alone is not proof of identity.
+
+> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Final maintainer acceptance is tracked in the [project status](PROJECT_STATUS.md). No npm package or public release is available yet. Not intended for production.
+
+## Quickstart
+
+Try the synthetic offline demo. No database, API key, AI account or cloud service is required.
+
+**Prerequisites:** Git, Node.js 24 or 26 and pnpm 10.24.0.
 
 ```sh
 git clone https://github.com/nexotiva/nexotarget.git
@@ -22,51 +49,90 @@ cd nexotarget
 git switch dev
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build
-pnpm cli doctor
-pnpm cli demo
+pnpm --silent cli demo
 ```
 
-Use a reviewed full commit SHA for reproducibility. The default-branch integration status is recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md). Doctor reports prerequisites without changing resources. Demo uses synthetic identities:
-
-| Intended target | Resolved target | Advisory decision |
-| --- | --- | --- |
-| Staging | Matching staging | ALLOW / POLICY_MATCH |
-| Staging | Wrong destination | DENY / TARGET_MISMATCH |
-
-Neither result executes an operation. Machine-readable output: `pnpm --silent cli demo --format json`.
-
-## Choose your integration
-
-| Interface | Purpose | Guide |
-| --- | --- | --- |
-| CLI / SDK | Offline diagnostics and optional read-only PostgreSQL/Neon verification | [CLI](docs/getting-started/cli.md) · [API](docs/architecture/api.md) |
-| GitHub Action | Advisory preflight in trusted protected CI | [Action](docs/getting-started/github-action.md) |
-| Claude Code | Cooperative scoped HTTP hook; ask or deny | [Claude Code](docs/getting-started/claude-code.md) |
-| Protected run | One reviewed empty sandbox table, signed approval, independent operator, transaction and replay ledger | [Protected run](docs/getting-started/protected-run.md) |
+Expected output:
 
 ```text
-Request -> trusted policy + enrolled identity + fresh evidence -> advisory result
-Independent signed approval -> trusted operator -> protected worker -> scoped outcome
+NEXOTARGET — synthetic offline demonstration
+Matching staging: ALLOW / POLICY_MATCH
+Wrong destination: DENY / TARGET_MISMATCH
+No real resources or credentials used. No operation executed.
 ```
 
-**Trust boundary:** an advisory ALLOW is not permission to execute. The protected worker is a separate, operator-owned process; it is not a general shell/SQL runner. No automatic approvals, agent-visible writer credentials, production targets, default telemetry or mandatory hosted service. See [trust boundaries](docs/security/trust-boundaries.md).
+Run `pnpm cli doctor` for read-only diagnostics, or `pnpm --silent cli demo --format json` for the machine-readable result. Use a reviewed immutable commit when evaluating or integrating the source.
 
-## Documentation
+[Full quickstart →](docs/getting-started/quickstart.md)
 
-Start with the [documentation index](docs/README.md) or [quickstart](docs/getting-started/quickstart.md).
+## How it works
 
-- [Architecture and contracts](docs/architecture/contracts.md), [reason codes and API](docs/architecture/api.md), [resolvers](docs/architecture/resolvers.md).
-- [Current status](PROJECT_STATUS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md), [changelog](CHANGELOG.md), [validation evidence](docs/validation/evidence.md).
-- [Security policy](SECURITY.md), [recognition and supply chain](docs/security/recognition.md), [release policy](docs/release-policy.md).
-- [Official badges](docs/getting-started/badges.md): static pre-alpha and actual-adoption marks. They are informational, not certificates.
-
-## Development and contributions
-
-```sh
-pnpm check
-pnpm schema
+```mermaid
+flowchart TD
+    A["Intended operation"] --> D["Verify target"]
+    B["Actual resource identity"] --> D
+    C["Trusted policy and fresh evidence"] --> D
+    D --> E["Advisory decision and reason"]
 ```
 
-Use frozen dependencies, supported runtimes, `dev` for development and a validated pull request to `main`. Contributors work in forks and target `dev`; upstream has only those two branches. Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [CI policy](docs/architecture/ci.md). Report security issues privately via [SECURITY.md](SECURITY.md); use [Issues](https://github.com/nexotiva/nexotarget/issues/new/choose) for other feedback.
+The advisory decision is intentionally separate from execution. An `ALLOW` is **not** permission to execute.
 
-Apache-2.0. Open source by [Nexotiva](https://nexotiva.com.br).
+For one supported typed operation, an independent operator can use the separate protected worker. It requires a signed approval, verifies the enrolled destination within the transaction and prevents replay through a durable approval ledger. If the outcome is uncertain, it stops and requires independent reconciliation rather than retrying.
+
+[Understand the trust boundaries →](docs/security/trust-boundaries.md)
+
+## Integrations
+
+| Interface | What it does | Get started |
+| :--- | :--- | :--- |
+| **CLI and SDK** | Diagnose prerequisites and verify read-only PostgreSQL/Neon identities | [CLI guide](docs/getting-started/cli.md) · [API](docs/architecture/api.md) |
+| **GitHub Actions** | Advisory preflight for trusted, protected CI workflows | [Action guide](docs/getting-started/github-action.md) |
+| **Claude Code** | Cooperative native HTTP hook for scoped typed calls; ask or deny | [Hook guide](docs/getting-started/claude-code.md) |
+| **Protected run** | Execute one independently approved empty sandbox table operation through a separate trusted worker | [Operator guide](docs/getting-started/protected-run.md) |
+
+**Available scope:** PostgreSQL, Neon and supplementary Git context. The Claude hook does not ship an external MCP adapter. General SQL execution, deployment execution, production enforcement and public package distribution are outside the current scope.
+
+## Built with evidence
+
+| **236** | **6/6** | **Apache-2.0** |
+| :---: | :---: | :---: |
+| Automated tests passed in primary CI | Compatibility jobs passed | Open-source license |
+
+The final development candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, with 15 additional governance tests in the primary job. CodeQL execution, disposable PostgreSQL/Git integration and dependency audit also passed.
+
+- [Compatibility and CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685)
+- [CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52008256703)
+- [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
+
+These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
+
+## Why we built NexoTarget
+
+We believe that as software becomes more capable of taking action, verifying **where** that action will happen should become a first-class part of the developer experience.
+
+NexoTarget started within Nexotiva Open Source as an effort to turn that idea into something useful, inspectable and testable.
+
+Not a general-purpose firewall. Not another agent framework. A focused project built around the moment before an operation.
+
+[Read our story →](docs/STORY.md)
+
+## Explore and contribute
+
+| Learn | Participate |
+| :--- | :--- |
+| [Documentation index](docs/README.md) | [Contribution guide](CONTRIBUTING.md) |
+| [Architecture and contracts](docs/architecture/contracts.md) | [Report an issue or share an idea](https://github.com/nexotiva/nexotarget/issues/new/choose) |
+| [Current status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md) | [Governance](GOVERNANCE.md) |
+| [Decisions](DECISIONS.md) · [Changelog](CHANGELOG.md) | [Official adoption badges](docs/getting-started/badges.md) |
+
+Contributions, feedback and reproducible examples are welcome. Please report vulnerabilities privately through the [security policy](SECURITY.md). Development uses `dev`; validated changes enter `main` through the required integration gate. Use frozen dependencies and the [CI policy](docs/architecture/ci.md).
+
+---
+
+<div align="center">
+
+**Build with intent. Verify with evidence.**
+
+[Nexotiva](https://nexotiva.com.br) · [Our story](docs/STORY.md) · [Apache-2.0 License](LICENSE)
+
+</div>

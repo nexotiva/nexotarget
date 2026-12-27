@@ -12,7 +12,7 @@
 | CodeQL | [52008256703](https://github.com/nexotiva/nexotarget/actions/runs/52008256703) succeeded; latest alert-view review pending |
 | Dependency audit | No known vulnerabilities reported in that run |
 | Final offline smoke | Maintainer confirmation pending; [instructions](docs/phase-04-plan.md#final-maintainer-smoke) |
-| Main integration | Requested; PR and mandatory integration check; no bypass |
+| Main integration | Requested; [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is draft pending final maintainer review; mandatory integration check; no bypass |
 | Distribution | Not authorized; namespace/trademark, release and provenance gates remain |
 
 ## Product and recognition

@@ -12,6 +12,7 @@ All changes below are unreleased. There are no public package versions or tags.
 - Source-based GitHub Action and scoped cooperative Claude Code HTTP hook.
 - Strict protected envelope and separate transport outcome, including unconfirmed handoff.
 - English integration guides, recovery procedure and official informational project/adoption SVGs.
+- Product-first README and a dedicated project story, with a reproducible offline example, clear integration paths and linked evidence.
 - DCO, main integration gate, reproducible CI, security reporting and OpenSSF evidence.
 
 ### Security and reliability
