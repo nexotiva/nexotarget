@@ -4,12 +4,14 @@ import {execFileSync} from 'node:child_process';
 import {existsSync,mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
-import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,executeReleaseDryRun,validateInstalledSmoke,validateManifest,validateTarballEntries} from '../scripts/release-dry-run.mjs';
+import {fileURLToPath} from 'node:url';
+import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,executeReleaseDryRun,mainIfInvoked,validateInstalledSmoke,validateManifest,validateTarballEntries} from '../scripts/release-dry-run.mjs';
 
 const manifest=()=>({version:VERSION,license:'Apache-2.0',repository:{url:'https://github.com/nexotiva/nexotarget.git'},publishConfig:{access:'public'},engines:{node:'^24.0.0 || ^26.0.0'}});
 
 test('Release manifests require public metadata, supported Node and immutable alpha version',()=>{
   assert.equal(validateManifest('fixture',manifest()),true);
+  assert.throws(()=>validateManifest('fixture',null),/Invalid manifest/);
   for(const mutate of [m=>{m.version='0.0.0';},m=>{m.private=true;},m=>{m.publishConfig.access='restricted';},m=>{m.engines.node='^22.0.0';},m=>{delete m.repository;}]){
     const invalid=manifest();mutate(invalid);assert.throws(()=>validateManifest('fixture',invalid));
   }
@@ -68,5 +70,19 @@ test('Release orchestration handles packaging, installation, SBOM, integrity and
     const result=executeReleaseDryRun({workspaceRoot,output,command,spawn:(file,args)=>args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))?{status:0,stdout:''}:smokeResult(args)});
     assert.equal(result.packages,4);assert.ok(existsSync(join(output,'SHA256SUMS')));assert.ok(existsSync(join(output,'sbom.cdx.json')));
     assert.equal(JSON.parse(readFileSync(join(output,'sbom.cdx.json'))).components.length,4);
+    const windows=executeReleaseDryRun({workspaceRoot,output:join(workspaceRoot,'release-artifacts-windows'),command,platform:'win32',spawn:(file,args)=>args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))?{status:0,stdout:''}:smokeResult(args)});
+    assert.equal(windows.packages,4);
   }finally{rmSync(workspaceRoot,{recursive:true,force:true});}
+});
+
+test('Release CLI entrypoint is testable without publishing or rebuilding',()=>{
+  const logs=[];
+  const script=fileURLToPath(new URL('../scripts/release-dry-run.mjs',import.meta.url));
+  const result=mainIfInvoked(['/usr/bin/node',script],{
+    execute:()=>({packages:4,version:VERSION}),
+    log:message=>logs.push(message),
+  });
+  assert.equal(result.packages,4);
+  assert.match(logs[0],/Prepared 4 public 0\.1\.0-alpha\.1 tarballs/);
+  assert.equal(mainIfInvoked(['/usr/bin/node','/workspace/nexotarget/scripts/other.mjs']),null);
 });

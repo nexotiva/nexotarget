@@ -1,6 +1,6 @@
 # Validation evidence
 
-Updated 2026-12-26. This record separates verified CI results from maintainer-reported evidence and pending checks. It is not a certification or an independent security audit.
+Updated 2026-12-27. This record separates verified CI results from maintainer-reported evidence and pending checks. It is not a certification or an independent security audit.
 
 ## Final Phase 04 technical tree
 
@@ -144,3 +144,9 @@ On 2026-12-27, local Node.js 24.24.0 with pnpm 10.24.0 passed `pnpm release:dry-
 The follow-up correction adds `scripts/release-dry-run.mjs` to the required source inventory and registers `tests/release-dry-run.test.mjs` in the native coverage command. Local native coverage now reports 25/25 expected sources with no unmapped compiled records. The release script reports 97.00% line, 83.67% branch and 93.33% function coverage. The added tests validate public Node engine ranges, manifests, tarball allowlists, forbidden content, required legal files, exact protected-run JSON (`NOT_SUBMITTED`, `OPERATOR_OPT_IN_REQUIRED`, `operationExecuted: false`, exit 2), CLI text output, SDK import, Windows shim selection and injected release-orchestration failures. The real clean-install dry run remains separate and passed with four tarballs, SBOM and SHA-256 output.
 
 The release workflow is now restricted to the official repository and `main`, requires an exact `release_commit`, verifies `RELEASE_COMMIT` and `SHA256SUMS`, publishes only with the `alpha` dist-tag and compares npm `dist.integrity` to the approved tarball's SHA-512 after publication. No workflow publication was executed.
+
+## Final Codecov Patch correction — commit `0b85d9a2`
+
+The first CI for [commit `0b85d9a2`](https://github.com/nexotiva/nexotarget/commit/0b85d9a2cab8c0e01c2f0fc075bb06b03b68d452) reported Codecov Patch at 89.42% against an automatic 91.29% target, comparing with base `33a22c6`. The authenticated Codecov PR view identified ten missed lines in `scripts/release-dry-run.mjs`, including the invalid-manifest branch, Windows executable selection and the direct CLI entrypoint. The correction adds explicit null-manifest coverage, a Windows orchestration fixture and an injectable CLI entrypoint test. Local native coverage now reports 25/25 expected sources with no unmapped records; the release script is at 100.00% lines (106/106), 90.57% branches (48/53) and 93.75% functions (15/16), with 288 tests passing. This is local evidence only until the fresh CI upload receives a new external Codecov Patch result. No threshold, exclusion, quality rule or branch protection was changed.
+
+The same CI run logged `QUALITY GATE STATUS: PASSED` for SonarQube and CodeQL completed successfully. The Codecov publisher job submitted the exact LCOV artifact, but the new Patch result remains pending after the correction. The GitHub repository settings page was inspected read-only: it reports no configured Environments, so the workflow's `npm-release` declaration is not yet an effective reviewer-protected environment. The maintainer must configure that environment and its branch/reviewer restrictions before any publication authorization. No npm publication, staged publication, tag, release or merge was performed.

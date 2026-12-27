@@ -94,7 +94,13 @@ export function executeReleaseDryRun({workspaceRoot=root,output=join(root,'relea
   return {version:VERSION,packages:tarballs.length,artifacts:tarballs.map(file=>file.slice(output.length+1)),sbom:'sbom.cdx.json',hashes:'SHA256SUMS'};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const result=executeReleaseDryRun();
-  console.log(`Prepared ${result.packages} public ${result.version} tarballs, clean-install smoke, CycloneDX SBOM and SHA256SUMS.`);
+export function mainIfInvoked(argv=process.argv,{execute=executeReleaseDryRun,log=console.log}={}){
+  if(argv[1]&&import.meta.url===pathToFileURL(argv[1]).href){
+    const result=execute();
+    log(`Prepared ${result.packages} public ${result.version} tarballs, clean-install smoke, CycloneDX SBOM and SHA256SUMS.`);
+    return result;
+  }
+  return null;
 }
+
+mainIfInvoked();
