@@ -18,7 +18,7 @@ All changes below are unreleased. There are no public package versions or tags.
 ### Security and reliability
 - Phase 05 candidate: scope CodeQL security-events write permission to the analysis job, preserving upload capability.
 - Add four deterministic, seeded adversarial test groups (736 generated inputs) to the existing shared test registrars; preserve all earlier tests.
-- Add REUSE 3.3-compatible metadata, the existing Apache-2.0 text in LICENSES and a read-only, digest-pinned official FSFE lint workflow; official lint passed on the first Phase 05 technical candidate.
+- Add REUSE 3.3-compatible metadata, the existing Apache-2.0 text in LICENSES and a read-only, digest-pinned official FSFE lint workflow; official lint passed on the first Phase 05 technical candidate, integrated in PR #13. Link the maintainer-supplied public REUSE badge in README without asserting an unverified live result.
 - Restrict operator credentials, fixed execution routes, pinned TLS and descriptor-bound bounded configuration reads.
 - Keep advisory ALLOW distinct from execution permission; reject unsupported targets and operations.
 - Preserve independent approval, concurrent replay protection, and no automatic retry for uncertain outcomes.

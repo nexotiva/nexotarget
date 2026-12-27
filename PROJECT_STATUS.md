@@ -1,6 +1,6 @@
 # Project status
 
-**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged successfully; both branches were synchronized at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 implementation is in progress; the initial hardening batch has passed CI, CodeQL execution and official REUSE lint on dev. No release or package publication is authorized.
+**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete; final automated validation passed. The maintainer expressly authorized synchronizing `main` with the validated source on 2026-12-26, after the remaining manual evidence was disclosed. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged successfully; both branches were synchronized at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Final offline maintainer smoke and current CodeQL alert-view review have not been reported and remain open for formal acceptance and release readiness. Phase 05 implementation is in progress; the initial hardening batch passed CI, CodeQL execution and official REUSE lint and was integrated through [PR #13](https://github.com/nexotiva/nexotarget/pull/13). No release or package publication is authorized.
 
 ## Current gates
 
@@ -10,12 +10,12 @@
 | Technical candidate | [9e900f5](https://github.com/nexotiva/nexotarget/commit/9e900f50b1ab5feed913abbf58025ffa9850564a); Phase 04 integrated evidence; the subsequent Phase 05 technical candidate is tracked separately |
 | Primary CI | [52048805507](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) on Phase 05 candidate: 240 tests, frozen build, schemas, Action and disposable PostgreSQL/Git integration passed |
 | Native coverage | 84.90% lines / 87.00% branches / 83.33% functions across 17 reported compiled modules; 3 modules unreported; [scope and gaps](docs/security/adversarial-testing.md) |
-| REUSE | [52048805590](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) official REUSE 3.3 lint passed on 128/128 covered files; public badge registration remains separate |
+| REUSE | [52048805590](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) official REUSE 3.3 lint passed on 128/128 covered files; official public [REUSE badge endpoint](https://api.reuse.software/info/github.com/nexotiva/nexotarget) supplied by maintainer and linked in README; independent live-status retrieval unavailable |
 | Full compatibility | 6/6 Linux/macOS/Windows × Node 24/26 jobs passed in [CI 52008256685](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) |
 | CodeQL | [52048805538](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) succeeded with job-scoped write permissions; latest alert-view review pending |
 | Dependency audit | No known vulnerabilities reported in that run |
 | Final offline smoke | Maintainer confirmation pending; [instructions](docs/phase-04-plan.md#final-maintainer-smoke) |
-| Main integration | Complete — [PR #12](https://github.com/nexotiva/nexotarget/pull/12), [mandatory integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52047409519), merge `bc57e3b`; no bypass |
+| Main integration | Complete — [PR #12](https://github.com/nexotiva/nexotarget/pull/12), [mandatory integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52047409519), merge `bc57e3b`; Phase 05 first batch [PR #13](https://github.com/nexotiva/nexotarget/pull/13), [integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52049285642), merge `bc8b5a2`; no bypass |
 | Distribution | Not authorized; namespace/trademark, release and provenance gates remain |
 
 ## Product and recognition
