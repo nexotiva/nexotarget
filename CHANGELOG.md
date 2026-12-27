@@ -77,3 +77,10 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Added a reproducible `pnpm release:dry-run` covering tarball inspection, clean installation, CLI smoke, protected-execution refusal, CycloneDX SBOM and SHA-256 hashes.
 - Added a manual, protected release workflow designed for npm Trusted Publishing/OIDC; publication remains disabled during this preparation.
 - Recorded release scope, support limitations, SonarQube analyzer limitation, namespace check and authorization gates in the candidate notes and release policy.
+
+## Unreleased — Alpha audit closure batch
+
+- Hardened the release dry-run for real Windows npm, pnpm and CLI shim execution without enabling shell interpolation or weakening command-argument validation.
+- Isolated temporary npm configuration and operator environment variables during tarball installation and installed-package smoke tests.
+- Added the release dry-run to the deliberate release-candidate compatibility path, preserving the existing six-job matrix and avoiding routine duplicate execution.
+- Kept `v0.1.0-alpha.1` unpublished; no package, tag, release, permanent npm token or Trusted Publisher claim was created by this batch.

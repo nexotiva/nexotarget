@@ -19,3 +19,7 @@ No user release, npm package or tag has been published. The project has a prepar
 - The first Trusted Publisher configuration, environment reviewers, npm organization membership, 2FA and any staged-publishing choice require authenticated maintainer intervention. No package is reserved by a provisional publication.
 
 See [CHANGELOG.md](../CHANGELOG.md), [CI policy](architecture/ci.md) and [SECURITY.md](../SECURITY.md).
+
+## Distribution smoke isolation
+
+The dry-run validates real tarballs outside the workspace and never treats a workspace link as an installed package. It supplies a disposable `.npmrc` and temporary home, excludes npm credentials, `NODE_OPTIONS` and the operator's npm configuration, and preserves only an explicitly provided public package cache. On Windows, npm/pnpm and installed `.cmd` entry points are invoked through an explicit `cmd.exe` argument vector with shell execution disabled; unsafe metacharacters are rejected before launch. Native operating-system claims are made only from the six release-candidate compatibility jobs, not from the Linux-host local simulation.

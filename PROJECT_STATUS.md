@@ -80,6 +80,14 @@ The release dry-run is now part of the mandatory native LCOV inventory as the 25
 
 ## Fase 04 — auditoria de segurança (2026-12-27)
 
+## Final Alpha audit closure batch — pending CI and administration
+
+The post-`e21faf7` correction batch hardens real distribution validation without changing product behavior or any quality gate. `scripts/release-dry-run.mjs` now invokes `npm`, `pnpm` and the installed CLI through a safe `cmd.exe` shim on Windows with shell execution disabled, rejects command metacharacters, and passes only an isolated temporary npm configuration plus an explicitly supplied public package cache. Operator tokens, `NODE_OPTIONS` and the user's npm configuration are not inherited. The temporary install is removed on success or failure.
+
+Local validation on the unpublished working tree passed 291 tests, `pnpm build`, `git diff --check`, and a real `pnpm release:dry-run` using four tarballs installed outside the monorepo. The dry-run exercised help, version, doctor, demo, SDK import and the exact protected refusal contract, and generated CycloneDX SBOM and SHA-256 output. This is Linux-host evidence; it does not claim native Windows or macOS execution. The `[ci release]` marker makes the push validation run the same tarball installation on all six compatibility jobs once.
+
+The current administrative blocker remains unchanged: GitHub settings previously showed no configured Environments. The `npm-release` environment must be created with reviewer `einelucas`, selected branch `main` only, no tags, no permanent secrets and no administrator bypass before publication can be considered. npm organization ownership, free-plan status, 2FA and Trusted Publisher configuration require authenticated maintainer verification. No package, tag, release or merge was created.
+
 A auditoria registrada em [docs/security/phase-04-alert-audit.md](docs/security/phase-04-alert-audit.md) confirmou cinco alertas abertos conhecidos: quatro SonarCloud na `main` e um CodeQL na `dev`. Todos foram analisados individualmente, classificados como falsos positivos técnicos e tratados como “False positive” no Code Scanning, sem alterar código, regras ou gates e sem declarar zero vulnerabilidades. O smoke test Linux do Codex Cloud na revisão `aa3a2ead` foi documentado; não houve teste manual Windows.
 
 ## Phase 04 formal acceptance — 2026-12-27

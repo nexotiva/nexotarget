@@ -57,3 +57,7 @@ A investigação dos cinco alertas conhecidos foi registrada em [docs/security/p
 ## Phase 05.5–05.6 candidate status
 
 The verifiable-release dry run is complete for the proposed `v0.1.0-alpha.1`: package tarballs, clean-install smoke, SBOM and integrity hashes passed locally. Release workflow and public-alpha documentation are prepared, but publication, immutable tag, GitHub Release and external announcement remain pending explicit maintainer authorization. The candidate is `GO COM RESSALVAS` for independent review, not a production-readiness declaration.
+
+## Final Alpha validation correction
+
+The release candidate now has explicit Windows command-shim and operator-environment isolation regressions. The release workflow runs one real tarball install on each of the six existing Linux/macOS/Windows × Node 24/26 jobs when manually invoked; the ordinary CI matrix runs the same check only for the deliberate `[ci release]` validation marker. Local dry-run evidence remains simulated with respect to Windows/macOS and must not be described as native evidence. No package publication, tag, release or Phase 06 work is authorized.

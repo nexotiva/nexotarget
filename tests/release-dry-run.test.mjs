@@ -5,7 +5,7 @@ import {existsSync,mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,executeReleaseDryRun,mainIfInvoked,validateInstalledSmoke,validateManifest,validateTarballEntries} from '../scripts/release-dry-run.mjs';
+import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,createIsolatedEnvironment,executeReleaseDryRun,mainIfInvoked,runCommand,validateInstalledSmoke,validateManifest,validateTarballEntries,windowsShimCommand} from '../scripts/release-dry-run.mjs';
 
 const manifest=()=>({version:VERSION,license:'Apache-2.0',repository:{url:'https://github.com/nexotiva/nexotarget.git'},publishConfig:{access:'public'},engines:{node:'^24.0.0 || ^26.0.0'}});
 
@@ -42,9 +42,40 @@ function smokeResult(args){
   return {status:2,stdout:JSON.stringify({handoff:'NOT_SUBMITTED',reasonCode:'OPERATOR_OPT_IN_REQUIRED',operationExecuted:false,exitCode:2})};
 }
 
+test('Windows shims use cmd.exe without shell interpolation and reject metacharacters',()=>{
+  const command=windowsShimCommand('C:\\Program Files\\nodejs\\npm.cmd',['install','package with spaces.tgz'],'win32');
+  assert.equal(command.file,'cmd.exe');
+  assert.deepEqual(command.args.slice(0,3),['/d','/s','/c']);
+  assert.match(command.args[3],/npm\.cmd/);
+  assert.match(command.args[3],/"package with spaces\.tgz"/);
+  assert.equal(command.options.shell,false);
+  assert.throws(()=>windowsShimCommand('pnpm',['install','bad&command'],'win32'),/Unsafe Windows/);
+});
+
+test('Release command runner preserves direct argument execution',()=>{
+  assert.match(runCommand(process.execPath,['--version']),/^v\d+/);
+});
+
+test('Release smoke environment excludes inherited operator credentials',()=>{
+  const environment=createIsolatedEnvironment({cwd:'C:\\alpha',platform:'win32',source:{PATH:'C:\\Windows',NPM_TOKEN:'secret',NODE_OPTIONS:'--require evil'}});
+  assert.equal(environment.PATH,'C:\\Windows');
+  assert.equal(Object.hasOwn(environment,'NPM_TOKEN'),false);
+  assert.equal(Object.hasOwn(environment,'NODE_OPTIONS'),false);
+  assert.match(environment.NPM_CONFIG_USERCONFIG,/C:\\alpha[\\/]\.npmrc$/);
+});
+
+function fakeSmokeSpawn(file,args){
+  if(args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk')))return {status:0,stdout:''};
+  if(file==='cmd.exe'){
+    const match=args.at(-1)?.match(/--help|--version|doctor|demo/);
+    return smokeResult([match?.[0]??'protected']);
+  }
+  return smokeResult(args);
+}
+
 test('Installed distribution smoke validates output contracts and SDK import on both CLI shim styles',()=>{
   const calls=[];
-  const spawn=(file,args)=>{calls.push({file,args});if(args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk')))return {status:0,stdout:''};return smokeResult(args);};
+  const spawn=(file,args)=>{calls.push({file,args});return fakeSmokeSpawn(file,args);};
   assert.deepEqual(validateInstalledSmoke({cwd:'/tmp/alpha',cli:'/tmp/.bin/nexotarget',spawn}),{help:true,version:true,doctor:true,demo:true,sdk:true,protectedRefusal:true});
   assert.doesNotThrow(()=>validateInstalledSmoke({cwd:'C:\\alpha',cli:'C:\\alpha\\node_modules\\.bin\\nexotarget.cmd',platform:'win32',spawn}));
   assert.ok(calls.some(call=>call.args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))));
@@ -67,10 +98,10 @@ test('Release orchestration handles packaging, installation, SBOM, integrity and
       if(file==='npm'&&args[0]==='sbom')return JSON.stringify({bomFormat:'CycloneDX',components:PACKAGE_NAMES.map(name=>({name}))});
       return '';
     };
-    const result=executeReleaseDryRun({workspaceRoot,output,command,spawn:(file,args)=>args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))?{status:0,stdout:''}:smokeResult(args)});
+    const result=executeReleaseDryRun({workspaceRoot,output,command,spawn:fakeSmokeSpawn});
     assert.equal(result.packages,4);assert.ok(existsSync(join(output,'SHA256SUMS')));assert.ok(existsSync(join(output,'sbom.cdx.json')));
     assert.equal(JSON.parse(readFileSync(join(output,'sbom.cdx.json'))).components.length,4);
-    const windows=executeReleaseDryRun({workspaceRoot,output:join(workspaceRoot,'release-artifacts-windows'),command,platform:'win32',spawn:(file,args)=>args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))?{status:0,stdout:''}:smokeResult(args)});
+    const windows=executeReleaseDryRun({workspaceRoot,output:join(workspaceRoot,'release-artifacts-windows'),command,platform:'win32',spawn:fakeSmokeSpawn});
     assert.equal(windows.packages,4);
   }finally{rmSync(workspaceRoot,{recursive:true,force:true});}
 });
