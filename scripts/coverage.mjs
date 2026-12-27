@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {coverageArguments,operationalSources,trackedSources,parseCoverage,buildSourceReport} from './coverage-report.mjs';
 
 export function listTrackedSources(root,platform=process.platform,execute=execFileSync){
+  if(typeof root!=='string'||root.length===0)throw Error('Coverage repository root is required');
   const args=['ls-files','-z','--',':(glob)packages/*/src/**/*.ts',...operationalSources];
   const repositoryRoot=resolve(root);
   const options={cwd:repositoryRoot,encoding:'utf8',timeout:10000,shell:false};

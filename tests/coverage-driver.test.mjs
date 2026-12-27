@@ -88,3 +88,7 @@ test('Windows Git inventory uses the fixed executable contract without inherited
 test('Coverage inventory fails closed on unsupported platforms',()=>fixture(root=>{
   assert.throws(()=>listTrackedSources(root,'freebsd'),/Unsupported coverage platform/);
 }));
+
+test('Coverage inventory rejects an empty repository root before Git resolution',()=>{
+  assert.throws(()=>listTrackedSources('','linux'),/Coverage repository root is required/);
+});
