@@ -16,6 +16,8 @@ All changes below are unreleased. There are no public package versions or tags.
 - DCO, main integration gate, reproducible CI, security reporting and OpenSSF evidence.
 
 ### Security and reliability
+- Phase 05 second candidate: prevent automatic Node coverage-directory propagation into the protected worker; add a real subprocess regression. No instrumentation opt-in or new runtime dependency.
+- Add real disposable Git tests to the shared registrars, native-port validation and metadata row checks, executor credential-reader failure tests, and actual worker/Action/hook startup refusal tests.
 - Phase 05 candidate: scope CodeQL security-events write permission to the analysis job, preserving upload capability.
 - Add four deterministic, seeded adversarial test groups (736 generated inputs) to the existing shared test registrars; preserve all earlier tests.
 - Add REUSE 3.3-compatible metadata, the existing Apache-2.0 text in LICENSES and a read-only, digest-pinned official FSFE lint workflow; official lint passed on the first Phase 05 technical candidate, integrated in PR #13. Link the maintainer-supplied public REUSE badge in README without asserting an unverified live result.
@@ -25,6 +27,7 @@ All changes below are unreleased. There are no public package versions or tags.
 - Fail closed in the advisory Action and configured native Claude hook; no arbitrary SQL or shell.
 
 ### Validation
+- Second Phase 05 candidate: generate source-mapped native LCOV for the tracked package TypeScript inventory; refuse incomplete reports. Exercise schema generation and the existing disposable PostgreSQL fixture within the coverage invocation instead of repeating them; preserve independent ledger checks. Full matrix and CodeQL pending. No external upload.
 - Phase 05 technical batch: use one primary coverage run in place of Vitest for the same cases, plus CodeQL and a single new REUSE check. No runtime or lockfile change; no new matrix solely for this test/tooling batch. CI 52048805507 passed 240 tests and all primary integration/audit checks, CodeQL 52048805538 succeeded, and REUSE 52048805590 confirmed 128/128 covered files.
 - Final technical candidate: 236 tests in primary CI, 221 product tests per runtime/OS job, six successful compatibility jobs, successful CodeQL execution, disposable PostgreSQL/Git integration and dependency audit without known findings.
 - Prior independent disposable Neon functional acceptance remains recorded; no repeat.

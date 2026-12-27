@@ -34,7 +34,9 @@ const workerFile=fileURLToPath(new URL('./protected-worker-bin.js',import.meta.u
 export const launchProtectedWorker:Launch=(payload,env)=>new Promise(resolve=>{
   // Fixed trusted executable and compiled worker path. Never execute request
   // text, select a program from input, use a shell, or retry an uncertain call.
-  const child=spawn(process.execPath,[workerFile],{shell:false,stdio:['pipe','pipe','pipe'],env,windowsHide:true});
+  // Node automatically propagates NODE_V8_COVERAGE even with an explicit env.
+  // Suppress it at this privileged boundary; no instrumentation output path is inherited.
+  const child=spawn(process.execPath,[workerFile],{shell:false,stdio:['pipe','pipe','pipe'],env:{...env,NODE_V8_COVERAGE:''},windowsHide:true});
   let stdout='',stderr='',size=0,finished=false;
   const finish=(reply:WorkerReply|null)=>{if(finished)return;finished=true;clearTimeout(timer);resolve(reply);};
   const terminate=()=>{try{child.kill();}catch{/* outcome remains unknown */}finish(null);};

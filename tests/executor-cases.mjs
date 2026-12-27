@@ -155,4 +155,18 @@ export function registerExecutorCases(test){
     assert.equal(ExecutionResult.safeParse(base).success,true);
     assert.equal(ExecutionResult.safeParse({...base,operationExecuted:false}).success,false);
   });
+  test('Executor refuses absent and invalid credentials after approval, without opening a session',async()=>{
+    for(const creds of [undefined,{}, {password:''},{password:'fixture\nsecret'}]){
+      let calls=0;const f=executionFixture([a,b],async()=>{calls++;return creds;});
+      const o=f.operation(),r=await f.executor().execute(o.request,o.artifact,o.approval);
+      assert.equal(calls,1);assert.equal(r.outcome,'BLOCKED');assert.equal(r.reasonCode,'TARGET_UNVERIFIED');
+      assert.equal(r.operationExecuted,false);assert.equal(ExecutionResult.safeParse(r).success,true);
+    }
+  });
+  test('Executor credential-reader failure is redacted and never retried',async()=>{
+    let calls=0;const f=executionFixture([a,b],async()=>{calls++;throw Error('private-fixture-canary');});
+    const o=f.operation(),r=await f.executor().execute(o.request,o.artifact,o.approval);
+    assert.equal(calls,1);assert.equal(r.outcome,'FAILED');assert.equal(r.operationExecuted,false);
+    assert.equal(JSON.stringify(r).includes('private-fixture-canary'),false);
+  });
 }

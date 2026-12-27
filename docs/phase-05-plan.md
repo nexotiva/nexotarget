@@ -93,3 +93,13 @@ See the [assessment procedure](security/scorecard-assessment.md) and [recognitio
 ### Next technical priorities
 
 Use actual coverage gaps to select regressions and decide how to measure complete source statement coverage without hiding unexecuted files or running equivalent suites twice. No changes to runtime behavior are needed solely for the Scorecard metric. Preserve the protected trust model and retain the existing integration tests. Review package namespace/trademark and the first offline pack/install dry run before any distribution; no new accounts or publication without authorization.
+
+## Second 05.3–05.4 technical batch
+
+- Expand the shared regression suite for real Git context, native metadata and CA handling, credential-reader failures and actual CLI entrypoint refusals.
+- Harden the protected subprocess against Node automatic NODE_V8_COVERAGE forwarding; regression uses a synthetic forged approval and no database connection.
+- Generate source-mapped native LCOV, require the complete tracked package source inventory, distinguish compiled records and preserve actual per-file evidence. No statement-coverage claim.
+- Run a single full compatibility matrix because the build and CI configuration changed, with native coverage in the primary job instead of duplicate Vitest. Preserve existing disposable integration and governance checks; collect the actual results.
+- After review, evaluate free public-repository Codecov and SonarQube Cloud enrollment and pin any integration workflow. Do not publish badges before verified service results, upload credentials or use a paid plan. Keep external upload separate from the required local validation.
+
+Status: candidate pending validation on dev. No release or additional account authorization.

@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       coverage:
-        description: Use native Node coverage instead of Vitest on the primary job
+        description: Use native source-mapped coverage instead of Vitest on the primary job
         type: boolean
         default: false
 permissions:
@@ -66,6 +66,9 @@ jobs:
         if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.node == 24 && ((github.event_name == 'workflow_dispatch' && inputs.coverage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci coverage]')))) }}
         run: pnpm check
       - name: Build and run coverage (same test cases, once)
+        id: coverage
+        env:
+          NEXOTARGET_COVERAGE_DISPOSABLE: 'YES'
         if: ${{ matrix.os == 'ubuntu-latest' && matrix.node == 24 && ((github.event_name == 'workflow_dispatch' && inputs.coverage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci coverage]'))) }}
         run: |
           pnpm build
@@ -76,14 +79,23 @@ jobs:
       - name: Verify generated schemas and lockfile
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         shell: bash
+        env:
+          COVERAGE_OUTCOME: ${{ steps.coverage.outcome }}
         run: |
-          node packages/schemas/dist/generate.js
+          if [[ "$COVERAGE_OUTCOME" != success ]]; then node packages/schemas/dist/generate.js; fi
           git ls-files --error-unmatch pnpm-lock.yaml packages/schemas/json-schema/request.schema.json packages/schemas/json-schema/result.schema.json
           git diff --exit-code -- pnpm-lock.yaml packages/schemas/json-schema
       - name: Disposable PostgreSQL identity integration
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         shell: bash
-        run: pnpm test:postgres-fixtures
+        env:
+          COVERAGE_OUTCOME: ${{ steps.coverage.outcome }}
+        run: |
+          if [[ "$COVERAGE_OUTCOME" == success ]]; then
+            echo 'Disposable integration and independent ledger checks passed within the coverage run.'
+          else
+            pnpm test:postgres-fixtures
+          fi
       - name: Composite Action offline refusal (expected failure test)
         id: action_offline
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24 && github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

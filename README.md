@@ -112,6 +112,7 @@ The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 an
 - [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
 - [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
 - [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
+- The second Phase 05 candidate adds complete source-inventory validation for native LCOV and expanded boundary tests. See [current status](PROJECT_STATUS.md); new percentages are not asserted before the run completes.
 
 These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
 

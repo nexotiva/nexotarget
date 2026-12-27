@@ -20,3 +20,19 @@ import {registerProtectedRunCases} from './protected-run-cases.mjs';
 registerProtectedRunCases(test);
 import {registerDxCases} from './dx-cases.mjs';
 registerDxCases(test);
+
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+test('Generated schemas are reproducible and exactly match the tracked contracts',()=>{
+  const files=['request','result'].map(x=>'packages/schemas/json-schema/'+x+'.schema.json');
+  const before=files.map(p=>readFileSync(p));
+  execFileSync(process.execPath,['--enable-source-maps','packages/schemas/dist/generate.js'],{stdio:'inherit',timeout:30000});
+  files.forEach((p,i)=>assert.deepEqual(readFileSync(p),before[i],p));
+});
+if(process.env.NEXOTARGET_COVERAGE_DISPOSABLE==='YES'){
+  test('Disposable PostgreSQL fixture: actual TLS, protected transaction and replay checks',{timeout:200000},()=>{
+    assert.equal(process.platform,'linux');
+    execFileSync('bash',['scripts/test-postgres-fixtures.sh'],{stdio:'inherit',timeout:180000});
+  });
+}
