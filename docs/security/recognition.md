@@ -52,3 +52,7 @@ The first CI-based scanner and Quality Gate are pending. No current security/rel
 First OSS analysis submitted successfully on dev, but Quality Gate failed. See [assessment and exact evidence](sonarqube-assessment.md). No current ratings or passing badge asserted.
 
 Maintainer-supplied authenticated SonarQube audit: 66.67% New Code coverage against required 80%; A/A/A ratings, no active findings and 0% duplication reported. See [assessment](sonarqube-assessment.md). Passing gate, full analysis scope and main baseline remain unverified; no new badge yet.
+
+## SonarQube Quality Gate milestone
+
+[Official scanner](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) and SonarCloud Code Analysis check passed for dev f161768. [Dashboard](https://sonarqube.us/dashboard?id=nexotiva_nexotarget&branch=dev). This is verified branch-specific recognition, not a main badge, security certification or proof of zero vulnerabilities. Current service metrics and issue status require review; Protobuf diagnostic recurred. The Codecov publisher passed but [patch status](https://app.codecov.io/gh/nexotiva/nexotarget/commit/f1617681b63677f9aaa758284529830d9d69daf6) failed. See [assessment](sonarqube-assessment.md).
