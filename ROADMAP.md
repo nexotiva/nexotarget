@@ -43,6 +43,8 @@ Phase 05.3 security correction: resolve the single reported S4036 in the coverag
 
 ## Quality gates
 
-- [ ] Revalidate Codecov Patch after the cross-platform coverage-driver test.
+- [x] Revalidate Codecov Patch: [success on ca8c86f](https://app.codecov.io/gh/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c); [283 tests and 6/6 jobs](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) passed.
 - [x] Preserve SonarQube Quality Gate and the fixed Git executable security remediation.
 - [ ] Establish the trusted SonarQube baseline on main separately; do not change New Code settings to close the Patch issue.
+
+Phase 05.3–05.4: validated ca8c86f preserves the security remediation and both quality-service approvals. Promotion authorized; reuse the validated technical tree through the mandatory integration gate. Next: establish main SonarQube baseline, verify badge and current dashboard metrics, review outstanding analyzer/alert/acceptance evidence, then continue the Phase 05 recognition and release-readiness plan. No release authorization.

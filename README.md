@@ -48,7 +48,7 @@ Try the synthetic offline demo. No database, API key, AI account or cloud servic
 ```sh
 git clone https://github.com/nexotiva/nexotarget.git
 cd nexotarget
-git switch dev
+git switch main
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build
 pnpm --silent cli demo
@@ -100,22 +100,19 @@ For one supported typed operation, an independent operator can use the separate 
 [![CodeQL workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml?query=branch%3Adev)
 [![REUSE lint workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml?query=branch%3Adev)
 
-These live workflow indicators refer to the latest relevant push runs on `dev`; they are not a security certification or a claim of zero open alerts. The integrated source evidence is linked below.
-
-| **253** | **6/6** | **Apache-2.0** |
+| **283** | **6/6** | **98.67%** |
 | :---: | :---: | :---: |
-| Tests passed in latest primary CI | Latest compatibility jobs passed | Open-source license |
+| Tests/checks passed | Compatibility jobs passed | Native line coverage (24 sources) |
 
-The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, plus 15 governance tests in primary CI. The first Phase 05 hardening candidate (integrated through [PR #13](https://github.com/nexotiva/nexotarget/pull/13)) passed 225 product tests (including four groups of 736 generated inputs in total) plus 15 governance tests, disposable integration, CodeQL execution and dependency audit. Official REUSE 3.3 lint passed for 128/128 covered files. Native coverage of 17 reported compiled modules was 84.90% lines, 87.00% branches and 83.33% functions; three entrypoint/generator files were unreported. See the scoped evidence; no full-project statement coverage is claimed. The public REUSE badge above uses the maintainer-supplied official endpoint; its live result is authoritative and is separate from the recorded lint.
+**Quality Gate: Passed · Codecov Patch: Success · CodeQL execution: Success**
 
-- [Phase 04 compatibility evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) · [Phase 05 primary coverage CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507)
-- [Phase 05 CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) · [Official REUSE lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590)
-- [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
-- [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
-- [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
-- The second Phase 05 candidate (integrated through [PR #15](https://github.com/nexotiva/nexotarget/pull/15)) passed primary CI (236 shared product tests + 2 coverage-specific schema/integration checks + 15 governance tests). Native source-mapped coverage: 98.32% lines, 88.76% branches, 91.76% functions across all 20 tracked package TypeScript modules. All six Linux, Windows and macOS compatibility jobs passed, as did CodeQL. The isolated retry of macOS/24 passed without repeating the five successful jobs. [CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52051357646) · [coverage scope](docs/security/adversarial-testing.md). The native source metric is not statement coverage and is not directly comparable to the historical compiled-only report.
+The validated Phase 05 revision [`ca8c86f`](https://github.com/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c) passed the complete Linux, Windows and macOS matrix on Node 24 and 26. Native coverage of the measured sources is 98.67% lines, 89.35% branches and 93.89% functions. Package-only line coverage is 98.33%. The dependency audit reported no known vulnerabilities.
 
-These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
+[CI results](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) · [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52079246407) · [Codecov commit](https://app.codecov.io/gh/nexotiva/nexotarget/commit/ca8c86fb2513b7e85a28c7a15057141487ab7e7c) · [SonarQube Quality Gate](https://github.com/nexotiva/nexotarget/actions/runs/52079246335/job/161032000936)
+
+The Codecov Patch correction preserves the fixed system Git executable paths, restricted environment and validated LCOV. Official REUSE 3.3 lint previously passed on the first Phase 05 candidate; the live REUSE and OpenSSF badges reflect their respective program records. See [validation history](docs/validation/evidence.md), [recognition](docs/security/recognition.md), [coverage scope](docs/security/quality-services.md) and [Scorecard assessment](docs/security/scorecard-assessment.md).
+
+Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The SonarQube main-branch baseline and review of its recurring internal UTF-8 diagnostic remain open, as do final maintainer acceptance and CodeQL alert review. No current main SonarQube badge is claimed.
 
 ## Why we built NexoTarget
 
@@ -147,12 +144,3 @@ Contributions, feedback and reproducible examples are welcome. Please report vul
 [Nexotiva](https://nexotiva.com.br) · [Our story](docs/STORY.md) · [Apache-2.0 License](LICENSE)
 
 </div>
-
-Codecov received its first report via OIDC and returned a successful patch status on dev. [View the exact report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/917bbc2d126af69c6c9e6cb0a8832ae4e3a3864e) · [Publication evidence](https://github.com/nexotiva/nexotarget/actions/runs/52054220532) · [Coverage service scope](docs/security/quality-services.md). The maintainer-confirmed Codecov dashboard shows **90.61%** for that dev commit. The native Node line metric remains 98.32%; the measures differ. The validated workflow merged through [PR #16](https://github.com/nexotiva/nexotarget/pull/16); the [main report](https://app.codecov.io/gh/nexotiva/nexotarget/commit/92cc765e56339c10fea7a87fe9cf68020884bba9) was subsequently published successfully in [CI 52056894259](https://github.com/nexotiva/nexotarget/actions/runs/52056894259). Its dynamic Codecov badge is linked above; the service determines the displayed percentage. SonarQube for OSS is configured administratively and the first CI-based scan on dev uploaded successfully, but its Quality Gate failed; all six local compatibility jobs and 257 registered tests/checks passed; see [quality assessment](docs/security/sonarqube-assessment.md).
-
-**SonarQube OSS Quality Gate passed on dev.** [CI 52070299246](https://github.com/nexotiva/nexotarget/actions/runs/52070299246) passed 280 checks and all six compatibility environments; [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52070299311) execution succeeded. Native LCOV covers 24/24 expected sources: 98.55% lines, 88.85% branches and 93.89% functions. [SonarQube scanner evidence](https://github.com/nexotiva/nexotarget/actions/runs/52070299246/job/161003537204) confirms PASSED. Codecov upload succeeded, but its separate [patch status](https://app.codecov.io/gh/nexotiva/nexotarget/commit/f1617681b63677f9aaa758284529830d9d69daf6) reports failure; review pending. The analyzer UTF-8 diagnostic, independent service metrics and main baseline remain open. [Assessment and scope](docs/security/sonarqube-assessment.md).
-
-
-## Coverage validation
-
-The native coverage driver resolves Git only from fixed system installations: /usr/bin/git on Linux/macOS and C:\\Program Files\\Git\\cmd\\git.exe on Windows. The Codecov Patch check remains enabled; coverage is measured from real source execution and validated LCOV records, without exclusions or artificial reports.
