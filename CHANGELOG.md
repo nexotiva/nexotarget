@@ -38,3 +38,7 @@ All changes below are unreleased. There are no public package versions or tags.
 - Maintainer authorized synchronization of the validated source through PR #12 under the mandatory integration gate. Final offline smoke and latest CodeQL alert review remain pending for formal acceptance and alpha readiness. Phase 05 implementation authorized; 05.1 started from the integrated source baseline. Added official GitHub CI and CodeQL dev workflow indicators, recorded the recognition inventory and the completed post-integration Scorecard assessment (5.6/10; documented upstream trusted-base checkout false positive and improvement priorities). No release authorized.
 
 Detailed history and security remediation records: [immutable changelog](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/CHANGELOG.md) and [validation evidence](docs/validation/evidence.md).
+
+### SonarQube coverage follow-up
+- Record maintainer-supplied A/A/A ratings, zero active issues and failed New Code coverage 66.67% (required 80%); retain the Protobuf diagnostic as unresolved.
+- Measure actual governance and reference-worker execution in LCOV, plus the tested coverage report validator. Preserve complete tracked package inventory and report separate scopes; require each named operational record. Keep governance tests once per job and add four actual reference-worker regressions, one DCO trailer regression and four report-validation tests. Full compatibility/CodeQL and the next SonarQube gate pending.

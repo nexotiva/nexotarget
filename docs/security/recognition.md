@@ -50,3 +50,5 @@ SonarQube for OSS enrollment confirmed by the maintainer on 2026-12-27: free pub
 The first CI-based scanner and Quality Gate are pending. No current security/reliability/maintainability rating or passing badge claimed. See [assessment](sonarqube-assessment.md) and [quality-service setup](quality-services.md).
 
 First OSS analysis submitted successfully on dev, but Quality Gate failed. See [assessment and exact evidence](sonarqube-assessment.md). No current ratings or passing badge asserted.
+
+Maintainer-supplied authenticated SonarQube audit: 66.67% New Code coverage against required 80%; A/A/A ratings, no active findings and 0% duplication reported. See [assessment](sonarqube-assessment.md). Passing gate, full analysis scope and main baseline remain unverified; no new badge yet.

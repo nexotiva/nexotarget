@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {executionFixture} from './executor-fixtures.mjs';
 import {mutationSeeds,seeded,asciiId,hexDigest,illegalId,boundedInt} from './adversarial-inputs.mjs';
-import {RunReport} from '@nexotiva/nexotarget-schemas';
+import {RunReport,ExecutionResult} from '@nexotiva/nexotarget-schemas';
 import {runProtected,formatRunReport} from '../packages/cli/dist/protected-run.js';
 import {runCli} from '../packages/cli/dist/index.js';
 const stream=x=>Readable.from([Buffer.from(JSON.stringify(x),'utf8')]);
@@ -197,5 +197,40 @@ export function registerProtectedRunCases(test){
       assert.ok(urls.some(url=>url.endsWith('/packages/cli/dist/bin.js')));
       assert.equal(urls.some(url=>url.endsWith('/protected-worker-bin.js')),false,'Privileged worker must not write coverage output');
     }finally{await rm(dir,{recursive:true,force:true});}
+  }));
+  // Exercise the actual reference binary, with a separate minimal environment.
+  const referenceBin=fileURLToPath(new URL('../examples/phase03-executor.mjs',import.meta.url));
+  const referenceMinimal=()=>process.platform==='win32'?{SystemRoot:process.env.SystemRoot??'C:\\Windows'}:{};
+  const referenceEnv=env=>({...referenceMinimal(),NEXOTARGET_DISPOSABLE_ONLY:'YES',NEXOTARGET_PHASE03_OPERATOR_CONFIG:env.NEXOTARGET_PHASE04_OPERATOR_CONFIG});
+  const runReference=(input,env)=>spawnSync(process.execPath,['--enable-source-maps',referenceBin],{shell:false,encoding:'utf8',input,env,timeout:10000,maxBuffer:65536});
+  const rejectReference=(input,env)=>{
+    const child=runReference(input,env);
+    assert.ifError(child.error);assert.equal(child.status,2);assert.equal(child.stdout,'');
+    assert.equal(child.stderr.trim(),'Protected executor worker rejected configuration or input.');
+  };
+  test('Reference executor refuses absent opt-in and invalid operator config',()=>fixture(async(e,env)=>{
+    rejectReference('',referenceMinimal());
+    rejectReference('',{...referenceEnv(env),NEXOTARGET_PHASE03_OPERATOR_CONFIG:'relative.json'});
+  }));
+  test('Reference executor rejects malformed JSON and non-object envelopes with redacted output',()=>fixture(async(e,env)=>{
+    for(const input of ['{','null','[]'])
+      rejectReference(input,referenceEnv(env));
+  }));
+  test('Reference executor refuses missing, extra and combined keys before execution',()=>fixture(async(e,env)=>{
+    const {approval,...missing}=e;
+    for(const input of [missing,{...e,private:'private-canary'},{request:e.request,'approval,artifact':e.artifact},
+      {request:e.request,artifact:e.artifact,untrusted:e.approval}])
+      rejectReference(JSON.stringify(input),referenceEnv(env));
+  }));
+  test('Reference executor processes reordered exact envelopes but cannot authorize forged approval or missing credentials',()=>fixture(async(e,env)=>{
+    // No operator passwords, API keys, real database endpoints or signer are inherited.
+    const reversed={request:e.request,artifact:e.artifact,approval:e.approval};
+    for(const [input,reason] of [[{...reversed,approval:{...e.approval,signature:'A'.repeat(86)}},'INVALID_APPROVAL'],
+      [reversed,'TARGET_UNVERIFIED']]){
+      const child=runReference(JSON.stringify(input),referenceEnv(env));
+      assert.ifError(child.error);assert.equal(child.status,1,child.stderr);assert.equal(child.stderr,'');
+      const result=ExecutionResult.parse(JSON.parse(child.stdout));
+      assert.equal(result.outcome,'BLOCKED');assert.equal(result.reasonCode,reason);assert.equal(result.operationExecuted,false);assert.equal(result.executionPermitted,false);
+    }
   }));
 }

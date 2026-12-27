@@ -113,3 +113,12 @@ test('DCO final trailer parsing handles blank lines and CRLF without accepting b
  for(const message of ['\n\n'+sign,' \n\t\n'+sign,'change\n'+sign,'change\n\n'+sign+'\nnot a trailer','change\n\n'+sign+'\n\nOther: trailer'])
    assert.equal(hasDco(commit(message)),false);
 });
+
+test('DCO requires a matching signature in the final trailer block, independent of line endings',()=>{
+ const commit=message=>({commit:{author:{name:'Example Author',email:'a@example.invalid'},message}});
+ const valid='Signed-off-by: Example Author <A@EXAMPLE.INVALID>';
+ const other='Signed-off-by: Other <other@example.invalid>';
+ assert.ok(hasDco(commit('change\r\n\r\n'+other+'\r\n'+valid+'\r\n')));
+ for(const message of ['change\n\n'+valid+'\n\n'+other,'change\n\n'+valid+'\nInvalid trailer','change\n\n'+other+'\nReviewed-by: Reviewer <r@example.invalid>'])
+   assert.equal(hasDco(commit(message)),false);
+});
