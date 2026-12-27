@@ -1,0 +1,37 @@
+# First-party source, documentation and configuration.
+# More specific file headers/companion .license files take precedence.
+# Imported third-party material must carry its original license and attribution.
+version = 1
+
+[[annotations]]
+path = [
+    ".env.example",
+    ".gitignore",
+    ".github/**",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "DECISIONS.md",
+    "GOVERNANCE.md",
+    "NOTICE",
+    "PROJECT_STATUS.md",
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "action.yml",
+    "assets/**",
+    "docs/**",
+    "examples/**",
+    "package.json",
+    "packages/**",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "scripts/**",
+    "tests/**",
+    "tsconfig.base.json",
+    "tsconfig.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Nexotiva"
+SPDX-License-Identifier = "Apache-2.0"

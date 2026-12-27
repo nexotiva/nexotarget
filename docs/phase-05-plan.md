@@ -1,6 +1,6 @@
 # Phase 05 — Recognition, distribution and adoption
 
-Status: preparation authorized by the maintainer on 2026-12-26; implementation and publication gates remain separate.
+Status: implementation authorized; 05.1 assessment recorded and first 05.2–05.4 hardening batch passed all three automated workflows on dev. Remaining coverage, maturity, distribution and adoption work is tracked below. The maintainer's source integration and Phase 05 decisions are recorded in project history. Publication remains separately gated.
 
 ## Objective
 
@@ -10,13 +10,13 @@ Turn the validated pre-alpha source candidate into an installable, inspectable a
 
 The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15 governance), six compatibility jobs across Linux/macOS/Windows and Node 24/26, disposable integration tests, CodeQL execution and the dependency audit. See [validation evidence](validation/evidence.md). The maintainer considers the MVP ready to advance. The maintainer subsequently expressly requested main synchronization on 2026-12-26. These decisions authorize preparation and validated source integration, not a report of the pending offline smoke or current alert-view results.
 
-[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) is authorized for source integration under the unchanged mandatory GitHub gate. Establish the integrated main baseline before changing the technical candidate or assessing the new default branch. Do not widen the pending integration PR to include Phase 05 runtime or workflow changes.
+[Phase 04 acceptance](phase-04-plan.md) retains its outstanding manual evidence for formal acceptance and alpha readiness. [PR #12](https://github.com/nexotiva/nexotarget/pull/12) merged under the unchanged mandatory GitHub gate. Both branches started Phase 05 at `bc57e3b5bd24b10edb442136a8a07a0650e66a46`. Subsequent 05.1 documentation changes do not change the validated technical fingerprint.
 
 | Existing recognition | Evidence at entry |
 | --- | --- |
 | OpenSSF Best Practices | Passing awarded and maintainer-confirmed |
 | OSPS Baseline | Level 1 award reported by authenticated session; independent live confirmation outstanding |
-| OpenSSF Scorecard | Historical 6.4/10 assessment of earlier main; current score unknown |
+| OpenSSF Scorecard | At entry: 6.4/10 on earlier main; post-integration result: 5.6/10 on `bc57e3b` |
 | CI / CodeQL | Successful final candidate workflow runs; current alert review pending |
 | Project / adoption badges | Static informational SVGs already implemented |
 | Public package / alpha | Not published |
@@ -54,6 +54,42 @@ Before alpha publication, record namespace and trademark clearance, actual suppo
 
 A developer outside Nexotiva can understand the problem, evaluate an offline example, install a reviewed alpha, inspect the actual trust boundaries, reproduce relevant evidence, and report problems through a documented channel. Recognition claims, package status and adoption evidence are current and verifiable. A release is not a production-readiness claim.
 
-## First action
+## 05.1 execution status
 
-Integrate the authorized source PR #12 through its mandatory check. Begin 05.1 on the integrated baseline using the existing recognition inventory and official current criteria. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release; do not repeat an already successful compatibility matrix.
+- [x] Verify the integrated baseline and the completed CI and CodeQL workflows.
+- [x] Add official GitHub workflow indicators for dev, with scope and limitations.
+- [x] Review official Scorecard publication requirements and current Baseline version; preserve historical award evidence.
+- [ ] Independently reconfirm live Passing / Baseline project record (public endpoint inaccessible in the current review).
+- [x] Maintainer dispatched the existing pinned Scorecard snapshot on main; [result](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) and all 18 check scores recorded for `bc57e3b`.
+- [x] Review the assessment against actual workflows and the exact pinned scanner source. Preserve trusted-base checkout and document the upstream false-positive pattern; prioritize least-privilege CodeQL scope, focused fuzzing, and release evidence without weakening gates.
+- [ ] Evaluate official public Scorecard badge publication separately; do not display a fabricated score or grant new permissions just to obtain a badge. Reassess only after material changes or a reviewed scanner update.
+
+See the [assessment procedure](security/scorecard-assessment.md) and [recognition inventory](security/recognition.md). Do not repeat an already successful compatibility matrix. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release.
+
+## 05.2–05.4 first consolidated technical batch
+
+- Implemented REUSE 3.3-compatible first-party metadata and retained Apache-2.0/NOTICE; added official FSFE lint using a version/digest-pinned image, isolated read-only, with no registry credentials. [Licensing](security/licensing.md). No compliance or public badge claim before the actual result.
+- Narrowed CodeQL security-events write scope to its analysis job; the upload remains enabled. Trusted integration and DCO workflows are unchanged.
+- Added four seeded, dependency-free property/mutation test groups (736 generated inputs) covering malformed requests, valid-shaped identity/scope/time mismatches, malformed protected envelopes/UTF-8 and contradictory worker replies. Shared Vitest/Node registrars preserve existing tests. [Adversarial testing](security/adversarial-testing.md).
+- Run one primary native coverage CI with the existing marker, CodeQL and the official lint job. Measure the actual denominator and retain missing/unexecuted entrypoints as gaps. No product/runtime or lockfile change and no duplicate full matrix for this batch. Actual evidence: CI 52048805507 passed 240 tests, CodeQL 52048805538 completed successfully, and REUSE 52048805590 passed 128/128 covered files. Integrate only through the required check after review.
+- Open: namespace/trademark and artifact-distribution review, complete coverage gap remediation, current CodeQL alert review, independent maintainers/pilots, Silver/Baseline evidence and official published badges. No new account, production resource, package or release authorized.
+
+## Verified hardening results and remaining priorities
+
+| Item | Evidence / next gate |
+| --- | --- |
+| REUSE 3.3 | [Official lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590) passed on `7d3186f91c7dc3c8ffb21295bade199121f31e51`: 128/128 covered files have license and copyright metadata; no missing/invalid licenses. Public API registration and release dependency notices remain separate. |
+| Adversarial tests | [Primary CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507) passed 225 product + 15 governance tests; all four new groups passed (736 inputs). |
+| Coverage | 84.90% lines, 87.00% branches, 83.33% functions of 17 reported compiled modules. Prioritize native ports, Git context, executor, worker/CLI entrypoints and a complete statement denominator. [Coverage details](security/adversarial-testing.md). |
+| Least privilege | [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) passed with job-scoped security-events write. Current alert-view review remains outstanding; do not infer zero alerts. |
+| Supply chain | Frozen lockfile, schema consistency and disposable integration preserved; dependency audit reported no known vulnerabilities. No package publication. |
+
+### Recognition readiness review (not an award submission)
+
+[Silver criteria](https://www.bestpractices.dev/en/criteria/1?details=true) require more than passing tests. Current evidence supports contribution policy, DCO design, public roadmap, architecture, quickstart, issue tracker, vulnerability reporting, dependency inventory and monitoring, and reproducible regression testing practices. Remaining high-priority evidence includes actual access continuity within the required period, documented and enforced coding standards, at least 80% **statement** coverage over an appropriate full denominator, a fixed-bug/regression evidence inventory, reproducible build evidence, installation and release signing. A line percentage on a partial denominator is not the statement criterion. No unsupported N/A or compliance assertion.
+
+[OSPS Baseline v2026.08.28](https://baseline.openssf.org/versions/2026-08-28.html#level-2) Level 2 is intended for projects with multiple maintainers and recurring users. Current read-only workflow defaults, lockfile/standard package tooling, build instructions, contribution requirements, mandatory main check and private disclosure policy are relevant evidence. Review administrative settings and actual member/access list, demonstrate legal attestations for contributions (including maintainer commits), confirm release-conditioned unique version, signed assets and change records, document dependency selection and review actual release interfaces and security assessment. Establish real independent maintainers/users and public vulnerability disclosure records where applicable. The sole maintainer remains responsible for actual access and continuity; [governance](../GOVERNANCE.md) describes the roles and the unimplemented succession plan. No Silver or Level 2 badge claimed.
+
+### Next technical priorities
+
+Use actual coverage gaps to select regressions and decide how to measure complete source statement coverage without hiding unexecuted files or running equivalent suites twice. No changes to runtime behavior are needed solely for the Scorecard metric. Preserve the protected trust model and retain the existing integration tests. Review package namespace/trademark and the first offline pack/install dry run before any distribution; no new accounts or publication without authorization.

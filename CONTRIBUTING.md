@@ -4,6 +4,8 @@ Use English for public contributions. Discuss substantial changes in an issue be
 
 By contributing under Apache-2.0, contributors must have the right to submit their work. Use the [Developer Certificate of Origin 1.1](https://developercertificate.org/) and sign off your own commits (git commit -s); never sign for someone else. Main and dev are protected against deletion and force pushes. The contribution DCO workflow checks all commits in PRs to dev for a matching author sign-off. Maintainers using direct dev commits must personally comply with DCO; automation cannot attest on their behalf. The workflow does not retroactively sign history or constitute cryptographic authentication. The main integration gate is mandatory. The DCO contribution workflow has automated evidence; a genuine external contribution PR remains outstanding. Do not bypass a failed DCO check; ask each author to correct their own commits.
 
+Retain the original copyright and license notices of all imported material; first-party files use the existing REUSE metadata and Apache-2.0 license. Add a specific header or adjacent license metadata for additional rightsholders or different licenses. Do not relicense third-party material through the default annotation. Run the official licensing check when adding or changing license metadata, and before release; see [licensing](docs/security/licensing.md).
+
 Security-sensitive changes need explicit maintainer review. Do not submit live credentials or private reports via public issues. See SECURITY.md.
 
 

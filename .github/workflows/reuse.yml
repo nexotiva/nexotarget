@@ -1,0 +1,35 @@
+name: REUSE compliance
+on:
+  push:
+    branches: [dev]
+    paths:
+      - REUSE.toml
+      - LICENSE
+      - 'LICENSES/**'
+      - NOTICE
+      - '.github/workflows/reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reuse-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    name: REUSE license metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify REUSE 3.3 with pinned FSFE tool
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Official fsfe/reuse 6.2.0, linux/amd64 manifest from Docker Hub.
+          docker run --rm --network none --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --volume "$GITHUB_WORKSPACE:/data:ro" --workdir /data \
+            docker.io/fsfe/reuse:6.2.0@sha256:c65a00f628cc5a9bb2dcb2c84f860bd34da567f9b77584eaa6a93d2dfb134a0c lint

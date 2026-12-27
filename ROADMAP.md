@@ -9,7 +9,7 @@ Development uses `dev`; integration into `main` requires a validated pull reques
 | 02 | PostgreSQL/Neon evidence; Git context | Tested disposable scope accepted |
 | 03 | Isolated typed executor, approval and replay ledger | Tested disposable scope accepted |
 | 04 | CLI, Action, cooperative hook, protected handoff, docs and badges | Implemented; all six CI jobs passed; final maintainer review pending |
-| 05 | External pilots, recognition, release preparation, supply-chain evidence, alpha | Preparation authorized; [plan](docs/phase-05-plan.md); publication not authorized |
+| 05 | External pilots, recognition, release preparation, supply-chain evidence, alpha | In progress: 05.1 assessment recorded, 05.2–05.4 first hardening batch passed on dev; [plan](docs/phase-05-plan.md); publication not authorized |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
 | 07 | Stable SDK candidate and community adapters | Planned |
 | 08 | Stable interfaces and independent security review | Planned |
@@ -18,9 +18,9 @@ Development uses `dev`; integration into `main` requires a validated pull reques
 
 The maintainer authorized integration of the validated pre-alpha source via [PR #12](https://github.com/nexotiva/nexotarget/pull/12) using the mandatory GitHub gate. Final offline maintainer smoke and current CodeQL alert review remain open for formal acceptance and release readiness; neither is claimed to have passed. See [status](PROJECT_STATUS.md), [MVP acceptance](docs/phase-04-plan.md) and [validation record](docs/validation/evidence.md).
 
-## Phase 05 — preparation authorized
+## Phase 05 — in progress
 
-The maintainer considers Phase 04 ready to advance. Preparation is authorized. The mandatory GitHub integration check remains required, and the outstanding manual evidence remains required for formal acceptance and release readiness. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
+PR #12 merged under the mandatory GitHub integration check; the maintainer authorized Phase 05 implementation. Outstanding Phase 04 manual evidence remains required for formal acceptance and release readiness. Stage 05.1 is in progress; the post-integration Scorecard assessment completed at 5.6/10. The review identifies an upstream false-positive pattern and genuine improvement priorities; see [assessment](docs/security/scorecard-assessment.md). No redundant Scorecard scan is required on the unchanged default branch. Phase 05.2–05.4 hardening includes license metadata and official lint, narrower CodeQL permissions, reproducible adversarial cases and a native coverage baseline; automated validation passed; exact result and remaining gaps are documented in the phase plan. Main integration and public release remain separate. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
 
 1. Verify the live recognition records, reassess Scorecard after integration, and add truthful CI/CodeQL indicators.
 2. Evaluate REUSE, complete coverage measurement and open-source quality analysis within free limits. Do not duplicate existing validation jobs.

@@ -16,14 +16,18 @@ All changes below are unreleased. There are no public package versions or tags.
 - DCO, main integration gate, reproducible CI, security reporting and OpenSSF evidence.
 
 ### Security and reliability
+- Phase 05 candidate: scope CodeQL security-events write permission to the analysis job, preserving upload capability.
+- Add four deterministic, seeded adversarial test groups (736 generated inputs) to the existing shared test registrars; preserve all earlier tests.
+- Add REUSE 3.3-compatible metadata, the existing Apache-2.0 text in LICENSES and a read-only, digest-pinned official FSFE lint workflow; official lint passed on the first Phase 05 technical candidate.
 - Restrict operator credentials, fixed execution routes, pinned TLS and descriptor-bound bounded configuration reads.
 - Keep advisory ALLOW distinct from execution permission; reject unsupported targets and operations.
 - Preserve independent approval, concurrent replay protection, and no automatic retry for uncertain outcomes.
 - Fail closed in the advisory Action and configured native Claude hook; no arbitrary SQL or shell.
 
 ### Validation
+- Phase 05 technical batch: use one primary coverage run in place of Vitest for the same cases, plus CodeQL and a single new REUSE check. No runtime or lockfile change; no new matrix solely for this test/tooling batch. CI 52048805507 passed 240 tests and all primary integration/audit checks, CodeQL 52048805538 succeeded, and REUSE 52048805590 confirmed 128/128 covered files.
 - Final technical candidate: 236 tests in primary CI, 221 product tests per runtime/OS job, six successful compatibility jobs, successful CodeQL execution, disposable PostgreSQL/Git integration and dependency audit without known findings.
 - Prior independent disposable Neon functional acceptance remains recorded; no repeat.
-- Maintainer authorized synchronization of the validated source through PR #12 under the mandatory integration gate. Final offline smoke and latest CodeQL alert review remain pending for formal acceptance and alpha readiness. Phase 05 preparation authorized and its recognition/distribution/adoption plan recorded. No release authorized.
+- Maintainer authorized synchronization of the validated source through PR #12 under the mandatory integration gate. Final offline smoke and latest CodeQL alert review remain pending for formal acceptance and alpha readiness. Phase 05 implementation authorized; 05.1 started from the integrated source baseline. Added official GitHub CI and CodeQL dev workflow indicators, recorded the recognition inventory and the completed post-integration Scorecard assessment (5.6/10; documented upstream trusted-base checkout false positive and improvement priorities). No release authorized.
 
 Detailed history and security remediation records: [immutable changelog](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/CHANGELOG.md) and [validation evidence](docs/validation/evidence.md).

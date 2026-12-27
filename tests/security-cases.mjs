@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {check} from '@nexotiva/nexotarget-sdk';
 import {Result} from '@nexotiva/nexotarget-schemas';
-import {fixture} from './fixtures.mjs';
+import {fixture,useProduction} from './fixtures.mjs';
+import {generatedCases,asciiId,hexDigest,illegalId,boundedInt} from './adversarial-inputs.mjs';
 import {runDemo} from '../examples/wrong-database.mjs';
 
 function assertDenied(out, expectedReason) {
@@ -56,5 +57,56 @@ export function registerSecurityCases(test) {
       const out=check(f.request,f.context);assertDenied(out);
       assert.equal(out.exitCode,state==='unverified'?(mode==='observe'?0:1):2);
     }
+  });
+
+  test('Seeded malformed request corpus fails closed, preserves inputs and redacts values',()=>{
+    const mutations=[
+      (r,n)=>{r.resource=illegalId(n);},
+      (r,n)=>{r.resource='x'.repeat(129+boundedInt(n,128));},
+      (r,n)=>{r.artifactDigest=hexDigest(n)+'g';},
+      (r,n)=>{r.mode='invalid-'+asciiId(n);},
+      (r,n)=>{r.environment='invalid-'+asciiId(n);},
+      (r,n)=>{r.operation='invalid-'+asciiId(n);},
+      (r,n)=>{r.schemaVersion=2+boundedInt(n,1000);},
+      (r,n)=>{r[asciiId(n,'untrusted-')]='private-canary-'+asciiId(n);},
+      (r,n)=>{r.resource={value:asciiId(n)};},
+      (r,n)=>{r.artifactDigest=[hexDigest(n)];}
+    ];
+    generatedCases(128,mutations,(mutate,next,label)=>{
+      const f=fixture();mutate(f.request,next);const before=JSON.stringify(f);
+      const out=check(f.request,f.context);
+      assert.equal(out.reasonCode,'INVALID_REQUEST',label);
+      assertDenied(out,'INVALID_REQUEST');
+      assert.equal(out.exitCode,2,label);
+      assert.equal(JSON.stringify(f),before,label);
+      assert.equal(JSON.stringify(out).includes('private-canary-'),false,label);
+      assert.deepEqual(check(f.request,f.context),out,label);
+    });
+  });
+  test('Seeded valid-shaped mismatches and time boundaries never authorize writes',()=>{
+    const mutations=[
+      (f,n)=>{f.context.evidence.identity.authorityId=asciiId(n,'other-');},
+      (f,n)=>{f.context.evidence.identity.resourceId=asciiId(n,'other-');},
+      (f,n)=>{f.context.evidence.identity.endpointId=asciiId(n,'other-');},
+      (f,n)=>{f.context.evidence.identity.databaseId=asciiId(n,'other-');},
+      (f,n)=>{f.context.grant.principalId=asciiId(n,'other-');},
+      (f,n)=>{f.context.grant.policyRevisionDigest=hexDigest(n);},
+      (f,n)=>{f.request.artifactDigest=hexDigest(n);},
+      (f,n)=>{f.context.evidence.expiresAtMs=f.context.nowMs-boundedInt(n,100);},
+      (f,n)=>{f.context.evidence.issuedAtMs=f.context.nowMs+1+boundedInt(n,100);},
+      (f,n)=>{f.context.grant.notBeforeMs=f.context.nowMs+1+boundedInt(n,100);},
+      (f,n)=>{f.context.policy.inventory.push({environment:'development',resource:asciiId(n),identity:{...f.staging}});},
+      f=>{useProduction(f);}
+    ];
+    generatedCases(128,mutations,(mutate,next,label)=>{
+      const f=fixture();
+      assert.equal(check(f.request,f.context).decision,'ALLOW',label);
+      mutate(f,next);const before=JSON.stringify(f);
+      const out=check(f.request,f.context);
+      assert.equal(out.decision,'DENY',label);assertDenied(out);
+      assert.ok(out.exitCode===1||out.exitCode===2,label);
+      assert.equal(JSON.stringify(f),before,label);
+      assert.deepEqual(check(f.request,f.context),out,label);
+    });
   });
 }

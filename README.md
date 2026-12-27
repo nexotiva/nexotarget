@@ -94,15 +94,23 @@ For one supported typed operation, an independent operator can use the separate 
 
 ## Built with evidence
 
-| **236** | **6/6** | **Apache-2.0** |
+[![CI workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/ci.yml?query=branch%3Adev)
+[![CodeQL workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/codeql.yml?query=branch%3Adev)
+[![REUSE lint workflow on dev](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml/badge.svg?branch=dev&event=push)](https://github.com/nexotiva/nexotarget/actions/workflows/reuse.yml?query=branch%3Adev)
+
+These live workflow indicators refer to the latest relevant push runs on `dev`; they are not a security certification or a claim of zero open alerts. The integrated source evidence is linked below.
+
+| **240** | **6/6** | **Apache-2.0** |
 | :---: | :---: | :---: |
-| Automated tests passed in primary CI | Compatibility jobs passed | Open-source license |
+| Tests passed in latest primary CI | Phase 04 compatibility jobs passed | Open-source license |
 
-The final development candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, with 15 additional governance tests in the primary job. CodeQL execution, disposable PostgreSQL/Git integration and dependency audit also passed.
+The integrated Phase 04 candidate passed 221 product tests on each Node 24/26 and Linux/macOS/Windows combination, plus 15 governance tests in primary CI. The first Phase 05 hardening candidate on dev passed 225 product tests (including four groups of 736 generated inputs in total) plus 15 governance tests, disposable integration, CodeQL execution and dependency audit. Official REUSE 3.3 lint passed for 128/128 covered files. Native coverage of 17 reported compiled modules was 84.90% lines, 87.00% branches and 83.33% functions; three entrypoint/generator files were unreported. See the scoped evidence; no full-project statement coverage or public REUSE API badge is claimed.
 
-- [Compatibility and CI evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685)
-- [CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52008256703)
+- [Phase 04 compatibility evidence](https://github.com/nexotiva/nexotarget/actions/runs/52008256685) · [Phase 05 primary coverage CI](https://github.com/nexotiva/nexotarget/actions/runs/52048805507)
+- [Phase 05 CodeQL analysis](https://github.com/nexotiva/nexotarget/actions/runs/52048805538) · [Official REUSE lint](https://github.com/nexotiva/nexotarget/actions/runs/52048805590)
 - [Validation record](docs/validation/evidence.md) and [recognition](docs/security/recognition.md)
+- [Scorecard assessment and review](docs/security/scorecard-assessment.md) — measured results, limitations and improvement priorities.
+- [Licensing](docs/security/licensing.md) and [adversarial testing](docs/security/adversarial-testing.md) — Phase 05 hardening and evidence.
 
 These results are revision-specific. They do not represent an independent security audit or a guarantee of production safety. The official OpenSSF badges reflect their respective program records; see the recognition document for scope and verification status.
 
