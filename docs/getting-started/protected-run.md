@@ -64,3 +64,5 @@ Pre-alpha source only. No public package, deployment, generic migration runner, 
 ## Validation
 
 The actual CLI and fixed worker passed disposable wrong-target/forgery denial and concurrent replay tests. Independent fixture administration confirmed one table and ledger entry in the intended database, no alternate-target change. All six compatibility jobs passed. Final maintainer alert review and offline smoke remain tracked in [MVP acceptance](../phase-04-plan.md). See the [consolidated evidence](../validation/evidence.md) and [detailed historical record](https://github.com/nexotiva/nexotarget/blob/817dc7b88a9db1f380a06f029ffbbca34eed2e39/docs/getting-started/protected-run.md).
+
+The privileged worker launch explicitly clears NODE_V8_COVERAGE because Node may propagate that setting despite an environment allowlist. Keep instrumentation, debugging and writable output paths outside the independent worker boundary. Coverage for the directly tested worker entrypoint is not a substitute for the disposable protected transaction and replay integration evidence.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {Readable} from 'node:stream';
-import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,rm,readdir,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -162,5 +162,40 @@ export function registerProtectedRunCases(test){
         assert.equal(JSON.stringify(result).includes('private-'),false,label);
       }
     }
+  }));
+  test('Actual worker rejects malformed context and payload without a session',()=>fixture(async(e,env,raw)=>{
+    const bin=fileURLToPath(new URL('../packages/cli/dist/protected-worker-bin.js',import.meta.url));
+    const minimal=process.platform==='win32'?{SystemRoot:process.env.SystemRoot??'C:\\Windows'}:{};
+    const enabled={...minimal,NEXOTARGET_RUN_WORKER:'YES',NEXOTARGET_DISPOSABLE_ONLY:'YES'};
+    const forged={...e,approval:{...e.approval,signature:'A'.repeat(86)}};
+    for(const [childEnv,input] of [[minimal,'{}'],[enabled,'{'],[enabled,JSON.stringify({operator:raw,envelope:e,extra:true})],
+      [enabled,JSON.stringify({operator:raw,envelope:e})]]){
+      const child=spawnSync(process.execPath,['--enable-source-maps',bin],{shell:false,encoding:'utf8',input,env:childEnv,timeout:10000,maxBuffer:65536});
+      assert.ifError(child.error);assert.equal(child.status,2);assert.equal(child.stdout,'');assert.match(child.stderr,/did not return a confirmed result/);
+    }
+    const child=spawnSync(process.execPath,['--enable-source-maps',bin],{shell:false,encoding:'utf8',input:JSON.stringify({operator:raw,envelope:forged}),
+      env:{...enabled,NEXOTARGET_STAGE_WRITER_PASSWORD:'fixture-only'},timeout:10000,maxBuffer:65536});
+    assert.ifError(child.error);assert.equal(child.stderr,'');assert.equal(child.status,1);
+    const result=JSON.parse(child.stdout);assert.equal(result.outcome,'BLOCKED');assert.equal(result.reasonCode,'INVALID_APPROVAL');assert.equal(result.operationExecuted,false);
+  }));
+  test('Protected supervisor explicitly prevents Node automatic coverage-directory propagation',()=>fixture(async(e,env)=>{
+    const dir=await mkdtemp(join(tmpdir(),'nx-cover-isolation-'));
+    try{
+      const bin=fileURLToPath(new URL('../packages/cli/dist/bin.js',import.meta.url));
+      const forged={...e,approval:{...e.approval,signature:'A'.repeat(86)}};
+      const childEnv={...env,NODE_V8_COVERAGE:dir};
+      delete childEnv.NODE_OPTIONS;
+      if(process.platform==='win32')childEnv.SystemRoot=process.env.SystemRoot??'C:\\Windows';
+      const child=spawnSync(process.execPath,['--enable-source-maps',bin,'run','--execute','--format','json'],
+        {shell:false,encoding:'utf8',input:JSON.stringify(forged),env:childEnv,timeout:15000,maxBuffer:65536});
+      assert.ifError(child.error);assert.equal(child.stderr,'');assert.equal(child.status,1);
+      const report=RunReport.parse(JSON.parse(child.stdout));
+      assert.equal(report.handoff,'RESULT');assert.equal(report.execution.reasonCode,'INVALID_APPROVAL');assert.equal(report.operationExecuted,false);
+      const files=(await readdir(dir)).filter(p=>p.endsWith('.json'));assert.ok(files.length>0,'Supervisor instrumentation must actually run');
+      const urls=[];
+      for(const file of files){const data=JSON.parse(await readFile(join(dir,file),'utf8'));urls.push(...data.result.map(s=>s.url));}
+      assert.ok(urls.some(url=>url.endsWith('/packages/cli/dist/bin.js')));
+      assert.equal(urls.some(url=>url.endsWith('/protected-worker-bin.js')),false,'Privileged worker must not write coverage output');
+    }finally{await rm(dir,{recursive:true,force:true});}
   }));
 }

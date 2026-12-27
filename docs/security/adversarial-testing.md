@@ -44,3 +44,35 @@ The compiled-module denominator excludes unreported `packages/cli/dist/claude-ho
 | CLI protected run | 78.81% | Fixed child process and transport failure handling |
 
 Do not add meaningless assertions to chase percentages. Prioritize behavior, include omitted modules in an explicit denominator, and measure statement coverage with a reviewed FLOSS tool when required. See [project status](../../PROJECT_STATUS.md) and [phase plan](../phase-05-plan.md).
+
+## Second Phase 05 candidate — complete source-inventory coverage
+
+The previous 17-module compiled report remains historical. The new candidate adds compiler source maps and a native Node LCOV reporter, with a gate that compares the reported source paths to every tracked package TypeScript module. The native trace may also contain compiled records from subprocesses; these are explicitly excluded from the source-only output rather than silently counted twice. If any source record is missing or malformed, no uploadable source report is produced. This is line/branch/function coverage, not Istanbul statement coverage or proof of OpenSSF Silver eligibility.
+
+Run a reviewed checkout:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm test:coverage
+```
+
+The script writes coverage/native.lcov and, only after inventory validation, coverage/lcov.info (both ignored by Git). The local run does not provision a database. The CI coverage job explicitly opts in to the existing unprivileged, loopback-only PostgreSQL fixture, including actual TLS, protected transaction, concurrent replay, independent ledger/table checks and Git-independent schema generation. The existing Git fixture has moved into the shared platform registrars, so every supported OS/runtime exercises clean, dirty, detached and refusal behavior. New tests check native catalog row cardinality, CA size/digest and invalid input rejection, executor credential-reader failure, actual worker and hook entrypoint refusals and Action output failure. A real supervisor regression verifies that Node's automatic coverage-directory propagation does not reach the privileged worker. Production runtime receives no test-only instrumentation setting; separately executed disposable worker tests contribute bounded refusal coverage. Actual worker commit/replay behavior is validated in the integration fixture, not assumed to be included in source coverage.
+
+Primary validation completed successfully; see the exact run and metrics below. Full platform compatibility remains a separate gate. Codecov/SonarQube Cloud enrollment and reporting configuration are separate; no credentials, raw process coverage data or reports have been uploaded to them.
+
+### Verified second candidate — source-mapped report
+
+Technical revision [5a0dfcc](https://github.com/nexotiva/nexotarget/commit/5a0dfcc06cd354c9fe6cc680883ff3ba3481a955). [Primary CI](https://github.com/nexotiva/nexotarget/actions/runs/52051357646/job/160942931474) passed on Node 24 / Ubuntu. Shared product suite: 236 tests (11 additions), plus 2 coverage-specific checks for deterministic schema regeneration and the actual disposable PostgreSQL fixture. Governance suite: 15 tests. Total 253 registered passing checks/tests; no failures or skips in these native suites. Real TLS, concurrent approval replay and independent durable ledger/table checks, Action refusal, schema/lockfile consistency and dependency audit passed. [CodeQL](https://github.com/nexotiva/nexotarget/actions/runs/52051357701) execution succeeded. The alert list still requires review.
+
+| Native TypeScript coverage metric | Hits / total | Result |
+| --- | ---: | ---: |
+| Tracked package modules | 20 / 20 | Complete file inventory |
+| Lines | 1348 / 1371 | 98.32% |
+| Branches | 892 / 1005 | 88.76% |
+| Functions | 167 / 182 | 91.76% |
+| Unmapped compiled records | 0 | None excluded |
+
+The report uses native V8 source mapping with inline public TypeScript sources. It is not directly comparable to the prior 17-module compiled denominator, does not establish statement coverage, and does not establish whole-repository coverage. In particular, direct worker refusal tests contribute entrypoint coverage, while actual protected worker execution is intentionally not instrumented and is verified independently in the disposable fixture. Do not interpret a line percentage of 100 as exhaustive behavior coverage. The source-only LCOV was produced in the runner; no raw process coverage or report has been uploaded to an external service.
+
+Remaining priorities from the actual report include hook startup/shutdown paths (25% branches), CLI binary (50% branches), SDK index (71.43% branches), protected configuration (78.33% branches), executor (80.39% branches) and native HTTPS failure paths. Add meaningful offline/disposable regressions, and evaluate a reviewed statement-coverage tool with a frozen dependency lockfile when accessible. No external Neon lab repetition. All six Linux, Windows and macOS Node 24/26 jobs passed in CI attempt 2. The isolated macOS/24 retry passed 236 shared tests across nine test files ([job](https://github.com/nexotiva/nexotarget/actions/runs/52051357646/job/160949229973)); the five previously successful jobs were preserved.

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {execFileSync,spawn,spawnSync} from 'node:child_process';
-import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved,readGitContext,policyDigest} from '@nexotiva/nexotarget-sdk';
+import {spawn,spawnSync} from 'node:child_process';
+import {createDatabasePorts,createTargetResolver,canonicalIdentity,checkResolved,policyDigest} from '@nexotiva/nexotarget-sdk';
 import {fixture} from './fixtures.mjs';
 import {executionFixture} from './executor-fixtures.mjs';
 import {ExecutionResult,Result,RunReport} from '@nexotiva/nexotarget-schemas';
@@ -58,7 +58,7 @@ try{
       targetIdentity:canonicalIdentity(a),notBeforeMs:now-1000,expiresAtMs:now+60000};
     await writeFile(path,JSON.stringify({schemaVersion:1,principalId,policy,grant,actualHandle,registrations}),{mode:0o600,flag:'wx'});
     await writeFile(out,'',{mode:0o600,flag:'wx'});
-    const child=spawnSync(process.execPath,[resolve('packages/cli/dist/action-bin.js')],{shell:false,encoding:'utf8',timeout:40000,
+    const child=spawnSync(process.execPath,['--enable-source-maps',resolve('packages/cli/dist/action-bin.js')],{shell:false,encoding:'utf8',timeout:40000,
       env:{GITHUB_ACTIONS:'true',RUNNER_ENVIRONMENT:'github-hosted',GITHUB_EVENT_NAME:'push',GITHUB_REF_TYPE:'branch',
         GITHUB_REF_PROTECTED:'true',GITHUB_REF:'refs/heads/fixture',GITHUB_OUTPUT:out,
         NX_ACTION_ENVIRONMENT:'staging',NX_ACTION_RESOURCE:'db',NX_ACTION_OPERATION:'read_metadata',NX_ACTION_LIVE:'true',
@@ -113,7 +113,7 @@ try{
   await writeFile(referencePath,JSON.stringify(raw),{mode:0o600,flag:'wx'});
   const worker=(envelope,{reference=false,path=configPath}={})=>new Promise((ok,reject)=>{
     const args=reference?[resolve('examples/phase03-executor.mjs')]:[resolve('packages/cli/dist/bin.js'),'run','--execute','--format','json'];
-    const child=spawn(process.execPath,args,{shell:false,stdio:['pipe','pipe','pipe'],env:{NEXOTARGET_DISPOSABLE_ONLY:'YES',
+    const child=spawn(process.execPath,['--enable-source-maps',...args],{shell:false,stdio:['pipe','pipe','pipe'],env:{NEXOTARGET_DISPOSABLE_ONLY:'YES',
       NEXOTARGET_PROTECTED_RUN:'YES',NEXOTARGET_PHASE04_OPERATOR_CONFIG:path,NEXOTARGET_PHASE03_OPERATOR_CONFIG:referencePath,
       NEXOTARGET_STAGE_WRITER_PASSWORD:required('NX_STAGE_WRITER_PASSWORD'),NEXOTARGET_OTHER_WRITER_PASSWORD:required('NX_OTHER_WRITER_PASSWORD')}});
     let output='',stderr='';
@@ -149,16 +149,4 @@ const duplicate=await execute(ef.executor(),ef.operation());
 assert.equal(duplicate.outcome,'INDETERMINATE');assert.equal(duplicate.operationExecuted,null);
 console.log('Protected executor: wrong target/forgery/TLS blocked; one commit, concurrent and subsequent replay denied; duplicate DDL handled without retry');
 
-const workspace=await mkdtemp(join(tmpdir(),'nexotarget-git-'));
-try{
-  const gitPath=required('NX_GIT');
-  const run=(...args)=>execFileSync(gitPath,args,{cwd:workspace,stdio:'ignore',env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null'}});
-  run('init','--initial-branch=fixture');run('config','user.name','Disposable Fixture');run('config','user.email','fixture@example.invalid');
-  await writeFile(join(workspace,'file.txt'),'fixture\n');run('add','file.txt');run('commit','-m','fixture');
-  const options={gitPath,workspace,repository:'ci-fixture'};
-  const clean=await readGitContext(options);assert.equal(clean.state,'available');assert.equal(clean.branch,'fixture');assert.equal(clean.dirty,false);
-  await writeFile(join(workspace,'file.txt'),'changed\n');const dirty=await readGitContext(options);assert.equal(dirty.state,'available');assert.equal(dirty.dirty,true);
-  run('checkout','--detach');assert.equal((await readGitContext(options)).branch,null);
-  run('config','filter.demo.clean','false');assert.deepEqual(await readGitContext(options),{state:'unavailable'});
-  console.log('Disposable Git context: clean, dirty, detached, unsafe filter rejection passed');
-}finally{await rm(workspace,{recursive:true,force:true});}
+// Git context fixture moved to the shared platform tests (all supported OS/runtime jobs).

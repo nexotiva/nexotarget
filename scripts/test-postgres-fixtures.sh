@@ -55,8 +55,7 @@ CONF
   if [[ "$name" == stage ]]; then prefix=NX_STAGE; else prefix=NX_OTHER; fi
   export "${prefix}_WRITER_PASSWORD=$writer_password" "${prefix}_PASSWORD=$password" "${prefix}_SYSTEM=$systemid" "${prefix}_OID=$oid" "${prefix}_CA=$d/server.crt" "${prefix}_DIGEST=$digest"
 done
-export NX_GIT="$(command -v git)"
-node tests/postgres-live.mjs
+node --enable-source-maps tests/postgres-live.mjs
 # Independently assert no mutation of the sentinel on either disposable database.
 for name in stage other; do
   if [[ "$name" == stage ]]; then port=55431; else port=55432; fi

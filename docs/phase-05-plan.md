@@ -93,3 +93,16 @@ See the [assessment procedure](security/scorecard-assessment.md) and [recognitio
 ### Next technical priorities
 
 Use actual coverage gaps to select regressions and decide how to measure complete source statement coverage without hiding unexecuted files or running equivalent suites twice. No changes to runtime behavior are needed solely for the Scorecard metric. Preserve the protected trust model and retain the existing integration tests. Review package namespace/trademark and the first offline pack/install dry run before any distribution; no new accounts or publication without authorization.
+
+## Second 05.3–05.4 technical batch
+
+- Expand the shared regression suite for real Git context, native metadata and CA handling, credential-reader failures and actual CLI entrypoint refusals.
+- Harden the protected subprocess against Node automatic NODE_V8_COVERAGE forwarding; regression uses a synthetic forged approval and no database connection.
+- Generate source-mapped native LCOV, require the complete tracked package source inventory, distinguish compiled records and preserve actual per-file evidence. No statement-coverage claim.
+- Run a single full compatibility matrix because the build and CI configuration changed, with native coverage in the primary job instead of duplicate Vitest. Preserve existing disposable integration and governance checks; collect the actual results.
+- After review, evaluate free public-repository Codecov and SonarQube Cloud enrollment and pin any integration workflow. Do not publish badges before verified service results, upload credentials or use a paid plan. Keep external upload separate from the required local validation.
+
+Status: primary CI and CodeQL execution passed. Native source coverage includes all 20 tracked modules (98.32% lines / 88.76% branches / 91.76% functions); all six Linux, Windows and macOS jobs passed in attempt 2. See [actual coverage record](security/adversarial-testing.md) and [CI](https://github.com/nexotiva/nexotarget/actions/runs/52051357646). No release or additional account authorization.
+
+### Codecov onboarding update
+Maintainer confirmed the free plan and scoped GitHub App enrollment. A pinned, isolated OIDC upload workflow is prepared at 0d693c29225b6ea8ca5f0df807b40240bada4451 (not active), with a same-run LCOV artifact and publication only on trusted public dev/main contexts. See [implementation details](security/quality-services.md). CI attempt 2 retained five successful jobs and retried only the cancelled macOS/24 job; it passed. The maintainer authorized proceeding with source integration and the free Codecov configuration. Preserve existing evidence and integrate the current candidate through the mandatory gate before activating new CI changes. The maintainer authorized the limited public LCOV upload using OIDC; no paid plan, permanent token, unverified badge, release or new SonarQube Cloud account is authorized.
