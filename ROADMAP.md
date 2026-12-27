@@ -9,7 +9,7 @@ Development uses `dev`; integration into `main` requires a validated pull reques
 | 02 | PostgreSQL/Neon evidence; Git context | Tested disposable scope accepted |
 | 03 | Isolated typed executor, approval and replay ledger | Tested disposable scope accepted |
 | 04 | CLI, Action, cooperative hook, protected handoff, docs and badges | Implemented; all six CI jobs passed; final maintainer review pending |
-| 05 | External pilots, release preparation, supply-chain evidence, alpha | Planned; not authorized for publication |
+| 05 | External pilots, recognition, release preparation, supply-chain evidence, alpha | Preparation authorized; [plan](docs/phase-05-plan.md); publication not authorized |
 | 06 | Vercel, advisory MCP and agent integrations | Planned |
 | 07 | Stable SDK candidate and community adapters | Planned |
 | 08 | Stable interfaces and independent security review | Planned |
@@ -18,9 +18,9 @@ Development uses `dev`; integration into `main` requires a validated pull reques
 
 Record final maintainer offline smoke and current CodeQL alert review, then integrate using the mandatory GitHub gate. See [status](PROJECT_STATUS.md), [MVP acceptance](docs/phase-04-plan.md) and [validation record](docs/validation/evidence.md).
 
-## Phase 05 proposal
+## Phase 05 — preparation authorized
 
-Subject to separate maintainer approval:
+The maintainer considers Phase 04 ready to advance. Preparation is authorized, while the existing Phase 04 evidence and integration gates remain mandatory. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
 
 1. Verify the live recognition records, reassess Scorecard after integration, and add truthful CI/CodeQL indicators.
 2. Evaluate REUSE, complete coverage measurement and open-source quality analysis within free limits. Do not duplicate existing validation jobs.

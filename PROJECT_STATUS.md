@@ -1,6 +1,6 @@
 # Project status
 
-**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete on `dev`; final automated validation passed. The maintainer requested integration into `main`. Final offline maintainer smoke and review of current CodeQL alerts have not yet been reported, so formal acceptance and integration remain pending. No release or package publication is authorized.
+**2026-12-26 — Pre-alpha MVP development candidate.** The implementation of Phases 00–04 is complete on `dev`; final automated validation passed. The maintainer requested integration into `main`. Final offline maintainer smoke and review of current CodeQL alerts have not yet been reported, so formal acceptance and integration remain pending. Phase 05 preparation is authorized; Phase 04 acceptance and integration gates remain unchanged. No release or package publication is authorized.
 
 ## Current gates
 
@@ -24,6 +24,7 @@
 | Phase 03 | Typed protected executor; disposable PostgreSQL and Neon acceptance recorded |
 | Phase 04.1–04.3 | CLI, source Action and VS Code cooperative-hook scope accepted |
 | Phase 04.4–04.5 | Protected run handoff, developer experience and static badges implemented; consolidated automated gates passed |
+| Phase 05 | Preparation authorized; [work plan](docs/phase-05-plan.md); technical work starts after Phase 04 integration |
 | OpenSSF Passing | Award confirmed by maintainer |
 | OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
 | OpenSSF Scorecard | Historical initial 6.4/10 on preceding main; no current score asserted |

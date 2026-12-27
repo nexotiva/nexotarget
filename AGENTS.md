@@ -17,4 +17,4 @@ NexoTarget is an independent open-source project. Use strict TypeScript, pnpm wo
 
 ## Current milestone
 
-Phase 04 development complete, six compatibility jobs and primary CI passed on the final technical candidate. Latest maintainer offline smoke and alert review are pending; the maintainer requested main integration, not a release. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the authoritative current gates. Phase 05 is proposed only.
+Phase 04 development complete, six compatibility jobs and primary CI passed on the final technical candidate. Latest maintainer offline smoke and alert review are pending; the maintainer requested main integration, not a release. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the authoritative current gates. Phase 05 preparation is authorized; see [plan](docs/phase-05-plan.md). Preserve the pending Phase 04 PR and gates; begin technical changes on the integrated baseline, without paid resources or release publication.
