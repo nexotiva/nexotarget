@@ -88,6 +88,7 @@ jobs:
             grep -Fx 'SF:scripts/pr-policy.mjs' coverage/lcov.info
             grep -Fx 'SF:scripts/coverage-report.mjs' coverage/lcov.info
             grep -Fx 'SF:scripts/coverage.mjs' coverage/lcov.info
+            grep -Fx 'SF:scripts/release-dry-run.mjs' coverage/lcov.info
           else
             node --test tests/pr-policy.test.mjs tests/coverage-report.test.mjs tests/coverage-driver.test.mjs
           fi

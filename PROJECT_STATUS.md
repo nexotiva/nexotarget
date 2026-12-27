@@ -71,6 +71,12 @@ The proposed `v0.1.0-alpha.1` public alpha candidate is prepared on `dev` but no
 
 The manual release workflow is protected by an `npm-release` environment and grants OIDC only to the publication job. It is prepared for npm Trusted Publishing with `--provenance`, but no provenance or SLSA level is claimed before a real authorized publication. The npm registry reports all four intended package names as currently unpublished; namespace ownership and any trademark clearance remain administrative checks. The recurring SonarQube invalid-UTF-8 diagnostic and final main quality-service baseline remain documented limitations. See [release notes](docs/releases/v0.1.0-alpha.1.md) and [release policy](docs/release-policy.md).
 
+The release candidate workflow now requires the official repository, `main`, an exact `release_commit` input, the protected `npm-release` environment, approved tarball SHA-256 values and the `alpha` dist-tag. It includes post-publication npm integrity and dist-tag checks. The candidate remains unpublished; no environment protection or npm Trusted Publisher configuration is asserted until verified administratively.
+
+## Final Alpha audit correction — pending CI confirmation
+
+The release dry-run is now part of the mandatory native LCOV inventory as the 25th measured source. `scripts/release-dry-run.mjs` was refactored into testable validation and orchestration contracts. New regressions cover invalid manifests, forbidden/missing tarball entries, protected-run JSON fields, CLI output contracts, SDK import, Windows CLI shim selection and injected packaging/install/SBOM/integrity failures. Local native coverage reports 25/25 sources, with the release script at 97.00% lines, 83.67% branches and 93.33% functions. The original SonarQube New Code failure was not suppressed or relaxed; the updated candidate must obtain a fresh Quality Gate result.
+
 
 ## Fase 04 — auditoria de segurança (2026-12-27)
 

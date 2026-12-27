@@ -3,6 +3,9 @@
   "version": "0.1.0-alpha.1",
   "type": "module",
   "license": "Apache-2.0",
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
   "description": "Canonical NexoTarget request and result schemas.",
   "homepage": "https://github.com/nexotiva/nexotarget#readme",
   "repository": {

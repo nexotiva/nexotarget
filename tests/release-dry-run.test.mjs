@@ -1,0 +1,72 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {existsSync,mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {basename,join} from 'node:path';
+import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,executeReleaseDryRun,validateInstalledSmoke,validateManifest,validateTarballEntries} from '../scripts/release-dry-run.mjs';
+
+const manifest=()=>({version:VERSION,license:'Apache-2.0',repository:{url:'https://github.com/nexotiva/nexotarget.git'},publishConfig:{access:'public'},engines:{node:'^24.0.0 || ^26.0.0'}});
+
+test('Release manifests require public metadata, supported Node and immutable alpha version',()=>{
+  assert.equal(validateManifest('fixture',manifest()),true);
+  for(const mutate of [m=>{m.version='0.0.0';},m=>{m.private=true;},m=>{m.publishConfig.access='restricted';},m=>{m.engines.node='^22.0.0';},m=>{delete m.repository;}]){
+    const invalid=manifest();mutate(invalid);assert.throws(()=>validateManifest('fixture',invalid));
+  }
+});
+
+test('Tarball inspection rejects forbidden content and missing legal entries',()=>{
+  const valid=[...REQUIRED_ENTRIES,'package/dist/index.js'];
+  assert.deepEqual(validateTarballEntries('fixture',valid),valid);
+  assert.throws(()=>validateTarballEntries('fixture',[...valid,'package/.env']),/Forbidden/);
+  assert.throws(()=>validateTarballEntries('fixture',valid.filter(x=>x!=='package/NOTICE')),/Missing package\/NOTICE/);
+  assert.throws(()=>validateTarballEntries('fixture',[...valid,'package/node_modules/x.js']),/Forbidden/);
+});
+
+test('Protected refusal validates exact handoff, reason, execution and exit fields',()=>{
+  const payload=assertProtectedRefusal({status:2,stdout:JSON.stringify({handoff:'NOT_SUBMITTED',reasonCode:'OPERATOR_OPT_IN_REQUIRED',operationExecuted:false,exitCode:2})});
+  assert.equal(payload.operationExecuted,false);
+  for(const mutate of [p=>{p.handoff='SUBMITTED';},p=>{p.reasonCode='OTHER';},p=>{p.operationExecuted=true;},p=>{p.exitCode=0;}]){
+    const invalid={handoff:'NOT_SUBMITTED',reasonCode:'OPERATOR_OPT_IN_REQUIRED',operationExecuted:false,exitCode:2};mutate(invalid);
+    assert.throws(()=>assertProtectedRefusal({status:2,stdout:JSON.stringify(invalid)}));
+  }
+});
+
+function smokeResult(args){
+  if(args[0]==='--help')return {status:0,stdout:'NexoTarget\nUsage:\n  nexotarget doctor\n  nexotarget --help\n'};
+  if(args[0]==='--version')return {status:0,stdout:VERSION+'\n'};
+  if(args[0]==='doctor')return {status:0,stdout:'NEXOTARGET DOCTOR — read-only diagnostics\nNo operation executed.\nExit code: 0\n'};
+  if(args[0]==='demo')return {status:0,stdout:'NEXOTARGET — synthetic offline demonstration\nALLOW / POLICY_MATCH\nDENY / TARGET_MISMATCH\nNo operation executed.\n'};
+  return {status:2,stdout:JSON.stringify({handoff:'NOT_SUBMITTED',reasonCode:'OPERATOR_OPT_IN_REQUIRED',operationExecuted:false,exitCode:2})};
+}
+
+test('Installed distribution smoke validates output contracts and SDK import on both CLI shim styles',()=>{
+  const calls=[];
+  const spawn=(file,args)=>{calls.push({file,args});if(args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk')))return {status:0,stdout:''};return smokeResult(args);};
+  assert.deepEqual(validateInstalledSmoke({cwd:'/tmp/alpha',cli:'/tmp/.bin/nexotarget',spawn}),{help:true,version:true,doctor:true,demo:true,sdk:true,protectedRefusal:true});
+  assert.doesNotThrow(()=>validateInstalledSmoke({cwd:'C:\\alpha',cli:'C:\\alpha\\node_modules\\.bin\\nexotarget.cmd',platform:'win32',spawn}));
+  assert.ok(calls.some(call=>call.args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))));
+});
+
+test('Release orchestration handles packaging, installation, SBOM, integrity and clean output through injected commands',()=>{
+  const workspaceRoot=mkdtempSync(join(tmpdir(),'nexotarget-release-fixture-'));
+  const output=join(workspaceRoot,'release-artifacts');
+  try{
+    for(const name of PACKAGE_NAMES){
+      const dir=join(workspaceRoot,'packages',name);mkdirSync(dir,{recursive:true});
+      writeFileSync(join(dir,'package.json'),JSON.stringify(manifest()));
+    }
+    const command=(file,args,options={})=>{
+      if(file==='pnpm'&&args[0]==='pack'){
+        const name=basename(options.cwd);const tarball=join(output,`nexotiva-nexotarget-${name}-${VERSION}.tgz`);
+        writeFileSync(tarball,`fixture-${name}`);return JSON.stringify({filename:tarball});
+      }
+      if(file==='tar')return [...REQUIRED_ENTRIES,'package/dist/index.js'].join('\n');
+      if(file==='npm'&&args[0]==='sbom')return JSON.stringify({bomFormat:'CycloneDX',components:PACKAGE_NAMES.map(name=>({name}))});
+      return '';
+    };
+    const result=executeReleaseDryRun({workspaceRoot,output,command,spawn:(file,args)=>args.some(arg=>arg.includes('@nexotiva/nexotarget-sdk'))?{status:0,stdout:''}:smokeResult(args)});
+    assert.equal(result.packages,4);assert.ok(existsSync(join(output,'SHA256SUMS')));assert.ok(existsSync(join(output,'sbom.cdx.json')));
+    assert.equal(JSON.parse(readFileSync(join(output,'sbom.cdx.json'))).components.length,4);
+  }finally{rmSync(workspaceRoot,{recursive:true,force:true});}
+});

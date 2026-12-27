@@ -10,4 +10,12 @@ No user release, npm package or tag has been published. The project has a prepar
 - Verify the artifact, SBOM and build provenance, use authorized OIDC publication, and document installation and support status. The dry-run now generates tarballs, a CycloneDX SBOM and SHA-256 manifest. The manual release workflow uses npm `--provenance` with job-scoped OIDC only when the maintainer explicitly selects publication inside the protected `npm-release` environment. No provenance statement exists for the dry run.
 - Record immutable tag/commit, validation links and artifacts in the release notes. The manual workflow is not an automatic publish workflow and publication remains disabled during preparation. See [candidate notes](releases/v0.1.0-alpha.1.md).
 
+## Publication controls and recovery
+
+- The release workflow runs only from the official `nexotiva/nexotarget` repository and `main`. The required `release_commit` input must equal the checked-out `GITHUB_SHA`; the artifact records the same commit in `RELEASE_COMMIT`.
+- The publish job requires the protected `npm-release` environment, a successful full compatibility matrix and job-scoped `id-token: write`. It verifies `SHA256SUMS` before publishing and uses the explicit `alpha` dist-tag; it must never promote the candidate to `latest`.
+- The post-publication job compares each npm `dist.integrity` value with the SHA-512 digest of the approved tarball and verifies the `alpha` dist-tag is present and `latest` is not the candidate.
+- If publication fails after one or more packages have been published, stop immediately. Do not retry a published package, reuse the version, overwrite artifacts or publish a replacement under the same version. Record the exact successful package set, investigate the failure, and request a new unique SemVer version after maintainer review.
+- The first Trusted Publisher configuration, environment reviewers, npm organization membership, 2FA and any staged-publishing choice require authenticated maintainer intervention. No package is reserved by a provisional publication.
+
 See [CHANGELOG.md](../CHANGELOG.md), [CI policy](architecture/ci.md) and [SECURITY.md](../SECURITY.md).

@@ -40,6 +40,10 @@ The `v0.1.0-alpha.1` candidate is prepared for independent audit. Four public pa
 
 The candidate is `GO COM RESSALVAS`: the package namespace is currently unpublished but ownership/trademark clearance is still administrative, npm Trusted Publishing configuration is not verified, no provenance/SLSA level is claimed before a real authorized publication, and the recurring SonarQube UTF-8 diagnostic plus final main baseline remain open limitations. Public alpha preparation is complete for review; publication and announcement are not authorized by this plan.
 
+### Final audit correction
+
+The release dry-run script is now included in the native coverage inventory, producing 25 required records. Its validation contracts are covered by dedicated regressions and the real LCOV run; local results are 97.00% lines, 83.67% branches and 93.33% functions for that script. The publication workflow now binds the artifact to an exact `main` commit, checks SHA-256 values, uses the `alpha` dist-tag and verifies npm integrity metadata after publication. These changes require one fresh full CI/CodeQL/Codecov/SonarQube validation on `dev`; no publication or merge is authorized.
+
 ## Evidence and badge discipline
 
 - Use official current criteria when implementing a recognition assessment; distinguish project-reported practices, workflow status, third-party assessment and cryptographic provenance.

@@ -1,53 +1,100 @@
 import {createHash} from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {mkdtempSync,readFileSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 
-const VERSION='0.1.0-alpha.1';
-const PACKAGES=['schemas','core','sdk','cli'];
-const root=resolve(new URL('..',import.meta.url).pathname);
-const output=join(root,'release-artifacts');
-const packageDir=name=>join(root,'packages',name);
-const packageFile=name=>join(packageDir(name),'package.json');
-const sha256=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
-const run=(file,args,options={})=>execFileSync(file,args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe'],...options});
+export const VERSION='0.1.0-alpha.1';
+export const PACKAGE_NAMES=Object.freeze(['schemas','core','sdk','cli']);
+export const PACKAGE_NPM_NAMES=Object.freeze({schemas:'@nexotiva/nexotarget-schemas',core:'@nexotiva/nexotarget-core',sdk:'@nexotiva/nexotarget-sdk',cli:'@nexotiva/nexotarget-cli'});
+export const REQUIRED_ENTRIES=Object.freeze(['package/package.json','package/README.md','package/LICENSE','package/NOTICE']);
+const NODE_RANGE='^24.0.0 || ^26.0.0';
+const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 
-rmSync(output,{recursive:true,force:true});
-mkdirSync(output,{recursive:true});
-run('pnpm',['build']);
-
-const tarballs=[];
-for(const name of PACKAGES){
-  const manifest=JSON.parse(readFileSync(packageFile(name),'utf8'));
-  if(manifest.version!==VERSION||manifest.private===true||manifest.publishConfig?.access!=='public')
-    throw Error(`Invalid public release manifest: ${name}`);
-  const response=JSON.parse(run('pnpm',['pack','--pack-destination',output,'--json'],{cwd:packageDir(name)}));
-  const tarball=response.filename;
-  const entries=run('tar',['-tzf',tarball]).trim().split(/\r?\n/).filter(Boolean);
-  const forbidden=/\.tsbuildinfo$|(^|\/)(node_modules|coverage|\.git|\.env)|(?:token|secret|credential)/i;
-  if(entries.some(entry=>forbidden.test(entry)))throw Error(`Forbidden release content in ${name}`);
-  for(const required of ['package/package.json','package/README.md','package/LICENSE','package/NOTICE'])
-    if(!entries.includes(required))throw Error(`Missing ${required} in ${name}`);
-  tarballs.push(tarball);
+export function validateManifest(name,manifest){
+  if(!manifest||typeof manifest!=='object')throw Error(`Invalid manifest: ${name}`);
+  if(manifest.version!==VERSION)throw Error(`Invalid version in ${name}`);
+  if(manifest.private===true)throw Error(`Private release manifest: ${name}`);
+  if(manifest.publishConfig?.access!=='public')throw Error(`Non-public release manifest: ${name}`);
+  if(manifest.engines?.node!==NODE_RANGE)throw Error(`Unsupported Node range in ${name}`);
+  if(!manifest.license||!manifest.repository?.url)throw Error(`Incomplete release metadata: ${name}`);
+  return true;
 }
 
-const install=mkdtempSync(join(tmpdir(),'nexotarget-alpha-install-'));
-try{
-  run('npm',['init','-y'],{cwd:install});
-  run('npm',['install','--ignore-scripts',...tarballs],{cwd:install});
-  const cli=join(install,'node_modules','.bin','nexotarget');
-  for(const args of [['--help'],['--version'],['doctor'],['demo']]){
-    const result=spawnSync(cli,args,{cwd:install,encoding:'utf8',shell:false});
-    if(result.status!==0)throw Error(`Installed CLI failed: ${args.join(' ')}`);
-  }
-  const refused=spawnSync(cli,['run','--execute','--format','json'],{cwd:install,encoding:'utf8',shell:false,input:''});
-  if(refused.status!==2||!refused.stdout.includes('NOT_SUBMITTED')||!refused.stdout.includes('operationExecuted'))
-    throw Error('Protected run did not fail closed in the clean install');
-  const sbom=run('npm',['sbom','--sbom-format','cyclonedx','--package-lock-only'],{cwd:install});
-  writeFileSync(join(output,'sbom.cdx.json'),sbom);
-}finally{rmSync(install,{recursive:true,force:true});}
+export function validateTarballEntries(name,entries){
+  const normalized=entries.map(entry=>entry.replaceAll('\\','/')).filter(Boolean);
+  const forbidden=/\.tsbuildinfo$|(^|\/)(node_modules|coverage|\.git|\.env)|(?:token|secret|credential)/i;
+  if(normalized.some(entry=>forbidden.test(entry)))throw Error(`Forbidden release content in ${name}`);
+  for(const required of REQUIRED_ENTRIES)if(!normalized.includes(required))throw Error(`Missing ${required} in ${name}`);
+  return normalized;
+}
 
-const sums=tarballs.map(file=>`${sha256(file)}  ${file.slice(output.length+1)}`);
-writeFileSync(join(output,'SHA256SUMS'),sums.join('\n')+'\n');
-console.log(`Prepared ${tarballs.length} public ${VERSION} tarballs, clean-install smoke, CycloneDX SBOM and SHA256SUMS.`);
+export function assertProtectedRefusal(result){
+  if(result.status!==2)throw Error(`Protected run exit code was ${result.status}`);
+  let payload;
+  try{payload=JSON.parse(result.stdout);}catch{throw Error('Protected run did not return JSON');}
+  if(payload.handoff!=='NOT_SUBMITTED')throw Error('Protected run handoff contract changed');
+  if(payload.reasonCode!=='OPERATOR_OPT_IN_REQUIRED')throw Error('Protected run refusal reason changed');
+  if(payload.operationExecuted!==false)throw Error('Protected run execution flag was not false');
+  if(payload.exitCode!==2)throw Error('Protected run JSON exit code changed');
+  return payload;
+}
+
+function assertOutput(result,pattern,label){
+  if(result.status!==0)throw Error(`Installed ${label} failed with ${result.status}`);
+  if(!pattern.test(result.stdout))throw Error(`Installed ${label} output contract changed`);
+}
+
+export function validateInstalledSmoke({cwd,cli,spawn=spawnSync,node=process.execPath,platform=process.platform}){
+  const run=args=>spawn(cli,args,{cwd,encoding:'utf8',shell:false,input:''});
+  assertOutput(run(['--help']),/Usage:\s*[\s\S]*nexotarget doctor[\s\S]*nexotarget --help/,'help');
+  assertOutput(run(['--version']),new RegExp(`^${VERSION.replaceAll('.','\\.')}(?:\\r?\\n)?$`),'version');
+  assertOutput(run(['doctor']),/NEXOTARGET DOCTOR[\s\S]*No operation executed\.[\s\S]*Exit code: 0/,'doctor');
+  assertOutput(run(['demo']),/synthetic offline demonstration[\s\S]*ALLOW \/ POLICY_MATCH[\s\S]*DENY \/ TARGET_MISMATCH[\s\S]*No operation executed/,'demo');
+  const sdk=spawn(node,['--input-type=module','-e',"import {check} from '@nexotiva/nexotarget-sdk'; if(typeof check!=='function') process.exit(9)"],{cwd,encoding:'utf8',shell:false});
+  assertOutput(sdk,/^\s*$/,'SDK import');
+  const refused=run(['run','--execute','--format','json']);
+  assertProtectedRefusal(refused);
+  if(platform==='win32'&&!cli.toLowerCase().endsWith('.cmd'))throw Error('Windows CLI shim was not selected');
+  return {help:true,version:true,doctor:true,demo:true,sdk:true,protectedRefusal:true};
+}
+
+const run=(file,args,options={})=>execFileSync(file,args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe'],...options});
+const packageDir=(base,name)=>join(base,'packages',name);
+const packageFile=(base,name)=>join(packageDir(base,name),'package.json');
+const sha256=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+
+export function executeReleaseDryRun({workspaceRoot=root,output=join(root,'release-artifacts'),command=run,spawn=spawnSync,platform=process.platform}={}){
+  rmSync(output,{recursive:true,force:true});
+  mkdirSync(output,{recursive:true});
+  command('pnpm',['build'],{cwd:workspaceRoot});
+  const tarballs=[];
+  for(const name of PACKAGE_NAMES){
+    const manifest=JSON.parse(readFileSync(packageFile(workspaceRoot,name),'utf8'));
+    validateManifest(name,manifest);
+    const response=JSON.parse(command('pnpm',['pack','--pack-destination',output,'--json'],{cwd:packageDir(workspaceRoot,name)}));
+    const tarball=response.filename;
+    const entries=command('tar',['-tzf',tarball]).trim().split(/\r?\n/);
+    validateTarballEntries(name,entries);
+    tarballs.push(tarball);
+  }
+  const install=mkdtempSync(join(tmpdir(),'nexotarget-alpha-install-'));
+  try{
+    command('npm',['init','-y'],{cwd:install});
+    command('npm',['install','--ignore-scripts',...tarballs],{cwd:install});
+    const cliBase=join(install,'node_modules','.bin','nexotarget');
+    const cli=platform==='win32'?cliBase+'.cmd':cliBase;
+    validateInstalledSmoke({cwd:install,cli,platform,spawn});
+    const sbom=command('npm',['sbom','--sbom-format','cyclonedx','--package-lock-only'],{cwd:install});
+    writeFileSync(join(output,'sbom.cdx.json'),sbom);
+  }finally{rmSync(install,{recursive:true,force:true});}
+  const sums=tarballs.map(file=>`${sha256(file)}  ${file.slice(output.length+1)}`);
+  writeFileSync(join(output,'SHA256SUMS'),sums.join('\n')+'\n');
+  return {version:VERSION,packages:tarballs.length,artifacts:tarballs.map(file=>file.slice(output.length+1)),sbom:'sbom.cdx.json',hashes:'SHA256SUMS'};
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const result=executeReleaseDryRun();
+  console.log(`Prepared ${result.packages} public ${result.version} tarballs, clean-install smoke, CycloneDX SBOM and SHA256SUMS.`);
+}
