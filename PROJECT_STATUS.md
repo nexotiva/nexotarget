@@ -111,3 +111,11 @@ The official REUSE lint remains valid from the unchanged license metadata: the p
 The GitHub `npm-release` environment is now an effective administrative control: required reviewer `einelucas`, selected branch `main` only, zero tags, no secrets, self-review disabled and administrative bypass blocked. The npm organization `@nexotiva` is maintainer-confirmed Free at US$0/month with public packages enabled and personal 2FA active. No package, token, staged placeholder, tag, GitHub Release or Trusted Publisher entry was created in this preparation. The remaining npm actions are maintainer-only because they create or authorize public registry state.
 
 The four proposed packages remain unpublished: `@nexotiva/nexotarget-schemas`, `@nexotiva/nexotarget-core`, `@nexotiva/nexotarget-sdk` and `@nexotiva/nexotarget-cli`, all `0.1.0-alpha.1`, with dist-tag `alpha`. Publication is **NO-GO until explicit authorization**. Technical integration is ready after the maintainer reviews the final PR state; the recurring SonarQube invalid-UTF-8 diagnostic remains a disclosed residual analyzer limitation and is not a claim of zero vulnerabilities or complete analysis.
+
+## Public alpha publication — current state
+
+The authorized first publication completed on `main` through [release workflow run 52172169880](https://github.com/nexotiva/nexotarget/actions/runs/52172169880). The four packages are publicly present at `0.1.0-alpha.1`, with `alpha` tags, npm integrity metadata and Sigstore/SLSA provenance. The publish job succeeded; the original verify job failed only because it queried the npm registry before metadata propagation completed.
+
+The temporary GitHub environment secret and npm bootstrap credential were removed after publication. The release workflow is now OIDC-only and its verifier polls for propagation before checking integrity, provenance and tags. The four npm Trusted Publisher entries remain to be configured by the maintainer. The repository remains on the existing branch and protection model; no tag or GitHub Release was created.
+
+Registry cleanup remains explicit: the four packages still expose an earlier `0.0.0-stage` placeholder and `latest` currently points to `0.1.0-alpha.1` alongside `alpha`. Removing those public registry states requires an authenticated npm maintainer action with 2FA and is not performed automatically.
