@@ -79,6 +79,7 @@ test('Windows Git inventory uses the fixed executable contract without inherited
   });
   assert.equal(observed.file,'C:\\Program Files\\Git\\cmd\\git.exe');
   assert.equal(observed.options.env.GIT_CONFIG_GLOBAL,'NUL');
+  assert.ok(observed.args.includes('ls-files'));
   assert.equal(observed.options.shell,false);
   assert.deepEqual(files.filter(Boolean).sort(),[...fixtureFiles].sort());
 }));
