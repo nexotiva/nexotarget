@@ -64,3 +64,10 @@ The f161768 Codecov Patch failure is understood: the Patch was 85.37% because th
 ## Latest validated source
 
 [ca8c86f](https://github.com/nexotiva/nexotarget/actions/runs/52079246335) passed all automated gates, including Codecov Patch and SonarQube. The maintainer authorized the main integration. See [revision-specific evidence](docs/validation/evidence.md#codecov-patch-remediation-and-final-dev-validation). Main baseline, analyzer integrity and formal release acceptance remain open.
+
+
+## Fase 04 — auditoria de segurança (2026-12-27)
+
+A auditoria registrada em [docs/security/phase-04-alert-audit.md](docs/security/phase-04-alert-audit.md) confirmou cinco alertas abertos conhecidos: quatro SonarCloud na `main` e um CodeQL na `dev`. Todos foram analisados individualmente e classificados como falsos positivos técnicos com base no código atual, sem apagar alertas, alterar regras ou declarar zero vulnerabilidades. O smoke test Linux do Codex Cloud na revisão `aa3a2ead` foi documentado; não houve teste manual Windows.
+
+A Fase 04 permanece formalmente aberta até que o mantenedor confirme o tratamento dos cinco alertas nos serviços, valide as verificações necessárias e conceda aceite formal. Nenhuma nova integração em `main` é autorizada por este registro.
