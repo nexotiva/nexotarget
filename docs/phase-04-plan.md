@@ -55,3 +55,8 @@ $LASTEXITCODE
 ```
 
 Expected: help lists run; Doctor reports missing config WARN and live SKIP; demo synthetic ALLOW/DENY without execution; run returns NOT_SUBMITTED / OPERATOR_OPT_IN_REQUIRED, operationExecuted false, exit 2. No database needed. Check the [latest CodeQL alerts](https://github.com/nexotiva/nexotarget/security/code-scanning) on dev. Record actual outcomes, not assumed acceptance.
+
+
+## Auditoria final de alertas — 2026-12-27
+
+A auditoria de segurança atual está em [phase-04-alert-audit.md](security/phase-04-alert-audit.md). O smoke test Linux foi registrado e os cinco alertas conhecidos foram investigados individualmente. A aceitação formal continua pendente porque os alertas ainda aparecem abertos no Code Scanning e a evidência Windows manual não foi executada. A Fase 04 não deve ser marcada como encerrada antes do tratamento formal no serviço e do aceite do mantenedor.
