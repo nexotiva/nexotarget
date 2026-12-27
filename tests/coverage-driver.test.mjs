@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {dirname,join} from 'node:path';
+import {dirname,join,resolve} from 'node:path';
 import {generateCoverage,listTrackedSources,runNativeCoverage} from '../scripts/coverage.mjs';
 import {operationalSources} from '../scripts/coverage-report.mjs';
 
