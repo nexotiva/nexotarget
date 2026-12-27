@@ -1,6 +1,6 @@
 # Changelog
 
-All changes below are unreleased. There are no public package versions or tags.
+Entries below include historical preparation work. The public alpha entry at the end records the first published package version.
 
 ## Unreleased — first-publication bootstrap
 
@@ -97,3 +97,11 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Confirmed the current Codecov Patch is 92.36% against the automatic 91.29% target; the prior 95.45% value is historical.
 - Reran only the failed integration-gate job after its initial timing race with CI completion; the gate then passed.
 - Reconciled the documented npm-release environment, Free npm organization state, direct/transitive license review and unpublished-package boundary. No npm mutation was performed.
+
+## 2026-12-27 — v0.1.0-alpha.1 public alpha
+
+- Published `@nexotiva/nexotarget-schemas`, `@nexotiva/nexotarget-core`, `@nexotiva/nexotarget-sdk` and `@nexotiva/nexotarget-cli` at `0.1.0-alpha.1` with the `alpha` dist-tag.
+- Confirmed public npm integrity metadata and Sigstore/SLSA provenance for each package.
+- Removed the temporary GitHub environment secret and revoked the bootstrap npm credential after publication.
+- Replaced the temporary token path in the release workflow with OIDC-only npm Trusted Publishing and a propagation-aware post-publication verifier.
+- Administrative follow-up: remove the accidental `latest` pointers and decide whether the earlier `0.0.0-stage` placeholders meet npm's unpublish policy. No version is reused.
