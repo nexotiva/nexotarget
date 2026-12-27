@@ -98,4 +98,4 @@ Validated first remediation batch: [CI](https://github.com/nexotiva/nexotarget/a
 
 ## Auditoria complementar da Fase 04 — 2026-12-27
 
-Os workflows privilegiados foram inspecionados novamente após os alertas SonarCloud #7 e #8. Ambos fazem checkout somente de `github.event.pull_request.base.sha`, com credenciais persistentes desativadas, permissões de leitura e sem execução da cabeça do fork ou consumo de artefatos não confiáveis. A conclusão de falso positivo foi confirmada por inspeção direta, sem alterar o modelo de confiança. O inventário completo e a pendência de tratamento formal estão em [phase-04-alert-audit.md](phase-04-alert-audit.md).
+Os workflows privilegiados foram inspecionados novamente após os alertas SonarCloud #7 e #8. Ambos fazem checkout somente de `github.event.pull_request.base.sha`, com credenciais persistentes desativadas, permissões de leitura e sem execução da cabeça do fork ou consumo de artefatos não confiáveis. A conclusão de falso positivo foi confirmada por inspeção direta, sem alterar o modelo de confiança. O inventário completo e os tratamentos formais estão em [phase-04-alert-audit.md](phase-04-alert-audit.md).
