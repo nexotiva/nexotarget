@@ -59,4 +59,4 @@ Expected: help lists run; Doctor reports missing config WARN and live SKIP; demo
 
 ## Auditoria final de alertas — 2026-12-27
 
-A auditoria de segurança atual está em [phase-04-alert-audit.md](security/phase-04-alert-audit.md). O smoke test Linux foi registrado e os cinco alertas conhecidos foram investigados individualmente. A aceitação formal continua pendente porque os alertas ainda aparecem abertos no Code Scanning e a evidência Windows manual não foi executada. A Fase 04 não deve ser marcada como encerrada antes do tratamento formal no serviço e do aceite do mantenedor.
+A auditoria de segurança atual está em [phase-04-alert-audit.md](security/phase-04-alert-audit.md). O smoke test Linux foi registrado e os cinco alertas conhecidos foram investigados individualmente. A aceitação formal continua pendente porque a evidência Windows manual não foi executada e os gates necessários ainda precisam ser confirmados após o tratamento. Os cinco alertas foram tratados individualmente como “False positive” no Code Scanning. A Fase 04 não deve ser marcada como encerrada antes do aceite do mantenedor.
