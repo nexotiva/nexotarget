@@ -102,4 +102,4 @@ Use actual coverage gaps to select regressions and decide how to measure complet
 - Run a single full compatibility matrix because the build and CI configuration changed, with native coverage in the primary job instead of duplicate Vitest. Preserve existing disposable integration and governance checks; collect the actual results.
 - After review, evaluate free public-repository Codecov and SonarQube Cloud enrollment and pin any integration workflow. Do not publish badges before verified service results, upload credentials or use a paid plan. Keep external upload separate from the required local validation.
 
-Status: candidate pending validation on dev. No release or additional account authorization.
+Status: primary CI and CodeQL execution passed. Native source coverage includes all 20 tracked modules (98.32% lines / 88.76% branches / 91.76% functions); Linux and Windows passed, macOS queued at review. See [actual coverage record](security/adversarial-testing.md) and [CI](https://github.com/nexotiva/nexotarget/actions/runs/52051357646). No release or additional account authorization.

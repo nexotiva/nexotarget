@@ -20,3 +20,5 @@
 - Historical specifications and lab procedures: [Phase 01](phase-01-completion.md), [Phase 02](phase-02-specification.md), [Phase 03](phase-03-specification.md), [read-only lab](getting-started/phase02-lab.md), [reference executor](getting-started/phase03-executor.md). Do not rerun the completed live Neon lab.
 
 Open source by [Nexotiva](https://nexotiva.com.br).
+
+- [Coverage and quality service onboarding](security/quality-services.md) — free public-project enrollment and validation policy.
