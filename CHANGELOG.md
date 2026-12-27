@@ -69,3 +69,25 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Five individually justified false-positive dispositions recorded; authenticated audit reported zero open alerts on main and dev.
 - Maintainer accepted Phase 04 on 2026-12-27, with Linux smoke and existing six-job compatibility evidence. PR #21 integrates documentation under the mandatory gate; no manual Windows smoke or fresh analyzer run is claimed.
 - Phase 05.5 verifiable release preparation is next. No release or publication; analyzer UTF-8 integrity remains open.
+
+## Unreleased — Phase 05 Public Alpha candidate
+
+- Prepared the proposed `v0.1.0-alpha.1` public package manifests for the CLI, SDK, core and schemas without publishing them.
+- Added explicit package metadata, public README/NOTICE files and package allowlists that exclude workspace and laboratory artifacts.
+- Added a reproducible `pnpm release:dry-run` covering tarball inspection, clean installation, CLI smoke, protected-execution refusal, CycloneDX SBOM and SHA-256 hashes.
+- Added a manual, protected release workflow designed for npm Trusted Publishing/OIDC; publication remains disabled during this preparation.
+- Recorded release scope, support limitations, SonarQube analyzer limitation, namespace check and authorization gates in the candidate notes and release policy.
+
+## Unreleased — Alpha audit closure batch
+
+- Hardened the release dry-run for real Windows npm, pnpm and CLI shim execution without enabling shell interpolation or weakening command-argument validation.
+- Isolated temporary npm configuration and operator environment variables during tarball installation and installed-package smoke tests.
+- Added the release dry-run to the deliberate release-candidate compatibility path, preserving the existing six-job matrix and avoiding routine duplicate execution.
+- Kept `v0.1.0-alpha.1` unpublished; no package, tag, release, permanent npm token or Trusted Publisher claim was created by this batch.
+
+## Unreleased — Phase 05.5 final closure
+
+- Confirmed CI run 52136775542 on `8e086bb` passed the complete six-job native tarball installation matrix and confirmed CodeQL run 52136775540 passed.
+- Confirmed the current Codecov Patch is 92.36% against the automatic 91.29% target; the prior 95.45% value is historical.
+- Reran only the failed integration-gate job after its initial timing race with CI completion; the gate then passed.
+- Reconciled the documented npm-release environment, Free npm organization state, direct/transitive license review and unpublished-package boundary. No npm mutation was performed.

@@ -6,7 +6,7 @@ import {result} from '@nexotiva/nexotarget-core';
 import {check,checkResolved,createDatabasePorts,type ResolverPorts} from '@nexotiva/nexotarget-sdk';
 import {actualEnvironment,actualMatchesGrant,configPath,credentials,grantValid,initializeConfig,loadConfig,policyValid,resolverFor,identityKey,type Env,type CliConfig} from './config.js';
 
-export const VERSION='0.0.0';
+export const VERSION='0.1.0-alpha.1';
 type Exit=0|1|2;
 type Status='PASS'|'WARN'|'FAIL'|'SKIP';
 type Diagnostic={id:string;status:Status;message:string};
@@ -17,7 +17,7 @@ const supported=(v:string)=>/^(24|26)\.[0-9]+\.[0-9]+(?:[-+].*)?$/.test(v);
 const output=(value:string,exitCode:Exit=0):CliOutput=>({stdout:value+'\n',stderr:'',exitCode});
 const usageError=():CliOutput=>({stdout:'',stderr:'Invalid command, options, or configuration. Run nexotarget --help.\n',exitCode:2});
 const help=`NexoTarget — Verify before you execute.
-Private pre-alpha CLI (advisory checks and separate protected operator handoff).
+Public alpha CLI (advisory checks and separate protected operator handoff).
 
 Usage:
   nexotarget doctor [--config PATH] [--format human|json] [--live]

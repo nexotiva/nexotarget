@@ -19,6 +19,12 @@ An open-source project by [Nexotiva](https://nexotiva.com.br).
 
 </div>
 
+### Final Phase 05.5 validation
+
+The final technical candidate is `8e086bb6f896c203f8c0a14063f8f7643f461639`. [CI 52136775542](https://github.com/nexotiva/nexotarget/actions/runs/52136775542) passed the complete six-job Linux/macOS/Windows × Node 24/26 matrix, and [CodeQL 52136775540](https://github.com/nexotiva/nexotarget/actions/runs/52136775540) passed. The current Codecov Patch check reports **92.36% of diff hit against the automatic 91.29% target**; the earlier 95.45% result belongs to a previous revision. The mandatory [integration gate](https://github.com/nexotiva/nexotarget/actions/runs/52136777532) passed after being rerun once the matching CI run had completed. No package, tag, release or provenance statement has been published.
+
+The maintainer-confirmed GitHub `npm-release` environment requires `einelucas`, permits only `main`, permits no tags, has no secrets and blocks administrative bypass. The npm organization `@nexotiva` is Free with public packages enabled and US$0 monthly cost; organization-wide mandatory 2FA and per-package Trusted Publisher entries remain administrative prerequisites for publication. The recurring SonarQube invalid-UTF-8 diagnostic remains documented as an analyzer-integrity limitation; it is not treated as proof of complete analysis.
+
 ---
 
 ## The right action. The wrong destination.
@@ -38,9 +44,13 @@ NexoTarget helps answer a question that is easy to overlook:
 
 NexoTarget compares the intended operation with independently enrolled resource identity, trusted policy and fresh evidence. A database name or an environment label alone is not proof of identity.
 
-> **Pre-alpha source preview.** The MVP development candidate passed automated validation across Linux, macOS and Windows. Phase 04 maintainer acceptance is recorded in the [project status](PROJECT_STATUS.md); verifiable Alpha release preparation is next. No npm package or public release is available yet. Not intended for production.
+> **Public alpha candidate, not yet published.** The source candidate passed automated validation across Linux, macOS and Windows. The proposed `v0.1.0-alpha.1` packages were validated by a clean-install dry run, but no npm package, tag or public release is available until the maintainer authorizes publication. Not intended for production.
 
 ## Quickstart
+
+### Public package candidate
+
+The first public package set is prepared but not published. The proposed packages are `@nexotiva/nexotarget-cli`, `@nexotiva/nexotarget-sdk`, `@nexotiva/nexotarget-core` and `@nexotiva/nexotarget-schemas`, all at `0.1.0-alpha.1`. See the [release candidate notes](docs/releases/v0.1.0-alpha.1.md) for the exact scope and publication gates. Until publication is authorized, use the source quickstart below.
 
 Try the synthetic offline demo. No database, API key, AI account or cloud service is required.
 
@@ -117,6 +127,10 @@ The Codecov Patch correction preserves the fixed system Git executable paths, re
 Results are revision-specific, not whole-repository statement coverage, a security certification or a guarantee of production safety. Codecov/SonarQube calculate coverage separately. The main-branch SonarQube Quality Gate is now confirmed as passed on the validated merge revision. The recurring internal UTF-8 diagnostic remains documented as a separate analyzer issue; the scanner reported 58/58 JavaScript/TypeScript files processed, but analysis integrity remains under review. The [Phase 04 alert audit](docs/security/phase-04-alert-audit.md) records five individually justified false-positive dispositions and zero open alerts reported in the two branch filters; this is not a zero-vulnerability claim. The Linux smoke and existing cross-platform evidence have been accepted by the maintainer.
 
 ## Why we built NexoTarget
+
+### Public Alpha release preparation
+
+The proposed `v0.1.0-alpha.1` is still unpublished. The release dry-run validates real npm shims through a non-shell Windows command path, uses an isolated temporary npm configuration, and exercises the four package tarballs outside the workspace. Native Windows/macOS installation evidence is accepted only from the release-candidate compatibility jobs; local simulation is labeled separately. Publication requires a reviewer-protected `npm-release` environment and a separately authorized exact `main` commit.
 
 We believe that as software becomes more capable of taking action, verifying **where** that action will happen should become a first-class part of the developer experience.
 

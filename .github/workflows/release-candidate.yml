@@ -1,0 +1,159 @@
+name: Release candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the already-reviewed tarballs to npm (requires maintainer approval and the npm-release environment)
+        type: boolean
+        required: true
+        default: false
+      release_commit:
+        description: Exact main commit reviewed for this release candidate
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release candidate
+    if: ${{ github.repository == 'nexotiva/nexotarget' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.24.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check
+      - name: Validate real release tarballs on the compatibility platform
+        run: pnpm release:dry-run
+      - name: Bind candidate to the reviewed main commit
+        env:
+          EXPECTED_COMMIT: ${{ inputs.release_commit }}
+        run: |
+          test -n "$EXPECTED_COMMIT"
+          test "$GITHUB_SHA" = "$EXPECTED_COMMIT"
+          printf '%s\n' "$GITHUB_SHA" > release-artifacts/RELEASE_COMMIT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nexotarget-release-candidate-${{ github.sha }}
+          path: release-artifacts/
+          if-no-files-found: error
+          retention-days: 7
+
+  compatibility:
+    name: Compatibility (${{ matrix.os }}, Node ${{ matrix.node }})
+    if: ${{ github.repository == 'nexotiva/nexotarget' && github.ref == 'refs/heads/main' }}
+    needs: validate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 26
+          - os: windows-latest
+            node: 24
+          - os: windows-latest
+            node: 26
+          - os: macos-latest
+            node: 24
+          - os: macos-latest
+            node: 26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.24.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check
+      - name: Validate real release tarballs on the compatibility platform
+        run: pnpm release:dry-run
+
+  publish:
+    name: Publish approved candidate to npm
+    if: ${{ inputs.publish && github.repository == 'nexotiva/nexotarget' && github.ref == 'refs/heads/main' && github.sha == inputs.release_commit }}
+    needs: [validate, compatibility]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11.5.1 --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nexotarget-release-candidate-${{ github.sha }}
+          path: release-artifacts
+          digest-mismatch: error
+      - name: Verify approved commit and tarball hashes
+        working-directory: release-artifacts
+        run: |
+          test "$(cat RELEASE_COMMIT)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
+      - name: Publish immutable alpha tarballs with npm provenance
+        working-directory: release-artifacts
+        run: npm publish nexotiva-nexotarget-schemas-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
+      - name: Publish core
+        working-directory: release-artifacts
+        run: npm publish nexotiva-nexotarget-core-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
+      - name: Publish SDK
+        working-directory: release-artifacts
+        run: npm publish nexotiva-nexotarget-sdk-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
+      - name: Publish CLI
+        working-directory: release-artifacts
+        run: npm publish nexotiva-nexotarget-cli-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
+
+  verify:
+    name: Verify published package metadata
+    if: ${{ inputs.publish && github.repository == 'nexotiva/nexotarget' && github.ref == 'refs/heads/main' && github.sha == inputs.release_commit }}
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nexotarget-release-candidate-${{ github.sha }}
+          path: release-artifacts
+          digest-mismatch: error
+      - run: |
+          set -euo pipefail
+          declare -A files=(
+            [@nexotiva/nexotarget-schemas]=nexotiva-nexotarget-schemas-0.1.0-alpha.1.tgz
+            [@nexotiva/nexotarget-core]=nexotiva-nexotarget-core-0.1.0-alpha.1.tgz
+            [@nexotiva/nexotarget-sdk]=nexotiva-nexotarget-sdk-0.1.0-alpha.1.tgz
+            [@nexotiva/nexotarget-cli]=nexotiva-nexotarget-cli-0.1.0-alpha.1.tgz
+          )
+          for package in "${!files[@]}"; do
+            file="release-artifacts/${files[$package]}"
+            expected="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
+            actual="$(npm view "$package@0.1.0-alpha.1" dist.integrity)"
+            test "$actual" = "$expected"
+            test "$(npm view "$package" dist-tags.alpha)" = "0.1.0-alpha.1"
+            latest="$(npm view "$package" dist-tags.latest 2>/dev/null || true)"
+            test "$latest" != "0.1.0-alpha.1"
+          done
