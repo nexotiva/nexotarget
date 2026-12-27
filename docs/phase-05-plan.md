@@ -16,7 +16,7 @@ The Phase 04 technical candidate passed 236 primary CI tests (221 product and 15
 | --- | --- |
 | OpenSSF Best Practices | Passing awarded and maintainer-confirmed |
 | OSPS Baseline | Level 1 award reported by authenticated session; independent live confirmation outstanding |
-| OpenSSF Scorecard | Historical 6.4/10 assessment of earlier main; current score unknown |
+| OpenSSF Scorecard | At entry: 6.4/10 on earlier main; post-integration result: 5.6/10 on `bc57e3b` |
 | CI / CodeQL | Successful final candidate workflow runs; current alert review pending |
 | Project / adoption badges | Static informational SVGs already implemented |
 | Public package / alpha | Not published |
@@ -60,7 +60,8 @@ A developer outside Nexotiva can understand the problem, evaluate an offline exa
 - [x] Add official GitHub workflow indicators for dev, with scope and limitations.
 - [x] Review official Scorecard publication requirements and current Baseline version; preserve historical award evidence.
 - [ ] Independently reconfirm live Passing / Baseline project record (public endpoint inaccessible in the current review).
-- [ ] Dispatch the existing pinned Scorecard snapshot once on main; record the actual assessed revision and complete check results. The connector does not provide workflow dispatch.
-- [ ] Review the assessment and choose meaningful improvements. Evaluate official public Scorecard badge publication separately; do not display a fabricated score or grant new permissions just to obtain a badge.
+- [x] Maintainer dispatched the existing pinned Scorecard snapshot on main; [result](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) and all 18 check scores recorded for `bc57e3b`.
+- [x] Review the assessment against actual workflows and the exact pinned scanner source. Preserve trusted-base checkout and document the upstream false-positive pattern; prioritize least-privilege CodeQL scope, focused fuzzing, and release evidence without weakening gates.
+- [ ] Evaluate official public Scorecard badge publication separately; do not display a fabricated score or grant new permissions just to obtain a badge. Reassess only after material changes or a reviewed scanner update.
 
 See the [assessment procedure](security/scorecard-assessment.md) and [recognition inventory](security/recognition.md). Do not repeat an already successful compatibility matrix. Record the two outstanding Phase 04 manual evidence items before formal acceptance and any alpha release.

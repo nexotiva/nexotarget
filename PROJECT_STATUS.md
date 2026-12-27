@@ -27,7 +27,7 @@
 | Phase 05 | In progress — 05.1 public evidence and recognition; [work plan](docs/phase-05-plan.md) and [assessment procedure](docs/security/scorecard-assessment.md) |
 | OpenSSF Passing | Award confirmed by maintainer |
 | OSPS Baseline Level 1 | Award reported by authenticated session; official live badge authoritative, independent recheck unavailable |
-| OpenSSF Scorecard | Historical 6.4/10 on preceding main; post-integration assessment awaiting manual dispatch |
+| OpenSSF Scorecard | [5.6/10](https://github.com/nexotiva/nexotarget/actions/runs/52048093022) on integrated main `bc57e3b` (2026-12-27 UTC); CI-Tests 10 and Branch-Protection 4 improved; Dangerous-Workflow 0 includes a confirmed detector false-positive pattern; [analysis](docs/security/scorecard-assessment.md) |
 | DCO | Contribution workflow implemented; genuine external contribution test pending |
 
 The six-job matrix resolves the historical macOS queue gap. No repeat of the completed Neon lab, paid resources, public package or production claim. Full historical evidence, exact revisions and limitations are in [validation evidence](docs/validation/evidence.md). Future work is in [ROADMAP.md](ROADMAP.md).

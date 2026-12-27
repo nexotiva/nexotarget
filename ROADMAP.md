@@ -20,7 +20,7 @@ The maintainer authorized integration of the validated pre-alpha source via [PR 
 
 ## Phase 05 — in progress
 
-PR #12 merged under the mandatory GitHub integration check; the maintainer authorized Phase 05 implementation. Outstanding Phase 04 manual evidence remains required for formal acceptance and release readiness. Stage 05.1 is in progress; the new Scorecard assessment requires one manual workflow dispatch. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
+PR #12 merged under the mandatory GitHub integration check; the maintainer authorized Phase 05 implementation. Outstanding Phase 04 manual evidence remains required for formal acceptance and release readiness. Stage 05.1 is in progress; the post-integration Scorecard assessment completed at 5.6/10. The review identifies an upstream false-positive pattern and genuine improvement priorities; see [assessment](docs/security/scorecard-assessment.md). No redundant scan is required. See the [detailed work plan](docs/phase-05-plan.md). Implementation sequence:
 
 1. Verify the live recognition records, reassess Scorecard after integration, and add truthful CI/CodeQL indicators.
 2. Evaluate REUSE, complete coverage measurement and open-source quality analysis within free limits. Do not duplicate existing validation jobs.
