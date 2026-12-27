@@ -88,6 +88,8 @@ Local validation on the unpublished working tree passed 291 tests, `pnpm build`,
 
 The current administrative blocker remains unchanged: GitHub settings previously showed no configured Environments. The `npm-release` environment must be created with reviewer `einelucas`, selected branch `main` only, no tags, no permanent secrets and no administrator bypass before publication can be considered. npm organization ownership, free-plan status, 2FA and Trusted Publisher configuration require authenticated maintainer verification. No package, tag, release or merge was created.
 
+The first post-correction CI run validated the primary Ubuntu/Node 24 job and CodeQL, but its push message did not request the optional compatibility matrix; therefore no native release-install result is attributed to that run. The next single consolidated run is explicitly marked to execute the existing full matrix, coverage publishers and release tarball smoke.
+
 A auditoria registrada em [docs/security/phase-04-alert-audit.md](docs/security/phase-04-alert-audit.md) confirmou cinco alertas abertos conhecidos: quatro SonarCloud na `main` e um CodeQL na `dev`. Todos foram analisados individualmente, classificados como falsos positivos técnicos e tratados como “False positive” no Code Scanning, sem alterar código, regras ou gates e sem declarar zero vulnerabilidades. O smoke test Linux do Codex Cloud na revisão `aa3a2ead` foi documentado; não houve teste manual Windows.
 
 ## Phase 04 formal acceptance — 2026-12-27
