@@ -30,3 +30,5 @@ The next coverage candidate prepares a source-mapped native LCOV report with a c
 Second Phase 05 candidate generated a complete source-file inventory native LCOV report on [CI](https://github.com/nexotiva/nexotarget/actions/runs/52051357646). Codecov and SonarQube Cloud may consume LCOV after account enrollment, explicit reviewed authorization and actual service validation. The native line percentage is not a Silver statement-coverage claim. See [quality-service onboarding](quality-services.md).
 
 Codecov: maintainer-confirmed free-plan installation restricted to nexotarget; pinned OIDC upload [prepared](quality-services.md) but not activated, and no service report or badge verified.
+
+Codecov integration activation: PR #15 merged the validated coverage/isolation source. The separately reviewed pinned CI uploader is active on dev for its first validation and submission. No externally measured percentage or official badge claimed yet.
