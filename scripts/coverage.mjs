@@ -7,7 +7,8 @@ import {coverageArguments,operationalSources,trackedSources,parseCoverage,buildS
 
 export function listTrackedSources(root,platform=process.platform,execute=execFileSync){
   const args=['ls-files','-z','--',':(glob)packages/*/src/**/*.ts',...operationalSources];
-  const options={cwd:root,encoding:'utf8',timeout:10000,shell:false};
+  const repositoryRoot=resolve(root);
+  const options={cwd:repositoryRoot,encoding:'utf8',timeout:10000,shell:false};
   // Standard system installations only; fail closed rather than search PATH.
   if(platform==='win32')return execute('C:\\Program Files\\Git\\cmd\\git.exe',args,{
     ...options,env:{SystemRoot:'C:\\Windows',PATH:'C:\\Program Files\\Git\\cmd;C:\\Windows\\System32',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'NUL',GIT_OPTIONAL_LOCKS:'0'}
