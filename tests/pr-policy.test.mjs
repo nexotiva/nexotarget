@@ -104,3 +104,12 @@ test('Action metadata is scan/matrix relevant and requires its actual CI asserti
  assert.equal(validCI(withAction,false,true),true);
  assert.equal(validCI([{...withAction[0],steps:withAction[0].steps.map(s=>s.name==='Assert composite Action refusal and outputs'?{...s,conclusion:'skipped'}:s)}],false,true),false);
 });
+
+test('DCO final trailer parsing handles blank lines and CRLF without accepting bodyless or malformed messages',()=>{
+ const commit=message=>({commit:{author:{name:'Example Author',email:'a@example.invalid'},message}});
+ const sign='Signed-off-by: Example Author <a@example.invalid>';
+ for(const sep of ['\n\n','\r\n\r\n','\n \t\n','\n'+' '.repeat(100000)+'\n'])
+   assert.ok(hasDco(commit('change'+sep+'Reviewed-by: Reviewer <r@example.invalid>\n'+sign)));
+ for(const message of ['\n\n'+sign,' \n\t\n'+sign,'change\n'+sign,'change\n\n'+sign+'\nnot a trailer','change\n\n'+sign+'\n\nOther: trailer'])
+   assert.equal(hasDco(commit(message)),false);
+});

@@ -22,3 +22,5 @@
 Open source by [Nexotiva](https://nexotiva.com.br).
 
 - [Coverage and quality service onboarding](security/quality-services.md) — free public-project enrollment and validation policy.
+
+- [SonarQube OSS assessment](security/sonarqube-assessment.md) — historical issue inventory, targeted remediation and validation gates.

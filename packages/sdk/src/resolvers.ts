@@ -38,7 +38,8 @@ export function validRegistration(t:RegisteredTarget):boolean {
   if(!t||typeof t!=='object'||Array.isArray(t))return false;
   const common=['provider','handle','host','port','database','role','databaseOid','caFile','caSha256'];
   const specific=t.provider==='postgresql'?['authorityId','endpointId','systemIdentifier']:t.provider==='neon'?['projectId','branchId','endpointId','providerDatabaseId']:[];
-  if(!specific.length||!same(Object.keys(t).sort(),[...common,...specific].sort()))return false;
+  const required=[...common,...specific],actual=Object.keys(t);
+  if(!specific.length||actual.length!==required.length||!actual.every(key=>required.includes(key)))return false;
   if(!t||!id(t.handle)||!host(t.host)||!Number.isInteger(t.port)||t.port<1||t.port>65535||!name(t.database)||!name(t.role)||!oid(t.databaseOid)||
       typeof t.caFile!=='string'||!isAbsolute(t.caFile)||!digest(t.caSha256))return false;
   if(t.provider==='postgresql')return id(t.authorityId)&&id(t.endpointId)&&decimal(t.systemIdentifier)&&BigInt(t.systemIdentifier)<=18446744073709551615n;

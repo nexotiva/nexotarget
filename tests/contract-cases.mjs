@@ -28,6 +28,6 @@ export function registerContractCases(test) {
   });
   test('reject context extra fields',()=>{const f=fixture();f.context.grant.approvedByAgent=true;assert.equal(check(f.request,f.context).reasonCode,'INVALID_TRUSTED_CONTEXT');});
   test('reject missing evidence expiry',()=>{const f=fixture();delete f.context.evidence.expiresAtMs;assert.equal(check(f.request,f.context).decision,'DENY');});
-  test('reject invalid trusted clock',()=>{const f=fixture();f.context.nowMs=NaN;assert.equal(check(f.request,f.context).decision,'DENY');});
+  test('reject invalid trusted clock',()=>{const f=fixture();f.context.nowMs=Number.NaN;assert.equal(check(f.request,f.context).decision,'DENY');});
   test('reject contradictory output claiming enforcement',()=>{const f=fixture();assert.equal(Result.safeParse({...check(f.request,f.context),enforcement:true}).success,false);});
 }

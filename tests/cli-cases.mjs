@@ -143,4 +143,17 @@ export function registerCliCases(test){
     assert.equal(o.exitCode,0);assert.equal(r.synthetic,true);assert.equal(Result.parse(r.matching).decision,'ALLOW');
     assert.equal(Result.parse(r.mismatch).reasonCode,'TARGET_MISMATCH');assert.equal(r.matching.operationExecuted,false);assert.equal(m.count(),0);
   });
+  test('Doctor rejects combined configuration keys and accepts ordinary reordered keys',async()=>{
+    const original=fixture();
+    const reordered=Object.fromEntries(Object.entries(original).reverse());
+    await withConfig(reordered,async path=>{
+      const o=await runCli(['doctor','--config',path,'--format','json'],runtime());
+      assert.equal(status(o,'configuration'),'PASS');
+    });
+    const {schemaVersion,principalId,...rest}=original;
+    await withConfig({...rest,'principalId,schemaVersion':principalId},async path=>{
+      const m=mock(),o=await runCli(['doctor','--config',path,'--format','json'],runtime({},m));
+      assert.equal(status(o,'configuration'),'FAIL');assert.equal(m.count(),0);
+    });
+  });
 }
