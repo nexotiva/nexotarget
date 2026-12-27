@@ -42,3 +42,6 @@ Detailed history and security remediation records: [immutable changelog](https:/
 ### SonarQube coverage follow-up
 - Record maintainer-supplied A/A/A ratings, zero active issues and failed New Code coverage 66.67% (required 80%); retain the Protobuf diagnostic as unresolved.
 - Measure actual governance and reference-worker execution in LCOV, plus the tested coverage report validator. Preserve complete tracked package inventory and report separate scopes; require each named operational record. Keep governance tests once per job and add four actual reference-worker regressions, one DCO trailer regression and four report-validation tests. Full compatibility/CodeQL and the next SonarQube gate pending.
+
+### CI execution independence
+- Separate primary Ubuntu/24 validation from the five additional compatibility jobs. Codecov and SonarQube can publish after the primary succeeds even while macOS is queued. Preserve exact check names and the trusted mandatory six-job integration gate; add a regression for incomplete/failed full compatibility evidence. Prior primary CI passed 266 checks; four environments and CodeQL passed, macOS cancellations prevented publication. No product code, dependency, quality gate or branch-rule change.

@@ -122,3 +122,30 @@ test('DCO requires a matching signature in the final trailer block, independent 
  for(const message of ['change\n\n'+valid+'\n\n'+other,'change\n\n'+valid+'\nInvalid trailer','change\n\n'+other+'\nReviewed-by: Reviewer <r@example.invalid>'])
    assert.equal(hasDco(commit(message)),false);
 });
+
+test('Independent primary and compatibility jobs still require all six successful environments for CI changes',async()=>{
+ const before=[item('.github/workflows/ci.yml',a)],after=[item('.github/workflows/ci.yml',b)];
+ const compatibility=[['ubuntu-latest',26],['windows-latest',24],['windows-latest',26],['macos-latest',24],['macos-latest',26]]
+   .map(([os,node])=>({name:'validate ('+os+', '+node+')',status:'completed',conclusion:'success',steps:[{name:'Build and run Vitest',conclusion:'success'}]}));
+ const primary={...jobs[0],steps:jobs[0].steps.map(step=>step.name==='Build and run Vitest'?{...step,name:'Build and run coverage (same test cases, once)'}:step)};
+ const publisher={name:'Publish source coverage to Codecov (non-gating)',status:'completed',conclusion:'success',steps:[]};
+ const sonar={name:'SonarQube Cloud OSS analysis (non-gating)',status:'completed',conclusion:'success',steps:[]};
+ const complete=[primary,...compatibility,publisher,sonar];
+ assert.ok(needsMatrix(before,after));
+ assert.ok(validCI(complete,true));
+ assert.deepEqual(await mainGate(mock(before,after,after,[run],complete),pr,repo),{ci:7,codeql:null});
+ for(const job of compatibility){
+   const absent=complete.filter(x=>x.name!==job.name);
+   assert.ok(validCI(absent,false));
+   assert.equal(validCI(absent,true),false);
+   await assert.rejects(mainGate(mock(before,after,after,[run],absent),pr,repo),/No matching successful/);
+   for(const status of ['cancelled','failure','skipped']){
+     const unsuccessful=complete.map(x=>x.name===job.name?{...x,conclusion:status}:x);
+     assert.equal(validCI(unsuccessful,true),false);
+   }
+ }
+ const missingStep=complete.map(x=>x.name===compatibility[0].name?{...x,steps:[]}:x);
+ assert.equal(validCI(missingStep,true),false);
+ const primaryFailed=complete.map(x=>x.name===primary.name?{...x,conclusion:'failure'}:x);
+ assert.equal(validCI(primaryFailed,false),false);
+});
