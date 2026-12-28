@@ -175,3 +175,10 @@ Before push, 13 focused tests passed locally under Node 22.16.0: four driver tes
 On 2026-12-27 the maintainer authorized final Phase 04 acceptance and integration of the audit documentation through PR #21. The Linux Codex Cloud smoke at `aa3a2ead` is accepted together with the existing six-job Linux/macOS/Windows compatibility evidence; no manual Windows smoke is claimed. The authenticated Work audit reported zero open Code Scanning alerts in both branch filters after five individually justified false-positive dispositions. This is not an independent security certification or a zero-vulnerability claim.
 
 The recurring SonarQube Protobuf UTF-8 diagnostic remains an unresolved analysis-integrity limitation; do not assume complete analysis merely from scanner success. Before any Alpha publication, verify current analyzer scope, service status, relevant release-candidate security/compatibility checks and licensing, package namespace, artifact integrity, SBOM and provenance under the release policy. Phase 05.5 release preparation is the next workstream; no npm publication, tag or release is authorized by this acceptance.
+
+
+## v0.1.0-alpha.2 preparation
+
+The next public Alpha candidate updates all four packages to `0.1.0-alpha.2`. It corrects SonarQube `javascript:S8786` in `scripts/release-dry-run.mjs` with bounded ordered output checks, adds focused regressions and derives release tarball names from the reviewed `RELEASE_VERSION` artifact. The published `0.1.0-alpha.1` remains immutable.
+
+Validation remains on `dev` only. The release workflow preserves the protected `npm-release` environment, job-scoped OIDC, npm provenance, SHA-256 verification and the explicit `alpha` dist-tag. It does not move or remove `latest` automatically. No alpha.2 publication, tag, GitHub Release, token, secret, bypass or merge to `main` is part of this preparation.

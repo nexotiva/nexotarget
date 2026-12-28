@@ -6,7 +6,7 @@ import {result} from '@nexotiva/nexotarget-core';
 import {check,checkResolved,createDatabasePorts,type ResolverPorts} from '@nexotiva/nexotarget-sdk';
 import {actualEnvironment,actualMatchesGrant,configPath,credentials,grantValid,initializeConfig,loadConfig,policyValid,resolverFor,identityKey,type Env,type CliConfig} from './config.js';
 
-export const VERSION='0.1.0-alpha.1';
+export const VERSION='0.1.0-alpha.2';
 type Exit=0|1|2;
 type Status='PASS'|'WARN'|'FAIL'|'SKIP';
 type Diagnostic={id:string;status:Status;message:string};

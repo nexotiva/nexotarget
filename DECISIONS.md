@@ -109,3 +109,8 @@ The four scoped packages remain unpublished, so npm Trusted Publisher entries ca
 After the first successful four-package publication, the maintainer must add the Trusted Publisher separately to each package, allow direct publish and dist-tag management, verify the exact `main` commit and provenance, delete the environment secret, revoke the temporary token and remove the bootstrap path. `Prevent self-review` remains disabled by maintainer choice because `einelucas` is the sole reviewer; administrative bypass remains blocked.
 
 The bootstrap preparation was integrated through PR #23 at `56c41a4`. The refreshed REUSE lint on the exact candidate `8594fa8` completed successfully with 152/152 files covered, zero missing licenses and zero read errors. This evidence does not authorize npm publication; it only closes the technical integration gate.
+
+
+## D05.5.3 — Alpha.2 versioning and analyzer-safe release checks
+
+The second public Alpha uses unique version `0.1.0-alpha.2` for all four packages. Internal workspace dependencies remain managed by pnpm's workspace protocol and resolve to the matching package version during packing. The frozen lockfile is checked rather than hand-edited. `javascript:S8786` is addressed by replacing multi-line regular expressions with ordered `indexOf` checks and exact predicates. The workflow reads `RELEASE_VERSION`, uses npm CLI 11.21.0, retains OIDC provenance and verifies that `latest` is not moved to the candidate.

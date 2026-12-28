@@ -5,7 +5,7 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 
-export const VERSION='0.1.0-alpha.1';
+export const VERSION='0.1.0-alpha.2';
 export const PACKAGE_NAMES=Object.freeze(['schemas','core','sdk','cli']);
 export const PACKAGE_NPM_NAMES=Object.freeze({schemas:'@nexotiva/nexotarget-schemas',core:'@nexotiva/nexotarget-core',sdk:'@nexotiva/nexotarget-sdk',cli:'@nexotiva/nexotarget-cli'});
 export const REQUIRED_ENTRIES=Object.freeze(['package/package.json','package/README.md','package/LICENSE','package/NOTICE']);
@@ -68,20 +68,31 @@ export function assertProtectedRefusal(result){
   return payload;
 }
 
-function assertOutput(result,pattern,label){
+export function assertTextInOrder(text,fragments){
+  let offset=0;
+  for(const fragment of fragments){
+    const index=text.indexOf(fragment,offset);
+    if(index===-1)return false;
+    offset=index+fragment.length;
+  }
+  return true;
+}
+
+function assertOutput(result,expected,label){
   if(result.status!==0)throw Error(`Installed ${label} failed with ${result.status}`);
-  if(!pattern.test(result.stdout))throw Error(`Installed ${label} output contract changed`);
+  const valid=typeof expected==='function'?expected(result.stdout):assertTextInOrder(result.stdout,expected);
+  if(!valid)throw Error(`Installed ${label} output contract changed`);
 }
 
 export function validateInstalledSmoke({cwd,cli,spawn=spawnSync,node=process.execPath,platform=process.platform}){
   const environment=createIsolatedEnvironment({cwd,platform});
   const run=args=>{const command=windowsShimCommand(cli,args,platform);return spawn(command.file,command.args,{cwd,encoding:'utf8',input:'',env:environment,...command.options});};
-  assertOutput(run(['--help']),/Usage:\s*[\s\S]*nexotarget doctor[\s\S]*nexotarget --help/,'help');
-  assertOutput(run(['--version']),new RegExp(`^${VERSION.replaceAll('.','\\.')}(?:\\r?\\n)?$`),'version');
-  assertOutput(run(['doctor']),/NEXOTARGET DOCTOR[\s\S]*No operation executed\.[\s\S]*Exit code: 0/,'doctor');
-  assertOutput(run(['demo']),/synthetic offline demonstration[\s\S]*ALLOW \/ POLICY_MATCH[\s\S]*DENY \/ TARGET_MISMATCH[\s\S]*No operation executed/,'demo');
+  assertOutput(run(['--help']),['Usage:','nexotarget doctor','nexotarget --help'],'help');
+  assertOutput(run(['--version']),text=>text===`${VERSION}\n`||text===`${VERSION}\r\n`,'version');
+  assertOutput(run(['doctor']),['NEXOTARGET DOCTOR','No operation executed.','Exit code: 0'],'doctor');
+  assertOutput(run(['demo']),['synthetic offline demonstration','ALLOW / POLICY_MATCH','DENY / TARGET_MISMATCH','No operation executed'],'demo');
   const sdk=spawn(node,['--input-type=module','-e',"import {check} from '@nexotiva/nexotarget-sdk'; if(typeof check!=='function') process.exit(9)"],{cwd,encoding:'utf8',shell:false,env:environment});
-  assertOutput(sdk,/^\s*$/,'SDK import');
+  assertOutput(sdk,text=>text.trim()==='','SDK import');
   const refused=run(['run','--execute','--format','json']);
   assertProtectedRefusal(refused);
   if(platform==='win32'&&!cli.toLowerCase().endsWith('.cmd'))throw Error('Windows CLI shim was not selected');
@@ -125,7 +136,8 @@ export function executeReleaseDryRun({workspaceRoot=root,output=join(root,'relea
   }finally{rmSync(install,{recursive:true,force:true});}
   const sums=tarballs.map(file=>`${sha256(file)}  ${file.slice(output.length+1)}`);
   writeFileSync(join(output,'SHA256SUMS'),sums.join('\n')+'\n');
-  return {version:VERSION,packages:tarballs.length,artifacts:tarballs.map(file=>file.slice(output.length+1)),sbom:'sbom.cdx.json',hashes:'SHA256SUMS'};
+  writeFileSync(join(output,'RELEASE_VERSION'),`${VERSION}\n`);
+  return {version:VERSION,packages:tarballs.length,artifacts:tarballs.map(file=>file.slice(output.length+1)),sbom:'sbom.cdx.json',hashes:'SHA256SUMS',versionFile:'RELEASE_VERSION'};
 }
 
 export function mainIfInvoked(argv=process.argv,{execute=executeReleaseDryRun,log=console.log}={}){

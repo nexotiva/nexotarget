@@ -3,7 +3,7 @@
 Public alpha CLI for offline NexoTarget target verification and advisory diagnostics.
 
 ```sh
-npx @nexotiva/nexotarget-cli@0.1.0-alpha.1 demo
+npx @nexotiva/nexotarget-cli@0.1.0-alpha.2 demo
 ```
 
 The CLI does not grant execution authority. Protected runs require an independently controlled operator environment and explicit authorization. See the [project documentation](https://github.com/nexotiva/nexotarget/tree/main/docs) for supported scope and limitations.

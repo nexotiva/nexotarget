@@ -116,17 +116,12 @@ jobs:
           sha256sum --check SHA256SUMS
       - name: Publish immutable alpha tarballs through npm Trusted Publishing (OIDC)
         working-directory: release-artifacts
-        run: npm publish nexotiva-nexotarget-schemas-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
-      - name: Publish core
-        working-directory: release-artifacts
-        run: npm publish nexotiva-nexotarget-core-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
-      - name: Publish SDK
-        working-directory: release-artifacts
-        run: npm publish nexotiva-nexotarget-sdk-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
-      - name: Publish CLI
-        working-directory: release-artifacts
-        run: npm publish nexotiva-nexotarget-cli-0.1.0-alpha.1.tgz --access public --tag alpha --provenance
-
+        run: |
+          set -euo pipefail
+          version="$(cat RELEASE_VERSION)"
+          for package in schemas core sdk cli; do
+            npm publish "nexotiva-nexotarget-${package}-${version}.tgz" --access public --tag alpha --provenance
+          done
   verify:
     name: Verify published package metadata
     if: ${{ inputs.publish && github.repository == 'nexotiva/nexotarget' && github.ref == 'refs/heads/main' && github.sha == inputs.release_commit }}
@@ -145,12 +140,12 @@ jobs:
       - name: Verify published package metadata, integrity and provenance
         run: |
           set -euo pipefail
-          version="0.1.0-alpha.1"
+          version="$(cat release-artifacts/RELEASE_VERSION)"
           declare -A files=(
-            [@nexotiva/nexotarget-schemas]=nexotiva-nexotarget-schemas-0.1.0-alpha.1.tgz
-            [@nexotiva/nexotarget-core]=nexotiva-nexotarget-core-0.1.0-alpha.1.tgz
-            [@nexotiva/nexotarget-sdk]=nexotiva-nexotarget-sdk-0.1.0-alpha.1.tgz
-            [@nexotiva/nexotarget-cli]=nexotiva-nexotarget-cli-0.1.0-alpha.1.tgz
+            [@nexotiva/nexotarget-schemas]=nexotiva-nexotarget-schemas-${version}.tgz
+            [@nexotiva/nexotarget-core]=nexotiva-nexotarget-core-${version}.tgz
+            [@nexotiva/nexotarget-sdk]=nexotiva-nexotarget-sdk-${version}.tgz
+            [@nexotiva/nexotarget-cli]=nexotiva-nexotarget-cli-${version}.tgz
           )
 
           for attempt in $(seq 1 30); do

@@ -1,11 +1,11 @@
 # CLI preview — Public Alpha candidate
 
-The `v0.1.0-alpha.1` package candidate is prepared but not published. It is not a general execution tool. The source candidate passed the Node 24/26 Linux/macOS/Windows build and test matrix. Use the reviewed lockfile and supported runtime until publication is explicitly authorized.
+The immutable `v0.1.0-alpha.1` package is public; the `v0.1.0-alpha.2` update is a candidate and is not published yet. It is not a general execution tool. Use the reviewed lockfile and supported runtime, and do not treat an Alpha as production-ready.
 
 The proposed CLI installation after publication is:
 
 ```sh
-npm install --global @nexotiva/nexotarget-cli@0.1.0-alpha.1
+npm install --global @nexotiva/nexotarget-cli@0.1.0-alpha.2
 nexotarget --help
 ```
 

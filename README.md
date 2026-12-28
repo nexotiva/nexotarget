@@ -30,6 +30,13 @@ The four public alpha packages were published from the authorized `main` candida
 
 The release workflow is now OIDC-only and prepared for npm Trusted Publishing through the protected `npm-release` environment. The four Trusted Publisher entries still require maintainer configuration. The alpha remains an early, non-production release. Registry cleanup of the earlier `0.0.0-stage` placeholder and the accidental `latest` pointer is documented in the release policy.
 
+
+## v0.1.0-alpha.2 preparation
+
+The next public Alpha candidate updates all four packages to `0.1.0-alpha.2`. It corrects SonarQube `javascript:S8786` in `scripts/release-dry-run.mjs` with bounded ordered output checks, adds focused regressions and derives release tarball names from the reviewed `RELEASE_VERSION` artifact. The published `0.1.0-alpha.1` remains immutable.
+
+Validation remains on `dev` only. The release workflow preserves the protected `npm-release` environment, job-scoped OIDC, npm provenance, SHA-256 verification and the explicit `alpha` dist-tag. It does not move or remove `latest` automatically. No alpha.2 publication, tag, GitHub Release, token, secret, bypass or merge to `main` is part of this preparation.
+
 ---
 
 ## The right action. The wrong destination.

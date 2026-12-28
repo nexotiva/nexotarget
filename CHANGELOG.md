@@ -105,3 +105,10 @@ The f161768 Patch failure was traced to the two new Windows Git-inventory lines 
 - Removed the temporary GitHub environment secret and revoked the bootstrap npm credential after publication.
 - Replaced the temporary token path with an OIDC-only release workflow and a propagation-aware verifier; npm Trusted Publisher entries remain an administrative prerequisite.
 - Administrative follow-up: remove the accidental `latest` pointers and decide whether the earlier `0.0.0-stage` placeholders meet npm's unpublish policy. No version is reused.
+
+
+## v0.1.0-alpha.2 preparation
+
+The next public Alpha candidate updates all four packages to `0.1.0-alpha.2`. It corrects SonarQube `javascript:S8786` in `scripts/release-dry-run.mjs` with bounded ordered output checks, adds focused regressions and derives release tarball names from the reviewed `RELEASE_VERSION` artifact. The published `0.1.0-alpha.1` remains immutable.
+
+Validation remains on `dev` only. The release workflow preserves the protected `npm-release` environment, job-scoped OIDC, npm provenance, SHA-256 verification and the explicit `alpha` dist-tag. It does not move or remove `latest` automatically. No alpha.2 publication, tag, GitHub Release, token, secret, bypass or merge to `main` is part of this preparation.

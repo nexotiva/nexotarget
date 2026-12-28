@@ -63,3 +63,10 @@ The verifiable-release dry run is complete for the proposed `v0.1.0-alpha.1`: pa
 The release candidate now has explicit Windows command-shim and operator-environment isolation regressions. The release workflow runs one real tarball install on each of the six existing Linux/macOS/Windows × Node 24/26 jobs when manually invoked; the ordinary CI matrix runs the same check only for the deliberate `[ci release]` validation marker. Local dry-run evidence remains simulated with respect to Windows/macOS and must not be described as native evidence. No package publication, tag, release or Phase 06 work is authorized.
 
 Final Phase 05.5 validation completed on candidate `8e086bb`: CI 52136775542 passed 6/6 native tarball installations, CodeQL 52136775540 passed, SonarQube Quality Gate passed, Codecov Patch passed at 92.36% against 91.29%, and the mandatory integration gate passed after its single race-related rerun. The npm-release environment is protected and the Free `@nexotiva` organization is maintainer-confirmed. Phase 05.6 is prepared but publication remains explicitly unauthorized; no npm package, staged placeholder, tag or release exists.
+
+
+## v0.1.0-alpha.2 preparation
+
+The next public Alpha candidate updates all four packages to `0.1.0-alpha.2`. It corrects SonarQube `javascript:S8786` in `scripts/release-dry-run.mjs` with bounded ordered output checks, adds focused regressions and derives release tarball names from the reviewed `RELEASE_VERSION` artifact. The published `0.1.0-alpha.1` remains immutable.
+
+Validation remains on `dev` only. The release workflow preserves the protected `npm-release` environment, job-scoped OIDC, npm provenance, SHA-256 verification and the explicit `alpha` dist-tag. It does not move or remove `latest` automatically. No alpha.2 publication, tag, GitHub Release, token, secret, bypass or merge to `main` is part of this preparation.

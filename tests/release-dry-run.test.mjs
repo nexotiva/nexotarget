@@ -5,7 +5,7 @@ import {existsSync,mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,createIsolatedEnvironment,executeReleaseDryRun,mainIfInvoked,runCommand,validateInstalledSmoke,validateManifest,validateTarballEntries,windowsShimCommand} from '../scripts/release-dry-run.mjs';
+import {VERSION,PACKAGE_NAMES,REQUIRED_ENTRIES,assertProtectedRefusal,assertTextInOrder,createIsolatedEnvironment,executeReleaseDryRun,mainIfInvoked,runCommand,validateInstalledSmoke,validateManifest,validateTarballEntries,windowsShimCommand} from '../scripts/release-dry-run.mjs';
 
 const manifest=()=>({version:VERSION,license:'Apache-2.0',repository:{url:'https://github.com/nexotiva/nexotarget.git'},publishConfig:{access:'public'},engines:{node:'^24.0.0 || ^26.0.0'}});
 
@@ -32,6 +32,12 @@ test('Protected refusal validates exact handoff, reason, execution and exit fiel
     const invalid={handoff:'NOT_SUBMITTED',reasonCode:'OPERATOR_OPT_IN_REQUIRED',operationExecuted:false,exitCode:2};mutate(invalid);
     assert.throws(()=>assertProtectedRefusal({status:2,stdout:JSON.stringify(invalid)}));
   }
+});
+
+test('Release output contracts use bounded ordered text matching',()=>{
+  assert.equal(assertTextInOrder('Usage:\n  nexotarget doctor\n  nexotarget --help',['Usage:','nexotarget doctor','nexotarget --help']),true);
+  assert.equal(assertTextInOrder('Usage: nexotarget --help',['Usage:','nexotarget doctor']),false);
+  assert.equal(assertTextInOrder('x'.repeat(10000),['x'.repeat(9999),'z']),false);
 });
 
 function smokeResult(args){
@@ -99,7 +105,7 @@ test('Release orchestration handles packaging, installation, SBOM, integrity and
       return '';
     };
     const result=executeReleaseDryRun({workspaceRoot,output,command,spawn:fakeSmokeSpawn});
-    assert.equal(result.packages,4);assert.ok(existsSync(join(output,'SHA256SUMS')));assert.ok(existsSync(join(output,'sbom.cdx.json')));
+    assert.equal(result.packages,4);assert.equal(readFileSync(join(output,'RELEASE_VERSION'),'utf8'),`${VERSION}\n`);assert.ok(existsSync(join(output,'SHA256SUMS')));assert.ok(existsSync(join(output,'sbom.cdx.json')));
     assert.equal(JSON.parse(readFileSync(join(output,'sbom.cdx.json'))).components.length,4);
     const windows=executeReleaseDryRun({workspaceRoot,output:join(workspaceRoot,'release-artifacts-windows'),command,platform:'win32',spawn:fakeSmokeSpawn});
     assert.equal(windows.packages,4);
@@ -114,6 +120,6 @@ test('Release CLI entrypoint is testable without publishing or rebuilding',()=>{
     log:message=>logs.push(message),
   });
   assert.equal(result.packages,4);
-  assert.match(logs[0],/Prepared 4 public 0\.1\.0-alpha\.1 tarballs/);
+  assert.match(logs[0],new RegExp(`Prepared 4 public ${VERSION.replaceAll('.','\\.')} tarballs`));
   assert.equal(mainIfInvoked(['/usr/bin/node','/workspace/nexotarget/scripts/other.mjs']),null);
 });

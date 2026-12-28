@@ -180,3 +180,10 @@ The refreshed official [REUSE lint run 52153166393](https://github.com/nexotiva/
 The authorized publication run [52172169880](https://github.com/nexotiva/nexotarget/actions/runs/52172169880) completed the six compatibility validations, passed environment approval and published all four packages at `0.1.0-alpha.1`. The public npm registry confirms the package versions, `alpha` dist-tags, integrity values and Sigstore/SLSA provenance attestations. The run's immediate verification job observed a transient registry 404 before propagation; this is not evidence of a publish failure.
 
 The bootstrap secret and npm credential were revoked after publication. The release workflow cleanup removes bootstrap-token handling and uses an OIDC-only path; the four npm Trusted Publisher entries still require maintainer configuration. A new verification script polls for registry availability before comparing approved tarball hashes and attestations. The public registry still shows the earlier `0.0.0-stage` placeholder and `latest` pointing to the alpha; both require explicit npm maintainer cleanup and are not silently rewritten.
+
+
+## v0.1.0-alpha.2 preparation
+
+The next public Alpha candidate updates all four packages to `0.1.0-alpha.2`. It corrects SonarQube `javascript:S8786` in `scripts/release-dry-run.mjs` with bounded ordered output checks, adds focused regressions and derives release tarball names from the reviewed `RELEASE_VERSION` artifact. The published `0.1.0-alpha.1` remains immutable.
+
+Validation remains on `dev` only. The release workflow preserves the protected `npm-release` environment, job-scoped OIDC, npm provenance, SHA-256 verification and the explicit `alpha` dist-tag. It does not move or remove `latest` automatically. No alpha.2 publication, tag, GitHub Release, token, secret, bypass or merge to `main` is part of this preparation.

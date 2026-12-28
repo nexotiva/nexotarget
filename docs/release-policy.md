@@ -39,3 +39,8 @@ The four packages were published at `0.1.0-alpha.1` from the authorized release 
 The final workflow is OIDC-only and prepared for npm Trusted Publishing. It uses the protected `npm-release` environment, `contents: read` and job-scoped `id-token: write`; the four npm Trusted Publisher entries still require maintainer configuration. It no longer accepts a bootstrap input or reads an npm token. Its post-publication verifier polls for registry propagation before checking tarball integrity, the `alpha` tag and provenance.
 
 The public registry still exposes the earlier `0.0.0-stage` placeholder and currently has `latest` pointing at the alpha version. These are administrative cleanup items, not a new publication: remove the `latest` tag and decide whether to unpublish the placeholder under npm's policy. Do not reuse the version or republish the same artifact. The cleanup requires an authenticated npm maintainer action with 2FA and was not performed by the release workflow.
+
+
+## Alpha.2 publication boundary
+
+The `v0.1.0-alpha.2` candidate is prepared on `dev` only. After explicit authorization, publish the four existing packages from the exact reviewed `main` commit through the protected `npm-release` environment and Trusted Publishing/OIDC, using `--access public --tag alpha --provenance`. The workflow derives its version from `RELEASE_VERSION`, verifies SHA-256 and npm integrity/provenance, and does not rewrite `latest`. Never reuse alpha.1 or create a token for this flow.
